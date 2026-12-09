@@ -291,7 +291,12 @@ public class MainActivity extends Activity implements SensorEventListener {
         @Override
         public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
             Uri u = request.getUrl();
-            if (u != null && "app.local".equals(u.getHost())) {
+            String scheme = u == null ? null : u.getScheme();
+            // Die Startseite selbst kommt als data:-Adresse; sie darf nicht abgefangen werden.
+            if (!"https".equals(scheme) && !"http".equals(scheme)) {
+                return null;
+            }
+            if ("app.local".equals(u.getHost())) {
                 String path = u.getPath();
                 if (path == null || path.equals("/")) {
                     path = "/index.html";

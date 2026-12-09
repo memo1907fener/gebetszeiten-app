@@ -276,6 +276,12 @@ nav button.on{color:var(--accent)}
 </div>
 <script>
 'use strict';
+// Zeigt unerwartete Skriptfehler sichtbar an, damit sie beim Testen auffallen.
+window.onerror = function (msg, src, line) {
+  var b = document.getElementById('errbox');
+  if (!b) { b = document.createElement('div'); b.id = 'errbox'; b.style.cssText = 'position:fixed;left:8px;right:8px;bottom:76px;z-index:99;padding:10px 12px;border-radius:12px;background:#7A1F2B;color:#fff;font-size:12px;-webkit-user-select:text;user-select:text'; document.body.appendChild(b); }
+  b.textContent = 'Fehler: ' + msg + ' (Zeile ' + line + ')';
+};
 var AR = ['الفجر', 'الشروق', 'الظهر', 'العصر', 'المغرب', 'العشاء'];
 var SKY = [
   {sw: '#8A6FA8', ground: '#5E5A80', sun: [8.2, 84.6, 0], moon: .9, stars: .5, ring: '#FFFFFF'},
