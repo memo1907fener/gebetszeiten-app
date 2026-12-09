@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Laedt die Inhalte fuer "Hadis des Tages", "Ayet des Tages" und Kandidaten fuer den Ezan-Ton.
+
+Quellen und Bedingungen:
+- HadeethEnc.com: Texte unveraendert uebernehmen, Quelle nennen.
+- QuranEnc.com:  Texte unveraendert uebernehmen, Quelle und Version nennen.
+- Wikimedia Commons: Lizenz je Datei wird mit abgefragt und in tools/data/commons_meta.json abgelegt.
+
+Laeuft in GitHub Actions (siehe .github/workflows/data.yml) und schreibt die Ergebnisse ins Repository.
+"""
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+UA = {"User-Agent": "GebetszeitenApp/1.0 (https://github.com/memo1907fener/gebetszeiten-app)"}
+LOG = []
+
+
+def log(*a):
+    s = " ".join(str(x) for x in a)
+    print(s, flush=True)
+    LOG.append(s)
+
+
+def get(url, raw=False, tries=4):
+    last = None
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=40) as r:
+                data = r.read()
+            return data if raw else json.loads(data.decode("utf-8"))
+        except Exception as e:  # noqa
+            last = e
+            time.sleep(1.5 * (i + 1))
+    log("FEHLER", url, repr(last))
+    return None
+
+
+# --------------------------------------------------------------------------- Hadithe
+def fetch_hadith(target=366, max_candidates=2600):
+    base = "https://hadeethenc.com/api/v1"
+    roots = get(base + "/categories/roots/?language=en") or []
+    log("HadeethEnc Kategorien:", [(c.get("id"), c.get("title"), c.get("hadeeths_count")) for c in roots])
+    cands, seen = [], set()
+    for c in roots:
+        page = 1
+        while True:
+            d = get(f"{base}/hadeeths/list/?language=en&category_id={c['id']}&page={page}&per_page=50")
+            if not d or not d.get("data"):
+                break
+            if page == 1 and not cands:
+                log("Beispiel Listeneintrag:", json.dumps(d["data"][0], ensure_ascii=False)[:300], "meta:", d.get("meta"))
+            for it in d["data"]:
+                tr = it.get("translations") or []
+                if it["id"] not in seen and "tr" in tr and "de" in tr and "en" in tr:
+                    seen.add(it["id"])
+                    cands.append(it["id"])
+            last = int((d.get("meta") or {}).get("last_page") or page)
+            if page >= last:
+                break
+            page += 1
+            time.sleep(0.1)
+    log("Kandidaten mit en/tr/de:", len(cands))
+    # gleichmaessig ueber alle Kategorien streuen statt nur die ersten zu nehmen
+    step = max(1, len(cands) // max_candidates)
+    cands = cands[::step][:max_candidates]
+    out, shown = [], False
+    for hid in cands:
+        if len(out) >= target:
+            break
+        en = get(f"{base}/hadeeths/one/?language=en&id={hid}")
+        time.sleep(0.08)
+        if not en:
+            continue
+        if not shown:
+            shown = True
+            log("Beispiel Einzelabruf (Felder):", sorted(en.keys()))
+            log("Beispiel:", json.dumps({k: en[k] for k in ("id", "title", "hadeeth", "attribution", "grade") if k in en}, ensure_ascii=False)[:600])
+        text = (en.get("hadeeth") or "").strip()
+        attr = (en.get("attribution") or "").strip()
+        grade = (en.get("grade") or "").strip()
+        low = (attr + " " + grade).lower()
+        if not text or len(text) > 340:
+            continue
+        if "bukhari" not in low and "muslim" not in low:
+            continue
+        if "weak" in low or "fabricat" in low:
+            continue
+        item = {"id": str(hid), "ar": (en.get("hadeeth_ar") or "").strip(), "ar_attr": (en.get("attribution_ar") or "").strip(),
+                "en": {"t": text, "a": attr, "g": grade}}
+        ok = True
+        for lang in ("tr", "de"):
+            d = get(f"{base}/hadeeths/one/?language={lang}&id={hid}")
+            time.sleep(0.08)
+            t = ((d or {}).get("hadeeth") or "").strip()
+            if not t or len(t) > 460:
+                ok = False
+                break
+            item[lang] = {"t": t, "a": (d.get("attribution") or "").strip(), "g": (d.get("grade") or "").strip()}
+        if ok:
+            out.append(item)
+    log("Hadithe ausgewaehlt:", len(out))
+    return out
+
+
+# --------------------------------------------------------------------------- Koranverse
+VERSES = """2:152 2:153 2:186 2:201 2:216 3:8 3:92 3:134 3:139 3:173 3:185 3:200 4:86 4:110 6:17 6:54 7:23 7:56 7:199 7:204
+8:2 8:46 9:51 9:119 10:57 10:62 11:6 11:114 12:87 13:11 13:28 14:7 14:40 14:41 15:9 15:49 15:99 16:18 16:90 16:97 16:125 16:128
+17:24 17:36 17:53 17:70 17:80 17:82 18:10 18:46 18:110 19:96 20:14 20:25 20:114 20:132 21:35 21:83 21:87 21:107 22:77 23:1 23:2
+23:115 23:118 25:63 25:74 26:80 26:88 26:89 27:62 28:24 28:77 29:45 29:69 30:21 31:14 31:17 31:18 33:21 33:41 33:56 33:70 39:10
+39:53 40:60 41:30 41:34 42:30 47:7 49:10 49:12 49:13 50:16 51:56 53:39 55:13 55:60 57:4 59:18 62:9 62:10 64:11 64:16 65:3 67:2
+73:8 87:14 87:15 89:27 89:28 93:5 93:11 94:5 94:6 94:7 94:8 96:1 97:1 97:3 99:7 99:8 103:2 103:3 112:1 113:1 114:1""".split()
+
+PREFER = {"en": ["english_saheeh", "english_rwwad"], "de": ["german_bubenheim", "german_rwwad", "german_aburida"],
+          "tr": ["turkish_rwwad", "turkish_shahin", "turkish_shaban"]}
+
+
+def fetch_ayah():
+    base = "https://quranenc.com/api/v1"
+    keys, meta = {}, {}
+    for lang in ("en", "de", "tr"):
+        lst = get(f"{base}/translations/list/{lang}") or []
+        if isinstance(lst, dict):
+            lst = lst.get("translations") or lst.get("result") or []
+        avail = {t.get("key"): t for t in lst if isinstance(t, dict)}
+        log("QuranEnc", lang, "verfuegbar:", [(k, v.get("title"), v.get("version")) for k, v in avail.items()])
+        pick = next((k for k in PREFER[lang] if k in avail), None) or (next(iter(avail)) if avail else None)
+        keys[lang] = pick
+        if pick:
+            meta[lang] = {"key": pick, "title": avail[pick].get("title"), "version": avail[pick].get("version")}
+    log("QuranEnc gewaehlt:", keys)
+    out = []
+    for ref in VERSES:
+        s, a = ref.split(":")
+        item = {"s": int(s), "a": int(a)}
+        ok = True
+        for lang in ("en", "de", "tr"):
+            if not keys.get(lang):
+                ok = False
+                break
+            d = get(f"{base}/translation/aya/{keys[lang]}/{s}/{a}?without_footnotes_symbols=1")
+            time.sleep(0.08)
+            r = (d or {}).get("result") or {}
+            t = (r.get("translation") or "").strip()
+            if not t or len(t) > 520:
+                ok = False
+                break
+            item[lang] = t
+            if r.get("arabic_text") and "ar" not in item:
+                item["ar"] = r["arabic_text"].strip()
+        if ok:
+            out.append(item)
+    log("Verse ausgewaehlt:", len(out), "von", len(VERSES))
+    return {"meta": meta, "items": out}
+
+
+# --------------------------------------------------------------------------- Ezan-Kandidaten
+COMMONS = ["File:Islamic call to worship.oga", "File:The Adhan - Muslim Call to Prayer - Aaqib Azeez.mp3",
+           "File:Call to prayer by Sabah Fakhry.mp3", "File:Llamada a oración Mezquita Hassan II.wav"]
+
+
+def fetch_audio(outdir):
+    os.makedirs(outdir, exist_ok=True)
+    api = "https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo&iiprop=url|size|mime|extmetadata&titles="
+    d = get(api + urllib.parse.quote("|".join(COMMONS)))
+    meta = []
+    pages = ((d or {}).get("query") or {}).get("pages") or {}
+    for i, (pid, p) in enumerate(sorted(pages.items(), key=lambda kv: kv[1].get("title", ""))):
+        ii = (p.get("imageinfo") or [{}])[0]
+        em = ii.get("extmetadata") or {}
+        m = {"title": p.get("title"), "url": ii.get("url"), "descriptionurl": ii.get("descriptionurl"), "size": ii.get("size"), "mime": ii.get("mime")}
+        for k in ("LicenseShortName", "License", "UsageTerms", "LicenseUrl", "Artist", "Credit", "AttributionRequired", "Copyrighted",
+                  "ImageDescription", "DateTimeOriginal", "Restrictions", "Permission"):
+            if k in em:
+                m[k] = em[k].get("value")
+        name = f"kandidat{i + 1}"
+        m["file"] = name + ".ogg"
+        meta.append(m)
+        if not ii.get("url"):
+            continue
+        raw = get(ii["url"], raw=True)
+        if not raw:
+            continue
+        src = os.path.join(outdir, name + ".src")
+        with open(src, "wb") as f:
+            f.write(raw)
+        dst = os.path.join(outdir, name + ".ogg")
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vn", "-ac", "1", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "3", dst],
+                           capture_output=True, text=True)
+        os.remove(src)
+        if r.returncode != 0:
+            log("ffmpeg Fehler", name, r.stderr[-300:])
+            continue
+        pr = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", dst], capture_output=True, text=True)
+        m["duration_s"] = pr.stdout.strip()
+        m["ogg_bytes"] = os.path.getsize(dst)
+    log("Commons:", json.dumps(meta, ensure_ascii=False)[:3000])
+    return meta
+
+
+def main():
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    data_dir = os.path.join(root, "app", "src", "main", "assets", "www", "data")
+    os.makedirs(data_dir, exist_ok=True)
+    tdir = os.path.join(root, "tools", "data")
+    os.makedirs(tdir, exist_ok=True)
+    what = sys.argv[1:] or ["audio", "ayah", "hadith"]
+    stamp = time.strftime("%Y-%m-%d", time.gmtime())
+    if "audio" in what:
+        meta = fetch_audio(os.path.join(tdir, "audio"))
+        json.dump(meta, open(os.path.join(tdir, "commons_meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if "ayah" in what:
+        ay = fetch_ayah()
+        ay["fetched"] = stamp
+        if ay["items"]:
+            json.dump(ay, open(os.path.join(data_dir, "ayah.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    if "hadith" in what:
+        hs = fetch_hadith()
+        if hs:
+            json.dump({"fetched": stamp, "source": "HadeethEnc.com", "items": hs}, open(os.path.join(data_dir, "hadith.json"), "w", encoding="utf-8"),
+                      ensure_ascii=False, separators=(",", ":"))
+    open(os.path.join(tdir, "fetch_log.txt"), "w", encoding="utf-8").write("\n".join(LOG) + "\n")
+
+
+if __name__ == "__main__":
+    main()
