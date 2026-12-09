@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gebetszeiten</string>
+    <string name="channel_tone">Erinnerungen mit Ton</string>
+    <string name="channel_vibrate">Erinnerungen mit Vibration</string>
+    <string name="channel_silent">Stumme Erinnerungen</string>
+</resources>

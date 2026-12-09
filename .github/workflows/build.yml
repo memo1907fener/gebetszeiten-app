@@ -1,0 +1,64 @@
+name: APK bauen
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Berechnung testen
+        run: |
+          mkdir -p /tmp/coretest
+          javac -encoding UTF-8 -d /tmp/coretest app/src/main/java/de/gebetszeiten/app/core/*.java tools/CoreTest.java
+          java -cp /tmp/coretest CoreTest app/src/main/assets/cities.tsv
+
+      - name: APK bauen
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace assembleDebug 2>&1 | tee /tmp/build.log
+          cp app/build/outputs/apk/debug/app-debug.apk Gebetszeiten.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gebetszeiten-APK
+          path: Gebetszeiten.apk
+
+      - name: APK als Release bereitstellen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          sleep 3
+          gh release create latest Gebetszeiten.apk \
+            --target "$GITHUB_SHA" \
+            --title "Gebetszeiten – Build $GITHUB_RUN_NUMBER" \
+            --notes "Automatisch gebaute Test-APK (Version 1.0.$GITHUB_RUN_NUMBER). Auf dem Handy herunterladen und installieren."
+
+      - name: Build-Protokoll ablegen
+        if: always()
+        run: |
+          mkdir -p /tmp/ci && cd /tmp/ci
+          git init -q -b ci-logs
+          echo "${{ job.status }} $GITHUB_SHA run=$GITHUB_RUN_NUMBER" > status.txt
+          (tail -c 60000 /tmp/build.log > build.log) 2>/dev/null || echo "kein Protokoll" > build.log
+          git add -A
+          git -c user.name="github-actions" -c user.email="actions@users.noreply.github.com" commit -q -m "Build $GITHUB_RUN_NUMBER: ${{ job.status }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-logs

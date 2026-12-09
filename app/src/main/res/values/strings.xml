@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Prayer Times</string>
+    <string name="channel_tone">Reminders with sound</string>
+    <string name="channel_vibrate">Reminders with vibration</string>
+    <string name="channel_silent">Silent reminders</string>
+</resources>

@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Die Build-Nummer kommt von GitHub Actions; lokal ist sie 1.
+def buildNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'de.gebetszeiten.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'de.gebetszeiten.app'
+        minSdk 26
+        targetSdk 34
+        versionCode buildNumber
+        versionName "1.0.${buildNumber}"
+    }
+
+    // Fester Test-Schluessel, damit sich jede neue APK ueber die alte installieren laesst.
+    signingConfigs {
+        shared {
+            storeFile rootProject.file('keystore/test.keystore')
+            storePassword 'gebetszeiten'
+            keyAlias 'test'
+            keyPassword 'gebetszeiten'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.shared
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.shared
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
