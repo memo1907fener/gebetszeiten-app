@@ -38,6 +38,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -60,6 +61,7 @@ public class MainActivity extends Activity implements SensorEventListener {
     private final CityDb cityDb = new CityDb();
     private volatile boolean cityDbLoaded;
     private final ExecutorService io = Executors.newSingleThreadExecutor();
+    private final ExecutorService net = Executors.newSingleThreadExecutor();
 
     private SensorManager sensors;
     private Sensor rotationSensor;
@@ -100,6 +102,12 @@ public class MainActivity extends Activity implements SensorEventListener {
         });
         Notifier.ensureChannels(this);
         AlarmScheduler.rescheduleAll(this);
+        InstallReceiver.listener = new InstallReceiver.Listener() {
+            @Override
+            public void onInstallFailed(String message) {
+                updateState("failed", message, 0);
+            }
+        };
 
         String html;
         try {
@@ -129,6 +137,8 @@ public class MainActivity extends Activity implements SensorEventListener {
     @Override
     protected void onDestroy() {
         io.shutdown();
+        net.shutdown();
+        InstallReceiver.listener = null;
         if (web != null) {
             web.destroy();
         }
@@ -166,6 +176,20 @@ public class MainActivity extends Activity implements SensorEventListener {
                 }
             }
         });
+    }
+
+    /** Meldet den Stand der Aktualisierung an die Oberflaeche. */
+    private void updateState(String state, String message, int percent) {
+        JSONObject o = new JSONObject();
+        try {
+            o.put("state", state);
+            o.put("msg", message == null ? "" : message);
+            o.put("pct", percent);
+            o.put("current", BuildConfig.VERSION_CODE);
+        } catch (JSONException ignored) {
+            // feste Schluessel
+        }
+        js("window.onUpdate && window.onUpdate(" + o + ")");
     }
 
     private static byte[] readAll(InputStream in) throws IOException {
@@ -218,6 +242,8 @@ public class MainActivity extends Activity implements SensorEventListener {
             in = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, pkg);
         } else if ("battery".equals(which)) {
             in = new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS);
+        } else if ("install".equals(which)) {
+            in = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, pkg);
         } else {
             in = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
         }
@@ -320,7 +346,7 @@ public class MainActivity extends Activity implements SensorEventListener {
         }
 
         private boolean isText(String path) {
-            return path.endsWith(".html") || path.endsWith(".js") || path.endsWith(".css") || path.endsWith(".svg");
+            return path.endsWith(".html") || path.endsWith(".js") || path.endsWith(".css") || path.endsWith(".svg") || path.endsWith(".json");
         }
 
         private String mime(String path) {
@@ -335,6 +361,9 @@ public class MainActivity extends Activity implements SensorEventListener {
             }
             if (path.endsWith(".svg")) {
                 return "image/svg+xml";
+            }
+            if (path.endsWith(".json")) {
+                return "application/json";
             }
             if (path.endsWith(".woff2")) {
                 return "font/woff2";
@@ -380,6 +409,17 @@ public class MainActivity extends Activity implements SensorEventListener {
                 o.put("exactAllowed", AlarmScheduler.exactAllowed(MainActivity.this));
                 o.put("hasCompass", rotationSensor != null);
                 o.put("version", BuildConfig.VERSION_NAME);
+                o.put("versionCode", BuildConfig.VERSION_CODE);
+                o.put("hasEzan", Notifier.ezanResource(MainActivity.this) != 0);
+                JSONArray adj = new JSONArray();
+                for (int i = 0; i < 6; i++) {
+                    adj.put(prefs.adjust(i));
+                }
+                o.put("adj", adj);
+                o.put("mute", prefs.mute());
+                o.put("dayRemind", prefs.dayRemind());
+                o.put("hadithRemind", prefs.hadithRemind());
+                o.put("days", Days.json(lang));
             } catch (JSONException ignored) {
                 // kann bei festen Schluesseln nicht auftreten
             }
@@ -429,7 +469,18 @@ public class MainActivity extends Activity implements SensorEventListener {
                 } else if ("before".equals(key)) {
                     ed.putInt("before", clamp(Integer.parseInt(value), 0, 60));
                 } else if ("sound".equals(key)) {
-                    ed.putInt("sound", clamp(Integer.parseInt(value), 0, 2));
+                    ed.putInt("sound", clamp(Integer.parseInt(value), 0, 3));
+                } else if ("mute".equals(key)) {
+                    ed.putInt("mute", clamp(Integer.parseInt(value), 0, 90));
+                } else if ("dayRemind".equals(key)) {
+                    ed.putBoolean("dayRemind", "1".equals(value));
+                } else if ("hadithRemind".equals(key)) {
+                    ed.putBoolean("hadithRemind", "1".equals(value));
+                } else if (key.startsWith("adj") && key.length() == 4) {
+                    int i = key.charAt(3) - '0';
+                    if (i >= 0 && i <= 5) {
+                        ed.putInt("adj" + i, clamp(Integer.parseInt(value), -30, 30));
+                    }
                 } else if ("friday".equals(key)) {
                     ed.putBoolean("friday", "1".equals(value));
                 } else if (key.startsWith("bell") && key.length() == 5) {
@@ -442,7 +493,117 @@ public class MainActivity extends Activity implements SensorEventListener {
                 // ungueltiger Wert wird nicht gespeichert
             }
             ed.commit();
+            if ("mute".equals(key) && prefs.mute() == 0) {
+                Muter.off(MainActivity.this, prefs);
+            }
             AlarmScheduler.rescheduleAll(MainActivity.this);
+        }
+
+        /** Kleiner Speicher fuer die Oberflaeche (Zikir-Zaehler, Gebets-Tracker). */
+        @JavascriptInterface
+        public String kvGet(String key) {
+            return key == null ? "" : prefs.sp.getString("kv_" + key, "");
+        }
+
+        @JavascriptInterface
+        public void kvSet(String key, String value) {
+            if (key != null && key.length() <= 40 && value != null && value.length() <= 200000) {
+                prefs.sp.edit().putString("kv_" + key, value).apply();
+            }
+        }
+
+        /** Alle Zeiten eines Monats: {"y":2026,"m":12,"days":[{"d":1,"wd":3,"t":["05:58",...]}]}. */
+        @JavascriptInterface
+        public String getMonth(int year, int month) {
+            JSONObject o = new JSONObject();
+            try {
+                Calendar c = Calendar.getInstance(java.util.TimeZone.getTimeZone(prefs.tz()));
+                c.clear();
+                c.set(year, month - 1, 1, 12, 0, 0);
+                int n = c.getActualMaximum(Calendar.DAY_OF_MONTH);
+                String tz = prefs.tz();
+                JSONArray days = new JSONArray();
+                for (int d = 1; d <= n; d++) {
+                    c.set(Calendar.DAY_OF_MONTH, d);
+                    long[] t = Engine.timesFor(prefs, year, month, d);
+                    JSONArray hm = new JSONArray();
+                    for (long ms : t) {
+                        hm.put(Engine.hm(ms, tz));
+                    }
+                    JSONObject day = new JSONObject();
+                    day.put("d", d);
+                    day.put("wd", c.get(Calendar.DAY_OF_WEEK));
+                    day.put("t", hm);
+                    days.put(day);
+                }
+                o.put("y", year);
+                o.put("m", month);
+                o.put("days", days);
+            } catch (JSONException ignored) {
+                // feste Schluessel
+            }
+            return o.toString();
+        }
+
+        @JavascriptInterface
+        public void share(final String text) {
+            if (text == null) {
+                return;
+            }
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
+                        startActivity(Intent.createChooser(send, null));
+                    } catch (Exception ignored) {
+                        // keine App zum Teilen vorhanden
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void checkUpdate() {
+            net.execute(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        JSONObject v = Updater.check();
+                        int latest = v.optInt("build", 0);
+                        JSONObject o = new JSONObject();
+                        o.put("state", "checked");
+                        o.put("latest", latest);
+                        o.put("latestName", v.optString("name", ""));
+                        o.put("current", BuildConfig.VERSION_CODE);
+                        o.put("available", latest > BuildConfig.VERSION_CODE);
+                        js("window.onUpdate && window.onUpdate(" + o + ")");
+                    } catch (Exception e) {
+                        updateState("error", String.valueOf(e.getMessage()), 0);
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void installUpdate() {
+            net.execute(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        updateState("downloading", "", 0);
+                        Updater.install(MainActivity.this, new Updater.Progress() {
+                            @Override
+                            public void onProgress(int percent) {
+                                updateState("downloading", "", percent);
+                            }
+                        });
+                        updateState("installing", "", 100);
+                    } catch (Exception e) {
+                        updateState("failed", String.valueOf(e.getMessage()), 0);
+                    }
+                }
+            });
         }
 
         private int clamp(int v, int lo, int hi) {
@@ -577,8 +738,7 @@ public class MainActivity extends Activity implements SensorEventListener {
                 return;
             }
             long[] next = Engine.next(prefs, System.currentTimeMillis());
-            String[] t = Texts.event(prefs.lang(), Engine.TYPE_PRAYER, (int) next[0], Engine.hm(next[1], prefs.tz()), prefs.cityName(), 0);
-            Notifier.show(MainActivity.this, prefs, 300, t[0], t[1]);
+            Notifier.showTest(MainActivity.this, prefs, (int) next[0], next[1]);
         }
 
         @JavascriptInterface

@@ -4,4 +4,6 @@
     <string name="channel_tone">Erinnerungen mit Ton</string>
     <string name="channel_vibrate">Erinnerungen mit Vibration</string>
     <string name="channel_silent">Stumme Erinnerungen</string>
+    <string name="channel_ezan">Ezan</string>
+    <string name="channel_info">Hinweise (religiöse Tage, Hadis)</string>
 </resources>

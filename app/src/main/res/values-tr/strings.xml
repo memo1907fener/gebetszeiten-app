@@ -4,4 +4,6 @@
     <string name="channel_tone">Sesli hatırlatmalar</string>
     <string name="channel_vibrate">Titreşimli hatırlatmalar</string>
     <string name="channel_silent">Sessiz hatırlatmalar</string>
+    <string name="channel_ezan">Ezan</string>
+    <string name="channel_info">Bilgilendirme (dinî günler, hadis)</string>
 </resources>

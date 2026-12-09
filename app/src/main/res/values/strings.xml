@@ -4,4 +4,6 @@
     <string name="channel_tone">Reminders with sound</string>
     <string name="channel_vibrate">Reminders with vibration</string>
     <string name="channel_silent">Silent reminders</string>
+    <string name="channel_ezan">Ezan</string>
+    <string name="channel_info">Information (religious days, hadith)</string>
 </resources>

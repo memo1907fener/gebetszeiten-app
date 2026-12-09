@@ -3,10 +3,15 @@
 Android-App für islamische Gebetszeiten in Türkisch, Deutsch und Englisch.
 
 - Stadt per Suche eingeben (offline, über 100.000 Orte), fünf Gebetszeiten plus Sonnenaufgang
-- Erinnerungen zur Gebetszeit, wahlweise vorab und fürs Freitagsgebet
-- Qibla-Kompass mit Kaaba-Symbol
+- Erinnerungen zur Gebetszeit, wahlweise vorab und fürs Freitagsgebet, mit Ezan, Signalton, Vibration oder stumm
+- Qibla-Kompass mit Kaaba-Symbol, Homescreen-Widget
+- Hadis des Tages und Ayet des Tages
+- Monatsübersicht (İmsakiye) mit Ramadan-Karte, Minutenkorrektur pro Gebet
+- Zikirmatik, Gebets-Tracker mit Kaza-Zähler, religiöse Tage, Esmaül Hüsna
+- Stummschaltung während des Gebets
+- Update direkt aus der App (Mehr → Info & Update)
 - Berechnungsmethode Diyanet (Voreinstellung), umschaltbar auf MWL, Umm al-Qura, Ägypten, ISNA
-- Keine Internet-Berechtigung: Die Zeiten werden auf dem Gerät berechnet
+- Die Gebetszeiten werden auf dem Gerät berechnet; das Internet wird nur für die Update-Suche genutzt
 
 ## APK herunterladen
 
@@ -33,7 +38,14 @@ Installation aus dieser Quelle erlauben.
   45° Breite schätzt Diyanet İmsak und Yatsı im Sommer nach einer Sonderregel; die App nähert diese Regel
   an und kann dann um einige Minuten abweichen.
 
-## Lizenzen
+## Inhalte und Lizenzen
 
 - Städtedaten: [GeoNames](https://www.geonames.org/), CC BY 4.0
+- Hadithe: [HadeethEnc.com](https://hadeethenc.com/), Texte unverändert übernommen, Quelle in der App genannt
+- Koranübersetzungen: [QuranEnc.com](https://quranenc.com/) (Englisch: Saheeh International, Deutsch: Frank Bubenheim,
+  Türkisch: Rowwad Translation Center), Texte unverändert, mit Versionsangabe
+- Ezan-Aufnahme: „The Adhan - Muslim Call to Prayer“ von Aaqib Azeez, Wikimedia Commons, CC0
+- Religiöse Tage: Kalender des Diyanet für 2026 und 2027
 - Schriften Rubik und Noto Naskh Arabic: SIL Open Font License 1.1 (siehe `licenses/`)
+
+Die Inhalte werden mit `tools/fetch_data.py` über den Workflow „Inhalte laden“ abgerufen.

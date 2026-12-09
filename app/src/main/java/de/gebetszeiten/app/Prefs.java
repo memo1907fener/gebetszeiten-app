@@ -64,7 +64,7 @@ final class Prefs {
         return sp.getInt("before", 10);
     }
 
-    /** 0 = Signalton, 1 = Vibration, 2 = stumm. */
+    /** 0 = Signalton, 1 = Vibration, 2 = stumm, 3 = Ezan. */
     int sound() {
         return sp.getInt("sound", 0);
     }
@@ -76,5 +76,25 @@ final class Prefs {
     /** Erinnerung je Gebet; Index 1 (Sonnenaufgang) hat keine Erinnerung. */
     boolean bell(int index) {
         return index != 1 && sp.getBoolean("bell" + index, true);
+    }
+
+    /** Minutenkorrektur je Zeit (-30..30), Index 0..5. */
+    int adjust(int index) {
+        return sp.getInt("adj" + index, 0);
+    }
+
+    /** Stummschaltung waehrend des Gebets in Minuten (0 = aus). */
+    int mute() {
+        return sp.getInt("mute", 0);
+    }
+
+    /** Erinnerung an religioese Tage. */
+    boolean dayRemind() {
+        return sp.getBoolean("dayRemind", true);
+    }
+
+    /** Taegliche Benachrichtigung mit dem Hadis des Tages. */
+    boolean hadithRemind() {
+        return sp.getBoolean("hadithRemind", false);
     }
 }
