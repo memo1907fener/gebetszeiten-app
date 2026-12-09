@@ -6,4 +6,6 @@
     <string name="channel_silent">Stumme Erinnerungen</string>
     <string name="channel_ezan">Ezan</string>
     <string name="channel_info">Hinweise (religiöse Tage, Hadis)</string>
+    <string name="channel_ezan_play">Ezan-Wiedergabe</string>
+    <string name="channel_ongoing">Nächstes Gebet (Dauer-Anzeige)</string>
 </resources>

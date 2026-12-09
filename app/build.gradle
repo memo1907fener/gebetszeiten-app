@@ -15,6 +15,7 @@ android {
         targetSdk 34
         versionCode buildNumber
         versionName "1.0.${buildNumber}"
+        buildConfigField 'boolean', 'SELF_UPDATE', 'true'
     }
 
     // Fester Test-Schluessel, damit sich jede neue APK ueber die alte installieren laesst.

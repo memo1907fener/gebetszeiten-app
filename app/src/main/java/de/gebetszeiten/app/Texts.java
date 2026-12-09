@@ -1,17 +1,19 @@
 package de.gebetszeiten.app;
 
-/** Texte fuer Benachrichtigungen und das Widget in Tuerkisch, Deutsch und Englisch. */
+/** Texte fuer Benachrichtigungen und das Widget in Tuerkisch, Deutsch, Englisch, Franzoesisch und Bosnisch. */
 final class Texts {
 
     private static final String[] TR = {"İmsak", "Güneş", "Öğle", "İkindi", "Akşam", "Yatsı"};
     private static final String[] DE = {"Fajr", "Sonnenaufgang", "Dhuhr", "Asr", "Maghrib", "Isha"};
     private static final String[] EN = {"Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"};
+    private static final String[] FR = {"Fajr", "Lever du soleil", "Dhuhr", "Asr", "Maghrib", "Isha"};
+    private static final String[] BS = {"Sabah", "Izlazak sunca", "Podne", "Ikindija", "Ak\u0161am", "Jacija"};
 
     private Texts() {
     }
 
     static String name(String lang, int prayer) {
-        String[] a = "tr".equals(lang) ? TR : ("de".equals(lang) ? DE : EN);
+        String[] a = "tr".equals(lang) ? TR : ("de".equals(lang) ? DE : ("fr".equals(lang) ? FR : ("bs".equals(lang) ? BS : EN)));
         return a[Math.max(0, Math.min(5, prayer))];
     }
 
@@ -25,6 +27,12 @@ final class Texts {
             if ("de".equals(lang)) {
                 return new String[]{"Freitagsgebet", n + " um " + hm + " Uhr · " + city};
             }
+            if ("fr".equals(lang)) {
+                return new String[]{"Pri\u00e8re du vendredi", n + " \u00e0 " + hm + " · " + city};
+            }
+            if ("bs".equals(lang)) {
+                return new String[]{"D\u017euma-namaz", n + " u " + hm + " · " + city};
+            }
             return new String[]{"Friday prayer", n + " at " + hm + " · " + city};
         }
         if (type == Engine.TYPE_BEFORE) {
@@ -34,6 +42,12 @@ final class Texts {
             if ("de".equals(lang)) {
                 return new String[]{n + " in " + beforeMin + " Min", "Um " + hm + " Uhr · " + city};
             }
+            if ("fr".equals(lang)) {
+                return new String[]{n + " dans " + beforeMin + " min", "\u00c0 " + hm + " · " + city};
+            }
+            if ("bs".equals(lang)) {
+                return new String[]{n + " za " + beforeMin + " min", "U " + hm + " · " + city};
+            }
             return new String[]{n + " in " + beforeMin + " min", "At " + hm + " · " + city};
         }
         String title = n + " · " + hm;
@@ -42,6 +56,12 @@ final class Texts {
         }
         if ("de".equals(lang)) {
             return new String[]{title, "Gebetszeit in " + city};
+        }
+        if ("fr".equals(lang)) {
+            return new String[]{title, "Heure de la pri\u00e8re \u00e0 " + city};
+        }
+        if ("bs".equals(lang)) {
+            return new String[]{title, "Vrijeme namaza \u2013 " + city};
         }
         return new String[]{title, "Prayer time in " + city};
     }
@@ -56,12 +76,24 @@ final class Texts {
         if ("de".equals(lang)) {
             return new String[]{(night ? "Heute Abend: " : "Heute: ") + n, "Nach dem Diyanet-Kalender"};
         }
+        if ("fr".equals(lang)) {
+            return new String[]{(night ? "Ce soir : " : "Aujourd\u2019hui : ") + n, "Selon le calendrier du Diyanet"};
+        }
+        if ("bs".equals(lang)) {
+            return new String[]{(night ? "Ve\u010deras: " : "Danas: ") + n, "Prema kalendaru Diyaneta"};
+        }
         return new String[]{(night ? "Tonight: " : "Today: ") + n, "According to the Diyanet calendar"};
     }
 
     static String hadithTitle(String lang) {
         if ("tr".equals(lang)) {
             return "Günün hadisi";
+        }
+        if ("fr".equals(lang)) {
+            return "Hadith du jour";
+        }
+        if ("bs".equals(lang)) {
+            return "Hadis dana";
         }
         return "de".equals(lang) ? "Hadis des Tages" : "Hadith of the day";
     }
@@ -70,6 +102,26 @@ final class Texts {
         if ("tr".equals(lang)) {
             return "Sıradaki vakit";
         }
+        if ("fr".equals(lang)) {
+            return "Prochaine pri\u00e8re";
+        }
+        if ("bs".equals(lang)) {
+            return "Sljede\u0107i namaz";
+        }
         return "de".equals(lang) ? "Nächstes Gebet" : "Next prayer";
+    }
+
+    /** Beschriftung des Knopfes, der den Ezan beendet. */
+    static String stop(String lang) {
+        if ("tr".equals(lang)) {
+            return "Durdur";
+        }
+        if ("fr".equals(lang)) {
+            return "Arr\u00eater";
+        }
+        if ("bs".equals(lang)) {
+            return "Zaustavi";
+        }
+        return "de".equals(lang) ? "Stoppen" : "Stop";
     }
 }

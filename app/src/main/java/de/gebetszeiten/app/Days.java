@@ -20,33 +20,33 @@ final class Days {
             {"2027-11-29", "uc_aylar"}, {"2027-12-02", "regaib"}, {"2027-12-24", "mirac"},
     };
 
-    /** Schluessel, tuerkisch, deutsch, englisch. */
+    /** Schluessel, tuerkisch, deutsch, englisch, franzoesisch, bosnisch. */
     private static final String[][] NAMES = {
-            {"uc_aylar", "Üç ayların başlangıcı", "Beginn der drei heiligen Monate", "Start of the three holy months"},
-            {"regaib", "Regaib Kandili", "Regaib-Nacht (Regaib Kandili)", "Laylat al-Raghaib (Regaib Kandili)"},
-            {"mirac", "Miraç Kandili", "Miraç-Nacht (Himmelfahrt des Propheten)", "Laylat al-Mi’raj (Miraç Kandili)"},
-            {"berat", "Berat Kandili", "Berat-Nacht (Berat Kandili)", "Laylat al-Bara’ah (Berat Kandili)"},
-            {"ramazan", "Ramazan başlangıcı", "Beginn des Ramadan", "Start of Ramadan"},
-            {"kadir", "Kadir Gecesi", "Kadir-Nacht (Laylat al-Qadr)", "Laylat al-Qadr (Kadir Gecesi)"},
-            {"arefe_r", "Ramazan Bayramı arefesi", "Vortag des Ramadanfestes (Arefe)", "Eve of Eid al-Fitr (Arefe)"},
-            {"bayram_r1", "Ramazan Bayramı 1. gün", "Ramadanfest, 1. Tag", "Eid al-Fitr, day 1"},
-            {"bayram_r2", "Ramazan Bayramı 2. gün", "Ramadanfest, 2. Tag", "Eid al-Fitr, day 2"},
-            {"bayram_r3", "Ramazan Bayramı 3. gün", "Ramadanfest, 3. Tag", "Eid al-Fitr, day 3"},
-            {"arefe_k", "Kurban Bayramı arefesi", "Vortag des Opferfestes (Arefe)", "Day of Arafah (eve of Eid al-Adha)"},
-            {"bayram_k1", "Kurban Bayramı 1. gün", "Opferfest, 1. Tag", "Eid al-Adha, day 1"},
-            {"bayram_k2", "Kurban Bayramı 2. gün", "Opferfest, 2. Tag", "Eid al-Adha, day 2"},
-            {"bayram_k3", "Kurban Bayramı 3. gün", "Opferfest, 3. Tag", "Eid al-Adha, day 3"},
-            {"bayram_k4", "Kurban Bayramı 4. gün", "Opferfest, 4. Tag", "Eid al-Adha, day 4"},
-            {"hicri", "Hicri yılbaşı (1449)", "Islamisches Neujahr (1449)", "Islamic New Year (1449)"},
-            {"asure", "Aşure günü", "Aschura-Tag", "Day of Ashura"},
-            {"mevlid", "Mevlid Kandili", "Mevlid-Nacht (Geburt des Propheten)", "Mawlid an-Nabi (Mevlid Kandili)"},
+            {"uc_aylar", "Üç ayların başlangıcı", "Beginn der drei heiligen Monate", "Start of the three holy months", "D\u00e9but des trois mois sacr\u00e9s", "Po\u010detak tri sveta mjeseca"},
+            {"regaib", "Regaib Kandili", "Regaib-Nacht (Regaib Kandili)", "Laylat al-Raghaib (Regaib Kandili)", "Nuit de Regaib", "Lejletu-r-regaib"},
+            {"mirac", "Miraç Kandili", "Miraç-Nacht (Himmelfahrt des Propheten)", "Laylat al-Mi’raj (Miraç Kandili)", "Nuit du Mi\u2019raj", "Lejletu-l-mi\u2019rad\u017e"},
+            {"berat", "Berat Kandili", "Berat-Nacht (Berat Kandili)", "Laylat al-Bara’ah (Berat Kandili)", "Nuit de Berat", "Lejletu-l-berat"},
+            {"ramazan", "Ramazan başlangıcı", "Beginn des Ramadan", "Start of Ramadan", "D\u00e9but du Ramadan", "Po\u010detak ramazana"},
+            {"kadir", "Kadir Gecesi", "Kadir-Nacht (Laylat al-Qadr)", "Laylat al-Qadr (Kadir Gecesi)", "Nuit du Destin (Laylat al-Qadr)", "Lejletu-l-kadr"},
+            {"arefe_r", "Ramazan Bayramı arefesi", "Vortag des Ramadanfestes (Arefe)", "Eve of Eid al-Fitr (Arefe)", "Veille de l\u2019A\u00efd al-Fitr", "Dan uo\u010di Ramazanskog bajrama"},
+            {"bayram_r1", "Ramazan Bayramı 1. gün", "Ramadanfest, 1. Tag", "Eid al-Fitr, day 1", "A\u00efd al-Fitr, 1er jour", "Ramazanski bajram, 1. dan"},
+            {"bayram_r2", "Ramazan Bayramı 2. gün", "Ramadanfest, 2. Tag", "Eid al-Fitr, day 2", "A\u00efd al-Fitr, 2e jour", "Ramazanski bajram, 2. dan"},
+            {"bayram_r3", "Ramazan Bayramı 3. gün", "Ramadanfest, 3. Tag", "Eid al-Fitr, day 3", "A\u00efd al-Fitr, 3e jour", "Ramazanski bajram, 3. dan"},
+            {"arefe_k", "Kurban Bayramı arefesi", "Vortag des Opferfestes (Arefe)", "Day of Arafah (eve of Eid al-Adha)", "Jour d\u2019Arafat", "Dan Arefata"},
+            {"bayram_k1", "Kurban Bayramı 1. gün", "Opferfest, 1. Tag", "Eid al-Adha, day 1", "A\u00efd al-Adha, 1er jour", "Kurban-bajram, 1. dan"},
+            {"bayram_k2", "Kurban Bayramı 2. gün", "Opferfest, 2. Tag", "Eid al-Adha, day 2", "A\u00efd al-Adha, 2e jour", "Kurban-bajram, 2. dan"},
+            {"bayram_k3", "Kurban Bayramı 3. gün", "Opferfest, 3. Tag", "Eid al-Adha, day 3", "A\u00efd al-Adha, 3e jour", "Kurban-bajram, 3. dan"},
+            {"bayram_k4", "Kurban Bayramı 4. gün", "Opferfest, 4. Tag", "Eid al-Adha, day 4", "A\u00efd al-Adha, 4e jour", "Kurban-bajram, 4. dan"},
+            {"hicri", "Hicri yılbaşı (1449)", "Islamisches Neujahr (1449)", "Islamic New Year (1449)", "Nouvel an h\u00e9girien (1449)", "Hid\u017eretska nova godina (1449)"},
+            {"asure", "Aşure günü", "Aschura-Tag", "Day of Ashura", "Jour d\u2019Achoura", "Dan A\u0161ure"},
+            {"mevlid", "Mevlid Kandili", "Mevlid-Nacht (Geburt des Propheten)", "Mawlid an-Nabi (Mevlid Kandili)", "Mawlid (naissance du Proph\u00e8te)", "Mevlud"},
     };
 
     private Days() {
     }
 
     static String name(String key, String lang) {
-        int col = "tr".equals(lang) ? 1 : ("de".equals(lang) ? 2 : 3);
+        int col = "tr".equals(lang) ? 1 : ("de".equals(lang) ? 2 : ("fr".equals(lang) ? 4 : ("bs".equals(lang) ? 5 : 3)));
         for (String[] n : NAMES) {
             if (n[0].equals(key)) {
                 return n[col];

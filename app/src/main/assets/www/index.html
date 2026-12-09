@@ -8,12 +8,15 @@
 @font-face{font-family:Rubik;src:url(fonts/rubik-latin-wght-normal.woff2) format("woff2");font-weight:300 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Rubik;src:url(fonts/rubik-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 900;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Noto Naskh Arabic";src:url(fonts/noto-naskh-arabic-arabic-500-normal.woff2) format("woff2");font-weight:500}
-:root{--bg:#0E1630;--card:#172245;--card2:#1F2D5A;--line:#33406E;--text:#F3EFE4;--muted:#A9B4D6;--accent:#E3B55A;--ink:#141B33}
+:root{--bg:#0E1630;--card:#172245;--card2:#1F2D5A;--line:#33406E;--line2:#5B6A9E;--text:#F3EFE4;--muted:#A9B4D6;--accent:#E3B55A;--ink:#141B33;--nav:#111A3A}
+html.light{--bg:#F6F2E8;--card:#FFFFFF;--card2:#EAE2CF;--line:#CFC5AC;--line2:#B5AB93;--text:#1B2340;--muted:#5B6482;--accent:#8A5E0A;--ink:#FFFFFF;--nav:#EFE9DB}
+html.light .sw2:not(.on) span{background:var(--line2)}
+html.light .sw2 span i{background:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);overscroll-behavior:none}
 body{color:var(--text);font-family:Rubik,system-ui,sans-serif;font-size:15px;line-height:1.3;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
-button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 h1,h2,p{margin:0}
 ::placeholder{color:var(--muted)}
 .i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -46,7 +49,7 @@ h2{font-size:13px;font-weight:500;color:var(--muted);margin:4px 4px 0}
 .ground{position:absolute;left:0;right:0;bottom:0;height:30px;transition:background 1.2s ease}
 .kaaba{position:absolute;left:50%;bottom:4px;width:140px;height:105px;margin-left:-70px;transition:color 1.2s ease}
 .flow{animation:flow 2.4s linear infinite}
-.chip{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:15px;background:rgba(14,22,48,.85);font-size:13px;font-weight:500}
+.chip{color:#F3EFE4;position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:15px;background:rgba(14,22,48,.85);font-size:13px;font-weight:500}
 .chip i{width:8px;height:8px;border-radius:50%}
 .nowbtn{position:absolute;right:6px;top:5px;height:44px;padding:0 6px;display:none}
 .nowbtn.on{display:block}
@@ -131,7 +134,7 @@ h2{font-size:13px;font-weight:500;color:var(--muted);margin:4px 4px 0}
 .mrow .tag{padding:2px 8px;border-radius:8px;background:var(--card2);font-size:11px;color:var(--muted)}
 .mrow svg{display:none;margin-left:auto;color:var(--accent)}
 .mrow.on svg{display:block}
-nav{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:68px;background:#111A3A;box-shadow:0 -1px 0 var(--card2)}
+nav{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:68px;background:var(--nav);box-shadow:0 -1px 0 var(--card2)}
 nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:500;color:var(--muted)}
 nav button.on{color:var(--accent)}
 .sheet{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;gap:12px;padding:8px 16px 16px;background:var(--bg)}
@@ -139,7 +142,7 @@ nav button.on{color:var(--accent)}
 .sheet .top{display:flex;align-items:center;justify-content:space-between;min-height:44px}
 .xbtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:var(--card)}
 .sheet label{margin:0 4px -6px;font-size:13px;color:var(--muted)}
-.sheet input{flex:none;height:50px;padding:0 16px;border-radius:16px;border:1.5px solid #5B6A9E;background:var(--card);color:var(--text);font-family:inherit;font-size:17px;-webkit-user-select:text;user-select:text}
+.sheet input{flex:none;height:50px;padding:0 16px;border-radius:16px;border:1.5px solid var(--line2);background:var(--card);color:var(--text);font-family:inherit;font-size:17px;-webkit-user-select:text;user-select:text}
 .clist{display:flex;flex-direction:column;gap:4px;overflow-y:auto;min-height:0}
 .crow{flex:none;min-height:52px;display:flex;align-items:center;gap:10px;padding:6px 14px;border-radius:14px;background:var(--card);text-align:left}
 .crow.on{background:var(--card2)}
@@ -210,6 +213,55 @@ nav button.on{color:var(--accent)}
 .bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
 .src{display:flex;flex-direction:column;gap:8px;padding:14px 16px;font-size:13px;color:var(--muted)}
 .src b{color:var(--text);font-weight:500}
+.langwrap{position:relative;flex:none}
+.langbtn{display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 14px;border-radius:14px;background:var(--card);font-size:13px;font-weight:600}
+.langbtn svg{color:var(--muted)}
+.menu{position:absolute;right:0;top:50px;z-index:6;display:none;flex-direction:column;min-width:172px;padding:6px;border-radius:16px;background:var(--card2);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.menu.on{display:flex;animation:rise .2s ease-out both}
+.menu button{display:flex;align-items:center;justify-content:space-between;gap:10px;height:44px;padding:0 12px;border-radius:12px;font-size:15px;text-align:left}
+.menu button svg{visibility:hidden;color:var(--accent)}
+.menu button.on{font-weight:600}
+.menu button.on svg{visibility:visible}
+.locbtn{flex:none;height:46px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;background:var(--card2);font-size:15px;font-weight:500}
+.locbtn svg{color:var(--accent)}
+.crow .favm{flex:1;min-width:0;min-height:40px;display:flex;align-items:center;text-align:left}
+.crow .xdel{flex:none;width:44px;height:44px;margin-right:-10px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.frow{display:flex;align-items:center;gap:8px;min-height:58px;padding:6px 0}
+.frow .tx{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.frow .tx b{font-size:16px;font-weight:400}
+.frow .tx span{font-size:13px;color:var(--muted)}
+.frow .btn2{padding:0 12px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:10px 8px}
+.cal .wd{text-align:center;font-size:11px;font-weight:500;color:var(--muted);padding:2px 0 4px}
+.cal button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:48px;border-radius:12px}
+.cal button b{font-size:15px;font-weight:500}
+.cal button span{font-size:11px;color:var(--muted)}
+.cal button.td{background:var(--card2)}
+.cal button.td b{color:var(--accent);font-weight:600}
+.cal button.on{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.cal button.mk::after{content:"";position:absolute;right:6px;top:6px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.cal button.f1{background:var(--accent)}
+.cal button.f1 b,.cal button.f1 span{color:var(--ink)}
+.cal button.f2{box-shadow:inset 0 0 0 1.5px var(--muted)}
+.cal button.f2 b{text-decoration:line-through;color:var(--muted)}
+button.nrow{width:100%;text-align:left}
+.nrow .chev{color:var(--muted)}
+.vrow{display:flex;flex-direction:column;gap:8px;padding:14px 16px 6px;border-radius:18px;background:var(--card)}
+.vrow .qar{font-family:"Noto Naskh Arabic",serif;font-size:23px;line-height:2;text-align:right;-webkit-user-select:text;user-select:text}
+.vrow .qt{font-size:16px;line-height:1.5;-webkit-user-select:text;user-select:text}
+.vrow .vf{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:13px;color:var(--muted)}
+.vrow .ibtn{margin:0 -10px 0 0}
+.ibtn.on{color:var(--accent)}
+.ibtn.on svg{fill:currentColor}
+.steps{display:flex;flex-direction:column;gap:12px;padding:16px}
+.srow{display:flex;gap:12px;font-size:15px;line-height:1.45}
+.srow i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--card2);color:var(--accent);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13px;font-weight:600}
+.zin{display:flex;align-items:center;gap:10px;min-height:54px}
+.zin label{flex:1;font-size:15px}
+.zin input{flex:none;width:132px;height:42px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line2);background:var(--bg);color:var(--text);font-family:inherit;font-size:16px;text-align:right;-webkit-user-select:text;user-select:text}
+textarea{flex:none;width:100%;height:120px;padding:12px;border-radius:14px;border:1.5px solid var(--line2);background:var(--card);color:var(--text);font-family:inherit;font-size:13px;resize:none;-webkit-user-select:text;user-select:text}
+.col{display:flex;flex-direction:column;gap:8px}
+.sub2{font-size:13px;color:var(--muted);padding:0 4px}
 @keyframes tw{50%{opacity:.2}}
 @keyframes flow{to{stroke-dashoffset:-28}}
 @keyframes pulse{from{transform:scale(.8);opacity:.8}to{transform:scale(2.4);opacity:0}}
@@ -227,8 +279,9 @@ nav button.on{color:var(--accent)}
     <span id="cityName"></span>
     <svg class="i s" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--muted)"><path d="M6 9l6 6 6-6"/></svg>
   </button>
-  <div class="seg" id="langSeg">
-    <button data-lang="tr" aria-label="Türkçe">TR</button><button data-lang="de" aria-label="Deutsch">DE</button><button data-lang="en" aria-label="English">EN</button>
+  <div class="langwrap">
+    <button class="langbtn" id="langBtn" aria-haspopup="true"><span id="langCode"></span><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="menu" id="langMenu"></div>
   </div>
 </header>
 
@@ -310,8 +363,11 @@ nav button.on{color:var(--accent)}
   <h2 data-t="sound"></h2>
   <div class="grid2b" id="sounds"></div>
   <p class="foot" id="ezanNote"></p>
+  <div class="card list" id="ezanFiles" style="display:none;padding-right:12px"></div>
+  <div class="card two"><div class="tx"><b data-t="ongoing"></b><span data-t="ongoingSub"></span></div><button class="sw2" id="ongoingSw" role="switch"><span><i></i></span></button></div>
   <div class="card two"><div class="tx"><b data-t="friday"></b><span data-t="fridaySub"></span></div><button class="sw2" id="fridaySw" role="switch"><span><i></i></span></button></div>
   <button class="cta" id="testBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span data-t="test"></span></button>
+  <button class="btn2" id="stopEzanBtn" data-t="stopEzan" style="display:none;align-self:center"></button>
   <div class="card two"><div class="tx"><b data-t="battery"></b><span data-t="batterySub"></span></div><button class="btn2" id="batteryBtn" data-t="open" style="margin-left:auto"></button></div>
 </main>
 
@@ -329,11 +385,12 @@ nav button.on{color:var(--accent)}
 
 <main id="p_zikr" class="pad">
   <div class="phead"><button class="back" data-back="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 data-t="m_zikr"></h1></div>
+  <div class="card two"><div class="tx"><b data-t="seq"></b></div><button class="sw2" id="zikrSeqSw" role="switch"><span><i></i></span></button></div>
   <div class="grid3" id="zikrSel"></div>
   <p class="zar" id="zikrAr" lang="ar" dir="rtl"></p>
   <p class="zmean" id="zikrMean"></p>
   <button class="zbtn" id="zikrBtn"><b id="zikrN">0</b><span id="zikrOf"></span></button>
-  <h2 data-t="zTarget"></h2>
+  <h2 data-t="zTarget" id="zikrTargetH"></h2>
   <div class="grid3" id="zikrTarget"></div>
   <div class="line"><span class="muted" id="zikrRounds" style="font-size:14px"></span><button class="btn2" id="zikrReset" data-t="zReset"></button></div>
 </main>
@@ -341,6 +398,7 @@ nav button.on{color:var(--accent)}
 <main id="p_track" class="pad">
   <div class="phead"><button class="back" data-back="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 data-t="m_track"></h1></div>
   <div class="wk" id="trackWeek"></div>
+  <p class="sub2" id="trackStat"></p>
   <h2 id="trackDay"></h2>
   <div class="card list" id="trackRows"></div>
   <h2 data-t="tKaza"></h2>
@@ -365,6 +423,12 @@ nav button.on{color:var(--accent)}
   <div class="card two" style="padding:12px 12px 12px 16px"><div class="tx"><span data-t="city"></span><b id="cityName2" style="font-size:17px;font-weight:600"></b></div><button class="btn2" id="cityBtn2" data-t="change" style="margin-left:auto"></button></div>
   <h2 data-t="language"></h2>
   <div class="grid3" id="langs"></div>
+  <h2 data-t="lookTitle"></h2>
+  <div class="grid2" id="themes" style="gap:6px"></div>
+  <h2 data-t="accentT"></h2>
+  <div class="grid3" id="accents"></div>
+  <h2 data-t="sizeT"></h2>
+  <div class="grid3" id="sizes"></div>
   <h2 data-t="method"></h2>
   <div class="card" style="padding:4px 14px 4px 16px" id="methods"></div>
   <h2 data-t="asr"></h2>
@@ -376,14 +440,19 @@ nav button.on{color:var(--accent)}
   <div class="grid4" id="mutes"></div>
   <p class="foot" data-t="muteHint"></p>
   <div class="card two"><div class="tx"><b data-t="hadithRemind"></b><span data-t="hadithRemindSub"></span></div><button class="sw2" id="hadithRemindSw" role="switch"><span><i></i></span></button></div>
+  <h2 data-t="backupT"></h2>
+  <div class="grid2" style="gap:6px"><button class="opt" id="exportBtn" data-t="exportB"></button><button class="opt" id="importBtn" data-t="importB"></button></div>
+  <div class="col" id="importBox" style="display:none"><textarea id="importText" spellcheck="false" autocomplete="off"></textarea><button class="cta" id="importDo" data-t="importDo"></button></div>
+  <p class="hint" id="importMsg" aria-live="polite"></p>
+  <p class="foot" data-t="backupHint"></p>
   <p class="foot" data-t="note"></p>
 </main>
 
 <main id="p_info" class="pad">
   <div class="phead"><button class="back" data-back="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 data-t="m_info"></h1></div>
   <div class="card two" style="padding:14px 16px"><div class="tx"><b id="appName" style="font-size:17px;font-weight:600"></b><span id="about"></span></div></div>
-  <h2 data-t="iUpdate"></h2>
-  <div class="card" style="display:flex;flex-direction:column;gap:12px;padding:16px">
+  <h2 data-t="iUpdate" id="updHead"></h2>
+  <div class="card" id="updCard" style="display:flex;flex-direction:column;gap:12px;padding:16px">
     <p id="updStatus" style="font-size:15px"></p>
     <div class="bar" id="updBar" style="display:none"><i id="updBarIn" style="width:0"></i></div>
     <button class="cta" id="updBtn"></button>
@@ -392,6 +461,59 @@ nav button.on{color:var(--accent)}
   <h2 data-t="iSources"></h2>
   <div class="card src" id="sources"></div>
   <p class="foot" data-t="note"></p>
+</main>
+
+<main id="p_hijri" class="pad">
+  <div class="phead"><button class="back" data-back="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 data-t="m_hijri"></h1></div>
+  <div class="mnav"><button class="xbtn" id="hPrev"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><div style="text-align:center"><b id="hMonth"></b><div class="muted" id="hMonthH" style="font-size:13px"></div></div><button class="xbtn" id="hNext"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  <div class="card cal" id="hGrid"></div>
+  <div class="card two" style="padding:12px 16px"><div class="tx"><b id="hSelG"></b><span id="hSelH" style="color:var(--accent);font-size:15px"></span></div></div>
+  <div class="hub" id="hDays"></div>
+  <p class="foot" data-t="hNote"></p>
+</main>
+
+<main id="p_quran" class="pad">
+  <div class="phead"><button class="back" id="qBack"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 id="qTitle"></h1></div>
+  <div class="col" id="qBody"></div>
+  <p class="foot" id="qFoot"></p>
+</main>
+
+<main id="p_dua" class="pad">
+  <div class="phead"><button class="back" data-back="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 data-t="m_dua"></h1></div>
+  <div class="col" id="duaRows" style="gap:10px"></div>
+  <p class="foot" data-t="srcHadith"></p>
+</main>
+
+<main id="p_guide" class="pad">
+  <div class="phead"><button class="back" data-back="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 data-t="m_guide"></h1></div>
+  <h2 data-t="gA"></h2>
+  <div class="card steps" id="guideA"></div>
+  <h2 data-t="gN"></h2>
+  <div class="card steps" id="guideN"></div>
+  <p class="foot" data-t="gNote"></p>
+</main>
+
+<main id="p_fast" class="pad">
+  <div class="phead"><button class="back" data-back="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 data-t="m_fast"></h1></div>
+  <h2 id="fHead"></h2>
+  <div class="card cal" id="fGrid"></div>
+  <p class="sub2" id="fSum"></p>
+  <p class="foot" data-t="fLegend" id="fLegend"></p>
+  <div class="card list"><div class="lrow"><span class="n" data-t="fKaza"></span><span class="step"><button id="fKm" aria-label="−">−</button><b id="fKn">0</b><button id="fKp" aria-label="+">+</button></span></div></div>
+  <section class="quote">
+    <div class="qh"><b data-t="iftarT"></b></div>
+    <p class="qar" lang="ar" dir="rtl">اَللّٰهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ</p>
+    <p class="qt" style="font-style:italic">Allâhümme leke sumtü ve bike âmentü ve aleyke tevekkeltü ve alâ rızkıke eftartü.</p>
+    <p class="qa" data-t="iftarM" style="font-size:14px"></p>
+  </section>
+</main>
+
+<main id="p_zekat" class="pad">
+  <div class="phead"><button class="back" data-back="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 data-t="m_zekat"></h1></div>
+  <div class="card list" style="padding-right:12px"><div class="zin"><label for="zk_cash" data-t="zCash"></label><input id="zk_cash" data-zk="cash" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div><div class="zin"><label for="zk_gold" data-t="zGold"></label><input id="zk_gold" data-zk="gold" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div><div class="zin"><label for="zk_price" data-t="zPrice"></label><input id="zk_price" data-zk="price" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div><div class="zin"><label for="zk_recv" data-t="zRecv"></label><input id="zk_recv" data-zk="recv" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div><div class="zin"><label for="zk_goods" data-t="zGoods"></label><input id="zk_goods" data-zk="goods" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div><div class="zin"><label for="zk_debt" data-t="zDebt"></label><input id="zk_debt" data-zk="debt" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>
+  <div class="grid2"><div class="stat"><span data-t="zNisab"></span><b id="zkNisab"></b></div><div class="stat"><span data-t="zNet"></span><b id="zkNet"></b></div></div>
+  <div class="ram"><div class="l"><b data-t="zDue"></b><span id="zkMsg"></span></div><div class="r" id="zkDue"></div></div>
+  <p class="foot" data-t="zHint"></p>
 </main>
 
 <nav id="nav">
@@ -406,6 +528,7 @@ nav button.on{color:var(--accent)}
   <p class="hint" id="welcome" style="display:none"></p>
   <label for="cq" data-t="cityLabel"></label>
   <input id="cq" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
+  <button class="locbtn" id="locBtn"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg><span data-t="locBtn"></span></button>
   <div class="clist" id="clist"></div>
   <p class="hint" id="cmsg"></p>
   <p class="foot" data-t="geonames" style="margin-top:auto"></p>
@@ -431,23 +554,37 @@ var SKY = [
 ];
 var STARS = [[8, 29, 0], [19, 46, .6], [30, 26, 1.2], [44, 23, .3], [54, 40, 1.6], [48, 11, .9], [72, 13, .4], [82, 34, 1.1], [90, 17, .2], [95, 50, 1.4], [16, 62, .8], [78, 57, 1.9]];
 var METHODS = ['Diyanet (Türkiye)', 'Muslim World League', 'Umm al-Qura (Makkah)', 'Egyptian General Authority', 'ISNA (North America)'];
-var FULL = {tr: 'Türkçe', de: 'Deutsch', en: 'English'};
+var FULL = {tr: 'Türkçe', de: 'Deutsch', en: 'English', fr: 'Français', bs: 'Bosanski'};
+var LANGS = ['tr', 'de', 'en', 'fr', 'bs'];
+var APPNAME = {tr: 'Namaz Vakitleri', de: 'Gebetszeiten', en: 'Prayer Times', fr: 'Heures de prière', bs: 'Namaska vremena'};
+var ACC = {dark: ['#E3B55A', '#5CC8B8', '#E8956E'], light: ['#8A5E0A', '#0B6E60', '#A4491F']};
 var T = {
-  tr: {loc: 'tr-TR', nav3: 'Daha fazla', moreTitle: 'Daha fazla', shortNames: ['İmsak', 'Güneş', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'], m_month: 'Aylık vakitler', m_month_s: 'İmsakiye: ayın bütün vakitleri', m_zikr: 'Zikirmatik', m_zikr_s: 'Tesbih sayacı', m_track: 'Namaz takibi', m_track_s: 'Kılınan namazlar ve kaza sayacı', m_days: 'Dinî günler', m_days_s: 'Kandiller ve bayramlar', m_names: 'Esmaül Hüsna', m_names_s: 'Allah’ın 99 ismi', m_settings_s: 'Şehir, dil, yöntem, düzeltme', m_info: 'Bilgi ve güncelleme', m_info_s: 'Sürüm, kaynaklar', updBadge: 'Güncelleme', hadithTitle: 'Günün hadisi', ayahTitle: 'Günün ayeti', quran: 'Kur’an', share: 'Paylaş', ramDay: function (n) { return 'Ramazan · ' + n + '. gün'; }, iftarIn: function (t) { return 'İftara kalan süre (' + t + ')'; }, sahurIn: function (t) { return 'İmsaka kalan süre (' + t + ')'; }, zTarget: 'Hedef', zReset: 'Sıfırla', zRounds: function (n) { return 'Tamamlanan tur: ' + n; }, zFree: 'Serbest', tToday: 'Bugün', tDone: function (n) { return n + ' / 5 kılındı'; }, tKaza: 'Kaza namazları', tKazaHint: 'Kaza sayaçlarını kendiniz artırıp azaltabilirsiniz.', dRemind: 'Hatırlat', dRemindSub: 'O gün saat 12:00’de bildirim', dToday: 'Bugün', dTomorrow: 'Yarın', dIn: function (n) { return n + ' gün sonra'; }, dNight: 'O günün akşamı başlar', dNote: 'Tarihler Diyanet takvimine göredir (2027 sonuna kadar). Sonraki yıllar güncellemeyle eklenir.', adjTitle: 'Dakika düzeltmesi', adjHint: 'Vakitleri caminizin takvimine göre dakika dakika ayarlayın. Hatırlatmalar da buna uyar.', muteTitle: 'Namaz sırasında sessize al', muteHint: 'Telefon vakitten kısa süre sonra titreşime geçer ve süre bitince eski haline döner.', hadithRemind: 'Günün hadisi bildirimi', hadithRemindSub: 'Her gün saat 09:00’da', iUpdate: 'Güncelleme', iCheck: 'Güncellemeyi denetle', iChecking: 'Denetleniyor…', iUpToDate: 'Uygulama güncel.', iAvail: function (v) { return 'Yeni sürüm var: ' + v; }, iInstall: 'Şimdi güncelle', iDownloading: function (p) { return 'İndiriliyor… %' + p; }, iInstalling: 'Kurulum onayı bekleniyor…', iFailed: 'Güncelleme başarısız oldu.', iError: 'Denetlenemedi. İnternet bağlantınızı kontrol edin.', iIdle: 'Yeni sürüm olup olmadığını denetleyin.', iUpdateHint: 'Güncelleme GitHub’dan indirilir. Android ilk seferde bu uygulamadan kurulum için izin ister.', iSources: 'Kaynaklar', srcCalc: 'Namaz vakitleri cihazda hesaplanır; internet yalnızca güncelleme için kullanılır.', srcCity: 'Şehir verileri: GeoNames (CC BY 4.0)', srcHadith: 'Hadisler: HadeethEnc.com (metinler değiştirilmeden)', srcAyah: 'Ayet mealleri: QuranEnc.com', srcEzan: 'Ezan kaydı: Aaqib Azeez, Wikimedia Commons (CC0)', srcDays: 'Dinî günler: Diyanet İşleri Başkanlığı takvimi', srcFont: 'Yazı tipleri: Rubik, Noto Naskh Arabic (SIL OFL 1.1)', ezanOn: 'Ezan yalnızca namaz vaktinde çalar; önceden hatırlatmada kısa ses kullanılır. Telefon sessizdeyken çalmaz.', ezanOff: 'Bu sürümde ezan kaydı yok.', names: ['İmsak', 'Güneş', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'], next: 'Sıradaki vakit', remaining: 'kalan süre', today: 'Bugünün vakitleri', preview: 'Önizleme', now: 'Şimdi', at: function (t, tm) { return (tm ? 'yarın ' : '') + 'saat ' + t; }, nav0: 'Vakitler', nav1: 'Kıble', nav2: 'Hatırlatma', qiblaTitle: 'Kıble yönü', qiblaHint: 'Telefonu yere paralel tutup çevirin; Kâbe simgesi üstteki oka gelince kıbleye dönmüş olursunuz.', noCompass: 'Bu cihazda pusula sensörü yok. Kıble açısını aşağıda görebilirsiniz.', heading: 'telefon yönü', aligned: 'Kıbleye döndünüz', right: function (n) { return n + '° sağa çevirin'; }, left: function (n) { return n + '° sola çevirin'; }, angle: 'Kıble açısı (kuzeyden)', distance: 'Kâbe’ye uzaklık', calib: 'Pusula sapıyorsa telefonu havada sekiz çizer gibi hareket ettirin ve metal eşyalardan uzak tutun.', card: ['K', 'D', 'G', 'B'], alertsTitle: 'Hatırlatmalar', warnNotif: 'Bildirimler kapalı. Hatırlatma için izin verin.', warnExact: 'Tam zamanında hatırlatma için “Alarmlar ve hatırlatıcılar” iznini açın.', allow: 'İzin ver', perPrayer: 'Vakit bazında', before: 'Önceden hatırlat', off: 'Kapalı', min: 'dk', sound: 'Ses', sounds: ['Ezan', 'Kısa ses', 'Titreşim', 'Sessiz'], friday: 'Cuma namazı', fridaySub: 'Cuma günleri öğleden 45 dk önce', test: 'Bildirimi dene', battery: 'Pil tasarrufu', batterySub: 'Hatırlatmalar gecikirse bu uygulama için pil kısıtlamasını kapatın.', open: 'Aç', settingsTitle: 'Ayarlar', language: 'Dil', method: 'Hesaplama yöntemi', def: 'Varsayılan', asr: 'İkindi hesabı', asrOpts: ['Standart (Şâfiî)', 'Hanefî'], city: 'Şehir', change: 'Değiştir', note: 'Vakitler cihazda astronomik olarak hesaplanır. Diyanet yöntemi resmî takvimle genelde ±1 dakika uyumludur; 45° enlemin kuzeyinde yaz aylarında imsak ve yatsı birkaç dakika farklı olabilir.', cityTitle: 'Şehir seç', welcome: 'Hoş geldiniz! Namaz vakitleri için şehrinizi yazın.', cityLabel: 'Şehir adı', cityPh: 'örn. Berlin', typeMore: 'En az iki harf yazın.', searching: 'Aranıyor…', noCity: 'Şehir bulunamadı. Yazımı kontrol edin veya yakındaki daha büyük bir şehri deneyin.', geonames: 'Şehir verileri: GeoNames (CC BY 4.0)', close: 'Kapat', bell: function (n) { return n + ' hatırlatması'; }},
-  de: {loc: 'de-DE', nav3: 'Mehr', moreTitle: 'Mehr', shortNames: ['Fajr', 'Aufg.', 'Dhuhr', 'Asr', 'Magh.', 'Isha'], m_month: 'Monatsübersicht', m_month_s: 'İmsakiye: alle Zeiten des Monats', m_zikr: 'Zikirmatik', m_zikr_s: 'Tasbih-Zähler', m_track: 'Gebets-Tracker', m_track_s: 'Verrichtete Gebete und Kaza-Zähler', m_days: 'Religiöse Tage', m_days_s: 'Kandil-Nächte und Feste', m_names: 'Esmaül Hüsna', m_names_s: 'Die 99 Namen Allahs', m_settings_s: 'Stadt, Sprache, Methode, Korrektur', m_info: 'Info & Update', m_info_s: 'Version, Quellen', updBadge: 'Update', hadithTitle: 'Hadis des Tages', ayahTitle: 'Ayet des Tages', quran: 'Koran', share: 'Teilen', ramDay: function (n) { return 'Ramadan · Tag ' + n; }, iftarIn: function (t) { return 'Zeit bis Iftar (' + t + ')'; }, sahurIn: function (t) { return 'Zeit bis Imsak (' + t + ')'; }, zTarget: 'Ziel', zReset: 'Zurücksetzen', zRounds: function (n) { return 'Abgeschlossene Runden: ' + n; }, zFree: 'Frei', tToday: 'Heute', tDone: function (n) { return n + ' von 5 verrichtet'; }, tKaza: 'Nachzuholende Gebete (Kaza)', tKazaHint: 'Die Kaza-Zähler kannst du selbst hoch- und herunterzählen.', dRemind: 'Erinnern', dRemindSub: 'Benachrichtigung am Tag um 12:00 Uhr', dToday: 'Heute', dTomorrow: 'Morgen', dIn: function (n) { return 'in ' + n + ' Tagen'; }, dNight: 'Beginnt am Abend dieses Tages', dNote: 'Termine nach dem Diyanet-Kalender (bis Ende 2027). Weitere Jahre kommen per Update.', adjTitle: 'Minutenkorrektur', adjHint: 'Passe die Zeiten minutenweise an den Kalender deiner Moschee an. Die Erinnerungen richten sich danach.', muteTitle: 'Stumm während des Gebets', muteHint: 'Das Handy schaltet kurz nach der Gebetszeit auf Vibration und danach wieder zurück.', hadithRemind: 'Hadis des Tages als Benachrichtigung', hadithRemindSub: 'Täglich um 09:00 Uhr', iUpdate: 'Update', iCheck: 'Nach Update suchen', iChecking: 'Suche …', iUpToDate: 'Die App ist aktuell.', iAvail: function (v) { return 'Neue Version verfügbar: ' + v; }, iInstall: 'Jetzt aktualisieren', iDownloading: function (p) { return 'Lade herunter … ' + p + ' %'; }, iInstalling: 'Warte auf die Bestätigung der Installation …', iFailed: 'Das Update ist fehlgeschlagen.', iError: 'Prüfung nicht möglich. Bitte Internetverbindung prüfen.', iIdle: 'Prüfe, ob es eine neue Version gibt.', iUpdateHint: 'Das Update wird von GitHub geladen. Android fragt beim ersten Mal, ob diese App installieren darf.', iSources: 'Quellen', srcCalc: 'Die Gebetszeiten werden auf dem Gerät berechnet; das Internet wird nur für Updates genutzt.', srcCity: 'Städtedaten: GeoNames (CC BY 4.0)', srcHadith: 'Hadithe: HadeethEnc.com (Texte unverändert)', srcAyah: 'Koranübersetzungen: QuranEnc.com', srcEzan: 'Ezan-Aufnahme: Aaqib Azeez, Wikimedia Commons (CC0)', srcDays: 'Religiöse Tage: Kalender des Diyanet', srcFont: 'Schriften: Rubik, Noto Naskh Arabic (SIL OFL 1.1)', ezanOn: 'Der Ezan erklingt nur zur Gebetszeit; die Vorab-Erinnerung nutzt den kurzen Ton. Bei stummem Handy bleibt er aus.', ezanOff: 'In dieser Version ist keine Ezan-Aufnahme enthalten.', names: ['Fajr', 'Sonnenaufgang', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'], next: 'Nächstes Gebet', remaining: 'verbleibend', today: 'Heutige Zeiten', preview: 'Vorschau', now: 'Jetzt', at: function (t, tm) { return (tm ? 'morgen ' : '') + 'um ' + t + ' Uhr'; }, nav0: 'Zeiten', nav1: 'Qibla', nav2: 'Erinnerung', qiblaTitle: 'Qibla-Richtung', qiblaHint: 'Halte das Handy flach und drehe dich, bis das Kaaba-Symbol oben am Pfeil steht.', noCompass: 'Dieses Gerät hat keinen Kompass-Sensor. Den Qibla-Winkel siehst du unten.', heading: 'Blickrichtung', aligned: 'Auf die Qibla ausgerichtet', right: function (n) { return n + '° nach rechts drehen'; }, left: function (n) { return n + '° nach links drehen'; }, angle: 'Qibla-Winkel (ab Nord)', distance: 'Entfernung zur Kaaba', calib: 'Zeigt der Kompass falsch, bewege das Handy in einer Acht durch die Luft und halte es von Metall fern.', card: ['N', 'O', 'S', 'W'], alertsTitle: 'Erinnerungen', warnNotif: 'Benachrichtigungen sind aus. Bitte erlauben, damit die App erinnern kann.', warnExact: 'Für pünktliche Erinnerungen bitte „Wecker und Erinnerungen“ erlauben.', allow: 'Erlauben', perPrayer: 'Pro Gebet', before: 'Vorab erinnern', off: 'Aus', min: 'Min', sound: 'Ton', sounds: ['Ezan', 'Signalton', 'Vibration', 'Stumm'], friday: 'Freitagsgebet', fridaySub: 'Freitags 45 Min vor Dhuhr', test: 'Benachrichtigung testen', battery: 'Akku-Optimierung', batterySub: 'Kommen Erinnerungen verspätet, die Akku-Beschränkung für diese App ausschalten.', open: 'Öffnen', settingsTitle: 'Einstellungen', language: 'Sprache', method: 'Berechnungsmethode', def: 'Standard', asr: 'Asr-Berechnung', asrOpts: ['Standard (Schafi)', 'Hanafi'], city: 'Stadt', change: 'Ändern', note: 'Die Zeiten werden auf dem Gerät astronomisch berechnet. Die Diyanet-Methode stimmt in der Regel auf ±1 Minute mit dem offiziellen Kalender überein; nördlich von 45° Breite können Imsak und Isha im Sommer um einige Minuten abweichen.', cityTitle: 'Stadt wählen', welcome: 'Willkommen! Gib deine Stadt ein, um die Gebetszeiten zu sehen.', cityLabel: 'Stadtname', cityPh: 'z. B. Berlin', typeMore: 'Bitte mindestens zwei Buchstaben eingeben.', searching: 'Suche …', noCity: 'Keine Stadt gefunden. Prüfe die Schreibweise oder nimm eine größere Stadt in der Nähe.', geonames: 'Städtedaten: GeoNames (CC BY 4.0)', close: 'Schließen', bell: function (n) { return 'Erinnerung für ' + n; }},
-  en: {loc: 'en-GB', nav3: 'More', moreTitle: 'More', shortNames: ['Fajr', 'Rise', 'Dhuhr', 'Asr', 'Magh.', 'Isha'], m_month: 'Monthly timetable', m_month_s: 'All times of the month', m_zikr: 'Dhikr counter', m_zikr_s: 'Tasbih counter', m_track: 'Prayer tracker', m_track_s: 'Completed prayers and missed-prayer counter', m_days: 'Religious days', m_days_s: 'Holy nights and festivals', m_names: 'Asma ul-Husna', m_names_s: 'The 99 names of Allah', m_settings_s: 'City, language, method, adjustment', m_info: 'Info & update', m_info_s: 'Version, sources', updBadge: 'Update', hadithTitle: 'Hadith of the day', ayahTitle: 'Verse of the day', quran: 'Qur’an', share: 'Share', ramDay: function (n) { return 'Ramadan · day ' + n; }, iftarIn: function (t) { return 'Time until iftar (' + t + ')'; }, sahurIn: function (t) { return 'Time until Fajr (' + t + ')'; }, zTarget: 'Target', zReset: 'Reset', zRounds: function (n) { return 'Completed rounds: ' + n; }, zFree: 'Free', tToday: 'Today', tDone: function (n) { return n + ' of 5 completed'; }, tKaza: 'Missed prayers (qada)', tKazaHint: 'You can raise and lower the qada counters yourself.', dRemind: 'Remind me', dRemindSub: 'Notification on the day at 12:00', dToday: 'Today', dTomorrow: 'Tomorrow', dIn: function (n) { return 'in ' + n + ' days'; }, dNight: 'Begins on the evening of this day', dNote: 'Dates follow the Diyanet calendar (until the end of 2027). Later years arrive with an update.', adjTitle: 'Minute adjustment', adjHint: 'Fine-tune the times to match your mosque’s calendar. Reminders follow the adjusted times.', muteTitle: 'Silent during prayer', muteHint: 'The phone switches to vibrate shortly after the prayer time and back afterwards.', hadithRemind: 'Hadith of the day notification', hadithRemindSub: 'Daily at 09:00', iUpdate: 'Update', iCheck: 'Check for update', iChecking: 'Checking…', iUpToDate: 'The app is up to date.', iAvail: function (v) { return 'New version available: ' + v; }, iInstall: 'Update now', iDownloading: function (p) { return 'Downloading… ' + p + '%'; }, iInstalling: 'Waiting for you to confirm the installation…', iFailed: 'The update failed.', iError: 'Could not check. Please check your internet connection.', iIdle: 'Check whether a new version is available.', iUpdateHint: 'The update is downloaded from GitHub. The first time, Android asks whether this app may install it.', iSources: 'Sources', srcCalc: 'Prayer times are calculated on the device; the internet is only used for updates.', srcCity: 'City data: GeoNames (CC BY 4.0)', srcHadith: 'Hadiths: HadeethEnc.com (texts unchanged)', srcAyah: 'Qur’an translations: QuranEnc.com', srcEzan: 'Adhan recording: Aaqib Azeez, Wikimedia Commons (CC0)', srcDays: 'Religious days: Diyanet calendar', srcFont: 'Fonts: Rubik, Noto Naskh Arabic (SIL OFL 1.1)', ezanOn: 'The adhan only plays at the prayer time; the advance reminder uses the short tone. It stays silent when the phone is muted.', ezanOff: 'This version does not include an adhan recording.', names: ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'], next: 'Next prayer', remaining: 'remaining', today: 'Today’s times', preview: 'Preview', now: 'Now', at: function (t, tm) { return (tm ? 'tomorrow ' : '') + 'at ' + t; }, nav0: 'Times', nav1: 'Qibla', nav2: 'Reminders', qiblaTitle: 'Qibla direction', qiblaHint: 'Hold your phone flat and turn until the Kaaba symbol sits at the arrow on top.', noCompass: 'This device has no compass sensor. The Qibla angle is shown below.', heading: 'heading', aligned: 'Facing the Qibla', right: function (n) { return 'Turn ' + n + '° to the right'; }, left: function (n) { return 'Turn ' + n + '° to the left'; }, angle: 'Qibla angle (from north)', distance: 'Distance to the Kaaba', calib: 'If the compass is off, move the phone in a figure of eight and keep it away from metal.', card: ['N', 'E', 'S', 'W'], alertsTitle: 'Reminders', warnNotif: 'Notifications are off. Please allow them so the app can remind you.', warnExact: 'For punctual reminders, please allow “Alarms & reminders”.', allow: 'Allow', perPrayer: 'Per prayer', before: 'Remind in advance', off: 'Off', min: 'min', sound: 'Sound', sounds: ['Adhan', 'Tone', 'Vibration', 'Silent'], friday: 'Friday prayer', fridaySub: 'Fridays, 45 min before Dhuhr', test: 'Test notification', battery: 'Battery optimisation', batterySub: 'If reminders arrive late, turn off battery restrictions for this app.', open: 'Open', settingsTitle: 'Settings', language: 'Language', method: 'Calculation method', def: 'Default', asr: 'Asr calculation', asrOpts: ['Standard (Shafi)', 'Hanafi'], city: 'City', change: 'Change', note: 'Times are calculated astronomically on the device. The Diyanet method usually matches the official calendar within ±1 minute; north of 45° latitude, Fajr and Isha can differ by a few minutes in summer.', cityTitle: 'Choose a city', welcome: 'Welcome! Enter your city to see the prayer times.', cityLabel: 'City name', cityPh: 'e.g. Berlin', typeMore: 'Please type at least two letters.', searching: 'Searching…', noCity: 'No city found. Check the spelling or try a larger city nearby.', geonames: 'City data: GeoNames (CC BY 4.0)', close: 'Close', bell: function (n) { return 'Reminder for ' + n; }}
+  tr: {loc: 'tr-TR', nav3: 'Daha fazla', moreTitle: 'Daha fazla', shortNames: ['İmsak', 'Güneş', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'], m_month: 'Aylık vakitler', m_month_s: 'İmsakiye: ayın bütün vakitleri', m_zikr: 'Zikirmatik', m_zikr_s: 'Tesbih sayacı', m_track: 'Namaz takibi', m_track_s: 'Kılınan namazlar ve kaza sayacı', m_days: 'Dinî günler', m_days_s: 'Kandiller ve bayramlar', m_names: 'Esmaül Hüsna', m_names_s: 'Allah’ın 99 ismi', m_settings_s: 'Şehir, dil, görünüm, yedekleme', m_info: 'Bilgi ve güncelleme', m_info_s: 'Sürüm, kaynaklar', updBadge: 'Güncelleme', hadithTitle: 'Günün hadisi', ayahTitle: 'Günün ayeti', quran: 'Kur’an', share: 'Paylaş', ramDay: function (n) { return 'Ramazan · ' + n + '. gün'; }, iftarIn: function (t) { return 'İftara kalan süre (' + t + ')'; }, sahurIn: function (t) { return 'İmsaka kalan süre (' + t + ')'; }, zTarget: 'Hedef', zReset: 'Sıfırla', zRounds: function (n) { return 'Tamamlanan tur: ' + n; }, zFree: 'Serbest', tToday: 'Bugün', tDone: function (n) { return n + ' / 5 kılındı'; }, tKaza: 'Kaza namazları', tKazaHint: 'Kaza sayaçlarını kendiniz artırıp azaltabilirsiniz.', dRemind: 'Hatırlat', dRemindSub: 'O gün saat 12:00’de bildirim', dToday: 'Bugün', dTomorrow: 'Yarın', dIn: function (n) { return n + ' gün sonra'; }, dNight: 'O günün akşamı başlar', dNote: 'Tarihler Diyanet takvimine göredir (2027 sonuna kadar). Sonraki yıllar güncellemeyle eklenir.', adjTitle: 'Dakika düzeltmesi', adjHint: 'Vakitleri caminizin takvimine göre dakika dakika ayarlayın. Hatırlatmalar da buna uyar.', muteTitle: 'Namaz sırasında sessize al', muteHint: 'Telefon vakitten kısa süre sonra titreşime geçer ve süre bitince eski haline döner.', hadithRemind: 'Günün hadisi bildirimi', hadithRemindSub: 'Her gün saat 09:00’da', iUpdate: 'Güncelleme', iCheck: 'Güncellemeyi denetle', iChecking: 'Denetleniyor…', iUpToDate: 'Uygulama güncel.', iAvail: function (v) { return 'Yeni sürüm var: ' + v; }, iInstall: 'Şimdi güncelle', iDownloading: function (p) { return 'İndiriliyor… %' + p; }, iInstalling: 'Kurulum onayı bekleniyor…', iFailed: 'Güncelleme başarısız oldu.', iError: 'Denetlenemedi. İnternet bağlantınızı kontrol edin.', iIdle: 'Yeni sürüm olup olmadığını denetleyin.', iUpdateHint: 'Güncelleme GitHub’dan indirilir. Android ilk seferde bu uygulamadan kurulum için izin ister.', iSources: 'Kaynaklar', srcCalc: 'Namaz vakitleri cihazda hesaplanır; internet yalnızca güncelleme için kullanılır.', srcCity: 'Şehir verileri: GeoNames (CC BY 4.0)', srcHadith: 'Hadisler: HadeethEnc.com (metinler değiştirilmeden)', srcAyah: 'Ayet mealleri: QuranEnc.com', srcEzan: 'Ezan kaydı: Aaqib Azeez, Wikimedia Commons (CC0)', srcDays: 'Dinî günler: Diyanet İşleri Başkanlığı takvimi', srcFont: 'Yazı tipleri: Rubik, Noto Naskh Arabic (SIL OFL 1.1)', ezanOn: 'Ezan yalnızca namaz vaktinde çalar; önceden hatırlatmada kısa ses kullanılır. Telefon sessizdeyken çalmaz.', ezanOff: 'Bu sürümde ezan kaydı yok.', names: ['İmsak', 'Güneş', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'], next: 'Sıradaki vakit', remaining: 'kalan süre', today: 'Bugünün vakitleri', preview: 'Önizleme', now: 'Şimdi', at: function (t, tm) { return (tm ? 'yarın ' : '') + 'saat ' + t; }, nav0: 'Vakitler', nav1: 'Kıble', nav2: 'Hatırlatma', qiblaTitle: 'Kıble yönü', qiblaHint: 'Telefonu yere paralel tutup çevirin; Kâbe simgesi üstteki oka gelince kıbleye dönmüş olursunuz.', noCompass: 'Bu cihazda pusula sensörü yok. Kıble açısını aşağıda görebilirsiniz.', heading: 'telefon yönü', aligned: 'Kıbleye döndünüz', right: function (n) { return n + '° sağa çevirin'; }, left: function (n) { return n + '° sola çevirin'; }, angle: 'Kıble açısı (kuzeyden)', distance: 'Kâbe’ye uzaklık', calib: 'Pusula sapıyorsa telefonu havada sekiz çizer gibi hareket ettirin ve metal eşyalardan uzak tutun.', card: ['K', 'D', 'G', 'B'], alertsTitle: 'Hatırlatmalar', warnNotif: 'Bildirimler kapalı. Hatırlatma için izin verin.', warnExact: 'Tam zamanında hatırlatma için “Alarmlar ve hatırlatıcılar” iznini açın.', allow: 'İzin ver', perPrayer: 'Vakit bazında', before: 'Önceden hatırlat', off: 'Kapalı', min: 'dk', sound: 'Ses', sounds: ['Ezan', 'Kısa ses', 'Titreşim', 'Sessiz'], friday: 'Cuma namazı', fridaySub: 'Cuma günleri öğleden 45 dk önce', test: 'Bildirimi dene', battery: 'Pil tasarrufu', batterySub: 'Hatırlatmalar gecikirse bu uygulama için pil kısıtlamasını kapatın.', open: 'Aç', settingsTitle: 'Ayarlar', language: 'Dil', method: 'Hesaplama yöntemi', def: 'Varsayılan', asr: 'İkindi hesabı', asrOpts: ['Standart (Şâfiî)', 'Hanefî'], city: 'Şehir', change: 'Değiştir', note: 'Vakitler cihazda astronomik olarak hesaplanır. Diyanet yöntemi resmî takvimle genelde ±1 dakika uyumludur; 45° enlemin kuzeyinde yaz aylarında imsak ve yatsı birkaç dakika farklı olabilir.', cityTitle: 'Şehir seç', welcome: 'Hoş geldiniz! Namaz vakitleri için şehrinizi yazın.', cityLabel: 'Şehir adı', cityPh: 'örn. Berlin', typeMore: 'En az iki harf yazın.', searching: 'Aranıyor…', noCity: 'Şehir bulunamadı. Yazımı kontrol edin veya yakındaki daha büyük bir şehri deneyin.', geonames: 'Şehir verileri: GeoNames (CC BY 4.0)', close: 'Kapat', bell: function (n) { return n + ' hatırlatması'; }},
+  de: {loc: 'de-DE', nav3: 'Mehr', moreTitle: 'Mehr', shortNames: ['Fajr', 'Aufg.', 'Dhuhr', 'Asr', 'Magh.', 'Isha'], m_month: 'Monatsübersicht', m_month_s: 'İmsakiye: alle Zeiten des Monats', m_zikr: 'Zikirmatik', m_zikr_s: 'Tasbih-Zähler', m_track: 'Gebets-Tracker', m_track_s: 'Verrichtete Gebete und Kaza-Zähler', m_days: 'Religiöse Tage', m_days_s: 'Kandil-Nächte und Feste', m_names: 'Esmaül Hüsna', m_names_s: 'Die 99 Namen Allahs', m_settings_s: 'Stadt, Sprache, Darstellung, Sicherung', m_info: 'Info & Update', m_info_s: 'Version, Quellen', updBadge: 'Update', hadithTitle: 'Hadis des Tages', ayahTitle: 'Ayet des Tages', quran: 'Koran', share: 'Teilen', ramDay: function (n) { return 'Ramadan · Tag ' + n; }, iftarIn: function (t) { return 'Zeit bis Iftar (' + t + ')'; }, sahurIn: function (t) { return 'Zeit bis Imsak (' + t + ')'; }, zTarget: 'Ziel', zReset: 'Zurücksetzen', zRounds: function (n) { return 'Abgeschlossene Runden: ' + n; }, zFree: 'Frei', tToday: 'Heute', tDone: function (n) { return n + ' von 5 verrichtet'; }, tKaza: 'Nachzuholende Gebete (Kaza)', tKazaHint: 'Die Kaza-Zähler kannst du selbst hoch- und herunterzählen.', dRemind: 'Erinnern', dRemindSub: 'Benachrichtigung am Tag um 12:00 Uhr', dToday: 'Heute', dTomorrow: 'Morgen', dIn: function (n) { return 'in ' + n + ' Tagen'; }, dNight: 'Beginnt am Abend dieses Tages', dNote: 'Termine nach dem Diyanet-Kalender (bis Ende 2027). Weitere Jahre kommen per Update.', adjTitle: 'Minutenkorrektur', adjHint: 'Passe die Zeiten minutenweise an den Kalender deiner Moschee an. Die Erinnerungen richten sich danach.', muteTitle: 'Stumm während des Gebets', muteHint: 'Das Handy schaltet kurz nach der Gebetszeit auf Vibration und danach wieder zurück.', hadithRemind: 'Hadis des Tages als Benachrichtigung', hadithRemindSub: 'Täglich um 09:00 Uhr', iUpdate: 'Update', iCheck: 'Nach Update suchen', iChecking: 'Suche …', iUpToDate: 'Die App ist aktuell.', iAvail: function (v) { return 'Neue Version verfügbar: ' + v; }, iInstall: 'Jetzt aktualisieren', iDownloading: function (p) { return 'Lade herunter … ' + p + ' %'; }, iInstalling: 'Warte auf die Bestätigung der Installation …', iFailed: 'Das Update ist fehlgeschlagen.', iError: 'Prüfung nicht möglich. Bitte Internetverbindung prüfen.', iIdle: 'Prüfe, ob es eine neue Version gibt.', iUpdateHint: 'Das Update wird von GitHub geladen. Android fragt beim ersten Mal, ob diese App installieren darf.', iSources: 'Quellen', srcCalc: 'Die Gebetszeiten werden auf dem Gerät berechnet; das Internet wird nur für Updates genutzt.', srcCity: 'Städtedaten: GeoNames (CC BY 4.0)', srcHadith: 'Hadithe: HadeethEnc.com (Texte unverändert)', srcAyah: 'Koranübersetzungen: QuranEnc.com', srcEzan: 'Ezan-Aufnahme: Aaqib Azeez, Wikimedia Commons (CC0)', srcDays: 'Religiöse Tage: Kalender des Diyanet', srcFont: 'Schriften: Rubik, Noto Naskh Arabic (SIL OFL 1.1)', ezanOn: 'Der Ezan erklingt nur zur Gebetszeit; die Vorab-Erinnerung nutzt den kurzen Ton. Bei stummem Handy bleibt er aus.', ezanOff: 'In dieser Version ist keine Ezan-Aufnahme enthalten.', names: ['Fajr', 'Sonnenaufgang', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'], next: 'Nächstes Gebet', remaining: 'verbleibend', today: 'Heutige Zeiten', preview: 'Vorschau', now: 'Jetzt', at: function (t, tm) { return (tm ? 'morgen ' : '') + 'um ' + t + ' Uhr'; }, nav0: 'Zeiten', nav1: 'Qibla', nav2: 'Erinnerung', qiblaTitle: 'Qibla-Richtung', qiblaHint: 'Halte das Handy flach und drehe dich, bis das Kaaba-Symbol oben am Pfeil steht.', noCompass: 'Dieses Gerät hat keinen Kompass-Sensor. Den Qibla-Winkel siehst du unten.', heading: 'Blickrichtung', aligned: 'Auf die Qibla ausgerichtet', right: function (n) { return n + '° nach rechts drehen'; }, left: function (n) { return n + '° nach links drehen'; }, angle: 'Qibla-Winkel (ab Nord)', distance: 'Entfernung zur Kaaba', calib: 'Zeigt der Kompass falsch, bewege das Handy in einer Acht durch die Luft und halte es von Metall fern.', card: ['N', 'O', 'S', 'W'], alertsTitle: 'Erinnerungen', warnNotif: 'Benachrichtigungen sind aus. Bitte erlauben, damit die App erinnern kann.', warnExact: 'Für pünktliche Erinnerungen bitte „Wecker und Erinnerungen“ erlauben.', allow: 'Erlauben', perPrayer: 'Pro Gebet', before: 'Vorab erinnern', off: 'Aus', min: 'Min', sound: 'Ton', sounds: ['Ezan', 'Signalton', 'Vibration', 'Stumm'], friday: 'Freitagsgebet', fridaySub: 'Freitags 45 Min vor Dhuhr', test: 'Benachrichtigung testen', battery: 'Akku-Optimierung', batterySub: 'Kommen Erinnerungen verspätet, die Akku-Beschränkung für diese App ausschalten.', open: 'Öffnen', settingsTitle: 'Einstellungen', language: 'Sprache', method: 'Berechnungsmethode', def: 'Standard', asr: 'Asr-Berechnung', asrOpts: ['Standard (Schafi)', 'Hanafi'], city: 'Stadt', change: 'Ändern', note: 'Die Zeiten werden auf dem Gerät astronomisch berechnet. Die Diyanet-Methode stimmt in der Regel auf ±1 Minute mit dem offiziellen Kalender überein; nördlich von 45° Breite können Imsak und Isha im Sommer um einige Minuten abweichen.', cityTitle: 'Stadt wählen', welcome: 'Willkommen! Gib deine Stadt ein, um die Gebetszeiten zu sehen.', cityLabel: 'Stadtname', cityPh: 'z. B. Berlin', typeMore: 'Bitte mindestens zwei Buchstaben eingeben.', searching: 'Suche …', noCity: 'Keine Stadt gefunden. Prüfe die Schreibweise oder nimm eine größere Stadt in der Nähe.', geonames: 'Städtedaten: GeoNames (CC BY 4.0)', close: 'Schließen', bell: function (n) { return 'Erinnerung für ' + n; }},
+  en: {loc: 'en-GB', nav3: 'More', moreTitle: 'More', shortNames: ['Fajr', 'Rise', 'Dhuhr', 'Asr', 'Magh.', 'Isha'], m_month: 'Monthly timetable', m_month_s: 'All times of the month', m_zikr: 'Dhikr counter', m_zikr_s: 'Tasbih counter', m_track: 'Prayer tracker', m_track_s: 'Completed prayers and missed-prayer counter', m_days: 'Religious days', m_days_s: 'Holy nights and festivals', m_names: 'Asma ul-Husna', m_names_s: 'The 99 names of Allah', m_settings_s: 'City, language, appearance, backup', m_info: 'Info & update', m_info_s: 'Version, sources', updBadge: 'Update', hadithTitle: 'Hadith of the day', ayahTitle: 'Verse of the day', quran: 'Qur’an', share: 'Share', ramDay: function (n) { return 'Ramadan · day ' + n; }, iftarIn: function (t) { return 'Time until iftar (' + t + ')'; }, sahurIn: function (t) { return 'Time until Fajr (' + t + ')'; }, zTarget: 'Target', zReset: 'Reset', zRounds: function (n) { return 'Completed rounds: ' + n; }, zFree: 'Free', tToday: 'Today', tDone: function (n) { return n + ' of 5 completed'; }, tKaza: 'Missed prayers (qada)', tKazaHint: 'You can raise and lower the qada counters yourself.', dRemind: 'Remind me', dRemindSub: 'Notification on the day at 12:00', dToday: 'Today', dTomorrow: 'Tomorrow', dIn: function (n) { return 'in ' + n + ' days'; }, dNight: 'Begins on the evening of this day', dNote: 'Dates follow the Diyanet calendar (until the end of 2027). Later years arrive with an update.', adjTitle: 'Minute adjustment', adjHint: 'Fine-tune the times to match your mosque’s calendar. Reminders follow the adjusted times.', muteTitle: 'Silent during prayer', muteHint: 'The phone switches to vibrate shortly after the prayer time and back afterwards.', hadithRemind: 'Hadith of the day notification', hadithRemindSub: 'Daily at 09:00', iUpdate: 'Update', iCheck: 'Check for update', iChecking: 'Checking…', iUpToDate: 'The app is up to date.', iAvail: function (v) { return 'New version available: ' + v; }, iInstall: 'Update now', iDownloading: function (p) { return 'Downloading… ' + p + '%'; }, iInstalling: 'Waiting for you to confirm the installation…', iFailed: 'The update failed.', iError: 'Could not check. Please check your internet connection.', iIdle: 'Check whether a new version is available.', iUpdateHint: 'The update is downloaded from GitHub. The first time, Android asks whether this app may install it.', iSources: 'Sources', srcCalc: 'Prayer times are calculated on the device; the internet is only used for updates.', srcCity: 'City data: GeoNames (CC BY 4.0)', srcHadith: 'Hadiths: HadeethEnc.com (texts unchanged)', srcAyah: 'Qur’an translations: QuranEnc.com', srcEzan: 'Adhan recording: Aaqib Azeez, Wikimedia Commons (CC0)', srcDays: 'Religious days: Diyanet calendar', srcFont: 'Fonts: Rubik, Noto Naskh Arabic (SIL OFL 1.1)', ezanOn: 'The adhan only plays at the prayer time; the advance reminder uses the short tone. It stays silent when the phone is muted.', ezanOff: 'This version does not include an adhan recording.', names: ['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'], next: 'Next prayer', remaining: 'remaining', today: 'Today’s times', preview: 'Preview', now: 'Now', at: function (t, tm) { return (tm ? 'tomorrow ' : '') + 'at ' + t; }, nav0: 'Times', nav1: 'Qibla', nav2: 'Reminders', qiblaTitle: 'Qibla direction', qiblaHint: 'Hold your phone flat and turn until the Kaaba symbol sits at the arrow on top.', noCompass: 'This device has no compass sensor. The Qibla angle is shown below.', heading: 'heading', aligned: 'Facing the Qibla', right: function (n) { return 'Turn ' + n + '° to the right'; }, left: function (n) { return 'Turn ' + n + '° to the left'; }, angle: 'Qibla angle (from north)', distance: 'Distance to the Kaaba', calib: 'If the compass is off, move the phone in a figure of eight and keep it away from metal.', card: ['N', 'E', 'S', 'W'], alertsTitle: 'Reminders', warnNotif: 'Notifications are off. Please allow them so the app can remind you.', warnExact: 'For punctual reminders, please allow “Alarms & reminders”.', allow: 'Allow', perPrayer: 'Per prayer', before: 'Remind in advance', off: 'Off', min: 'min', sound: 'Sound', sounds: ['Adhan', 'Tone', 'Vibration', 'Silent'], friday: 'Friday prayer', fridaySub: 'Fridays, 45 min before Dhuhr', test: 'Test notification', battery: 'Battery optimisation', batterySub: 'If reminders arrive late, turn off battery restrictions for this app.', open: 'Open', settingsTitle: 'Settings', language: 'Language', method: 'Calculation method', def: 'Default', asr: 'Asr calculation', asrOpts: ['Standard (Shafi)', 'Hanafi'], city: 'City', change: 'Change', note: 'Times are calculated astronomically on the device. The Diyanet method usually matches the official calendar within ±1 minute; north of 45° latitude, Fajr and Isha can differ by a few minutes in summer.', cityTitle: 'Choose a city', welcome: 'Welcome! Enter your city to see the prayer times.', cityLabel: 'City name', cityPh: 'e.g. Berlin', typeMore: 'Please type at least two letters.', searching: 'Searching…', noCity: 'No city found. Check the spelling or try a larger city nearby.', geonames: 'City data: GeoNames (CC BY 4.0)', close: 'Close', bell: function (n) { return 'Reminder for ' + n; }}
 };
 
+T.fr = Object.assign({"loc":"fr-FR","names":["Fajr","Lever du soleil","Dhuhr","Asr","Maghrib","Isha"],"next":"Prochaine prière","remaining":"restant","today":"Horaires du jour","preview":"Aperçu","now":"Maintenant","nav0":"Horaires","nav1":"Qibla","nav2":"Rappels","qiblaTitle":"Direction de la Qibla","qiblaHint":"Tenez le téléphone à plat et tournez-vous jusqu’à ce que le symbole de la Kaaba soit sous la flèche.","noCompass":"Cet appareil n’a pas de boussole. L’angle de la Qibla est indiqué ci-dessous.","heading":"orientation","aligned":"Orienté vers la Qibla","angle":"Angle de la Qibla (depuis le nord)","distance":"Distance jusqu’à la Kaaba","calib":"Si la boussole dévie, décrivez un huit avec le téléphone et éloignez-le du métal.","card":["N","E","S","O"],"alertsTitle":"Rappels","warnNotif":"Les notifications sont désactivées. Autorisez-les pour recevoir les rappels.","warnExact":"Pour des rappels ponctuels, autorisez « Alarmes et rappels ».","allow":"Autoriser","perPrayer":"Par prière","before":"Rappel anticipé","off":"Non","min":"min","sound":"Son","sounds":["Adhan","Signal","Vibration","Muet"],"friday":"Prière du vendredi","fridaySub":"Le vendredi, 45 min avant Dhuhr","test":"Tester la notification","battery":"Optimisation de la batterie","batterySub":"Si les rappels arrivent en retard, désactivez la restriction de batterie pour cette appli.","open":"Ouvrir","settingsTitle":"Réglages","language":"Langue","method":"Méthode de calcul","def":"Par défaut","asr":"Calcul de l’Asr","asrOpts":["Standard (chaféite)","Hanafite"],"city":"Ville","change":"Modifier","note":"Les horaires sont calculés sur l’appareil. La méthode Diyanet correspond en général au calendrier officiel à ±1 minute ; au nord de 45° de latitude, Fajr et Isha peuvent différer de quelques minutes en été.","cityTitle":"Choisir une ville","welcome":"Bienvenue ! Saisissez votre ville pour voir les horaires de prière.","cityLabel":"Nom de la ville","cityPh":"p. ex. Berlin","typeMore":"Saisissez au moins deux lettres.","searching":"Recherche…","noCity":"Aucune ville trouvée. Vérifiez l’orthographe ou essayez une grande ville proche.","geonames":"Données des villes : GeoNames (CC BY 4.0)","close":"Fermer","nav3":"Plus","moreTitle":"Plus","shortNames":["Fajr","Lever","Dhuhr","Asr","Magh.","Isha"],"m_month":"Calendrier du mois","m_month_s":"Tous les horaires du mois","m_zikr":"Compteur de dhikr","m_zikr_s":"Tasbih","m_track":"Suivi des prières","m_track_s":"Prières accomplies et à rattraper","m_days":"Jours religieux","m_days_s":"Nuits bénies et fêtes","m_names":"Asma ul-Husna","m_names_s":"Les 99 noms d’Allah","m_settings_s":"Ville, langue, méthode, apparence","m_info":"Infos et mise à jour","m_info_s":"Version, sources","updBadge":"Mise à jour","hadithTitle":"Hadith du jour","ayahTitle":"Verset du jour","quran":"Coran","share":"Partager","zTarget":"Objectif","zReset":"Réinitialiser","zFree":"Libre","tToday":"Aujourd’hui","tKaza":"Prières à rattraper","tKazaHint":"Vous pouvez augmenter ou diminuer vous-même les compteurs.","dRemind":"Me rappeler","dRemindSub":"Notification le jour même à 12 h","dToday":"Aujourd’hui","dTomorrow":"Demain","dNight":"Commence le soir de ce jour","dNote":"Dates selon le calendrier du Diyanet (jusqu’à fin 2027). Les années suivantes arrivent par mise à jour.","adjTitle":"Correction en minutes","adjHint":"Ajustez les horaires au calendrier de votre mosquée. Les rappels en tiennent compte.","muteTitle":"Silencieux pendant la prière","muteHint":"Le téléphone passe en vibreur peu après l’heure de la prière, puis revient à la normale.","hadithRemind":"Notification du hadith du jour","hadithRemindSub":"Chaque jour à 9 h","iUpdate":"Mise à jour","iCheck":"Rechercher une mise à jour","iChecking":"Recherche…","iUpToDate":"L’application est à jour.","iInstall":"Mettre à jour","iInstalling":"En attente de la confirmation de l’installation…","iFailed":"La mise à jour a échoué.","iError":"Vérification impossible. Vérifiez votre connexion Internet.","iIdle":"Vérifiez si une nouvelle version est disponible.","iUpdateHint":"La mise à jour est téléchargée depuis GitHub. La première fois, Android demande si cette appli peut l’installer.","iSources":"Sources","srcCalc":"Les horaires sont calculés sur l’appareil ; Internet ne sert qu’aux mises à jour.","srcCity":"Données des villes : GeoNames (CC BY 4.0)","srcHadith":"Hadiths : HadeethEnc.com (textes non modifiés)","srcAyah":"Traductions du Coran : QuranEnc.com","srcEzan":"Enregistrement de l’adhan : Aaqib Azeez, Wikimedia Commons (CC0)","srcDays":"Jours religieux : calendrier du Diyanet","srcFont":"Polices : Rubik, Noto Naskh Arabic (SIL OFL 1.1)","ezanOn":"L’adhan ne retentit qu’à l’heure de la prière ; le rappel anticipé utilise le signal court. Il reste muet si le téléphone est en silencieux.","ezanOff":"Cette version ne contient pas d’enregistrement de l’adhan."}, {ramDay: function (n) { return 'Ramadan · jour ' + n; }, iftarIn: function (t) { return 'Temps avant l’iftar (' + t + ')'; }, sahurIn: function (t) { return 'Temps avant Fajr (' + t + ')'; }, zRounds: function (n) { return 'Séries terminées : ' + n; }, tDone: function (n) { return n + ' sur 5 accomplies'; }, dIn: function (n) { return 'dans ' + n + ' jours'; }, iAvail: function (v) { return 'Nouvelle version disponible : ' + v; }, iDownloading: function (p) { return 'Téléchargement… ' + p + ' %'; }, at: function (t, tm) { return (tm ? 'demain ' : '') + 'à ' + t; }, right: function (n) { return 'Tournez de ' + n + '° vers la droite'; }, left: function (n) { return 'Tournez de ' + n + '° vers la gauche'; }, bell: function (n) { return 'Rappel pour ' + n; }});
+T.bs = Object.assign({"loc":"bs-BA","names":["Sabah","Izlazak sunca","Podne","Ikindija","Akšam","Jacija"],"next":"Sljedeći namaz","remaining":"preostalo","today":"Današnja vremena","preview":"Pregled","now":"Sada","nav0":"Vremena","nav1":"Kibla","nav2":"Podsjetnici","qiblaTitle":"Pravac Kible","qiblaHint":"Držite telefon vodoravno i okrećite se dok simbol Kabe ne dođe pod strelicu.","noCompass":"Ovaj uređaj nema kompas. Ugao Kible je prikazan ispod.","heading":"smjer telefona","aligned":"Okrenuti ste prema Kibli","angle":"Ugao Kible (od sjevera)","distance":"Udaljenost do Kabe","calib":"Ako kompas griješi, pomjerajte telefon u obliku osmice i držite ga dalje od metala.","card":["S","I","J","Z"],"alertsTitle":"Podsjetnici","warnNotif":"Obavještenja su isključena. Dozvolite ih da bi aplikacija mogla podsjećati.","warnExact":"Za tačne podsjetnike dozvolite „Alarmi i podsjetnici“.","allow":"Dozvoli","perPrayer":"Po namazu","before":"Podsjeti unaprijed","off":"Isklj.","min":"min","sound":"Zvuk","sounds":["Ezan","Kratki ton","Vibracija","Bez zvuka"],"friday":"Džuma-namaz","fridaySub":"Petkom 45 min prije podne","test":"Isprobaj obavještenje","battery":"Optimizacija baterije","batterySub":"Ako podsjetnici kasne, isključite ograničenje baterije za ovu aplikaciju.","open":"Otvori","settingsTitle":"Postavke","language":"Jezik","method":"Metoda računanja","def":"Zadano","asr":"Računanje ikindije","asrOpts":["Standardno (šafijski)","Hanefijski"],"city":"Grad","change":"Promijeni","note":"Vremena se računaju na uređaju. Metoda Diyanet se u pravilu poklapa sa zvaničnim kalendarom na ±1 minutu; sjeverno od 45° širine sabah i jacija ljeti mogu odstupati nekoliko minuta.","cityTitle":"Odaberi grad","welcome":"Dobro došli! Unesite svoj grad da vidite namaska vremena.","cityLabel":"Naziv grada","cityPh":"npr. Sarajevo","typeMore":"Unesite najmanje dva slova.","searching":"Pretraga…","noCity":"Grad nije pronađen. Provjerite pravopis ili pokušajte s većim gradom u blizini.","geonames":"Podaci o gradovima: GeoNames (CC BY 4.0)","close":"Zatvori","nav3":"Više","moreTitle":"Više","shortNames":["Sabah","Izl.","Podne","Ikind.","Akšam","Jacija"],"m_month":"Mjesečni pregled","m_month_s":"Vaktija: sva vremena u mjesecu","m_zikr":"Zikr-brojač","m_zikr_s":"Tespih","m_track":"Praćenje namaza","m_track_s":"Klanjani namazi i kaza-brojač","m_days":"Vjerski dani","m_days_s":"Mubarek noći i bajrami","m_names":"Esmaul-Husna","m_names_s":"99 Allahovih imena","m_settings_s":"Grad, jezik, metoda, izgled","m_info":"Info i ažuriranje","m_info_s":"Verzija, izvori","updBadge":"Ažuriranje","hadithTitle":"Hadis dana","ayahTitle":"Ajet dana","quran":"Kur’an","share":"Podijeli","zTarget":"Cilj","zReset":"Poništi","zFree":"Slobodno","tToday":"Danas","tKaza":"Propušteni namazi (kaza)","tKazaHint":"Kaza-brojače možete sami povećavati i smanjivati.","dRemind":"Podsjeti me","dRemindSub":"Obavještenje tog dana u 12:00","dToday":"Danas","dTomorrow":"Sutra","dNight":"Počinje navečer tog dana","dNote":"Datumi prema kalendaru Diyaneta (do kraja 2027). Naredne godine stižu ažuriranjem.","adjTitle":"Korekcija u minutama","adjHint":"Uskladite vremena s vaktijom vaše džamije. Podsjetnici prate korekciju.","muteTitle":"Bez zvuka tokom namaza","muteHint":"Telefon ubrzo nakon nastupanja vakta prelazi na vibraciju, a zatim se vraća.","hadithRemind":"Obavještenje s hadisom dana","hadithRemindSub":"Svaki dan u 09:00","iUpdate":"Ažuriranje","iCheck":"Provjeri ažuriranje","iChecking":"Provjera…","iUpToDate":"Aplikacija je ažurna.","iInstall":"Ažuriraj sada","iInstalling":"Čeka se potvrda instalacije…","iFailed":"Ažuriranje nije uspjelo.","iError":"Provjera nije moguća. Provjerite internet vezu.","iIdle":"Provjerite ima li nove verzije.","iUpdateHint":"Ažuriranje se preuzima s GitHuba. Prvi put Android pita smije li ova aplikacija instalirati.","iSources":"Izvori","srcCalc":"Namaska vremena se računaju na uređaju; internet se koristi samo za ažuriranja.","srcCity":"Podaci o gradovima: GeoNames (CC BY 4.0)","srcHadith":"Hadisi: HadeethEnc.com (tekstovi neizmijenjeni)","srcAyah":"Prijevodi Kur’ana: QuranEnc.com","srcEzan":"Snimak ezana: Aaqib Azeez, Wikimedia Commons (CC0)","srcDays":"Vjerski dani: kalendar Diyaneta","srcFont":"Fontovi: Rubik, Noto Naskh Arabic (SIL OFL 1.1)","ezanOn":"Ezan se čuje samo u vrijeme namaza; raniji podsjetnik koristi kratki ton. Kad je telefon utišan, ne čuje se.","ezanOff":"Ova verzija ne sadrži snimak ezana."}, {ramDay: function (n) { return 'Ramazan · ' + n + '. dan'; }, iftarIn: function (t) { return 'Do iftara (' + t + ')'; }, sahurIn: function (t) { return 'Do sabaha (' + t + ')'; }, zRounds: function (n) { return 'Završeni krugovi: ' + n; }, tDone: function (n) { return n + ' od 5 klanjano'; }, dIn: function (n) { return 'za ' + n + ' dana'; }, iAvail: function (v) { return 'Dostupna nova verzija: ' + v; }, iDownloading: function (p) { return 'Preuzimanje… ' + p + ' %'; }, at: function (t, tm) { return (tm ? 'sutra ' : '') + 'u ' + t; }, right: function (n) { return 'Okrenite ' + n + '° udesno'; }, left: function (n) { return 'Okrenite ' + n + '° ulijevo'; }, bell: function (n) { return 'Podsjetnik za ' + n; }});
+Object.assign(T.tr, {"m_hijri":"Hicrî takvim","m_hijri_s":"İki takvim bir arada","m_quran":"Kur’an","m_quran_s":"Bütün sureler ve meali, çevrimdışı","m_dua":"Dualar","m_dua_s":"Hadislerden dua ve zikirler","m_guide":"Abdest ve namaz","m_guide_s":"Adım adım kısa rehber","m_fast":"Oruç takibi","m_fast_s":"Ramazan günleri ve kaza oruçları","m_zekat":"Zekât hesaplama","m_zekat_s":"Nisap ve tutar","m_mosque":"Yakındaki camiler","m_mosque_s":"Harita uygulamasını açar","mosqueQuery":"cami","seq":"Namaz sonrası tesbihat (33 · 33 · 33)","stat":"Son 30 gün: %{p} · Seri: {n} gün","ongoing":"Sürekli bildirim","ongoingSub":"Sıradaki vakit ve geri sayım sabit bildirimde","ezanFile":"Ezan kaydı","ezanFajrFile":"Sabah için ayrı ezan","builtIn":"Hazır kayıt","ownFile":"Kendi dosyam","sameAs":"Üstteki gibi","choose":"Dosya seç","resetBtn":"Sıfırla","stopEzan":"Ezanı durdur","locBtn":"Konumumu kullan","locWait":"Konum alınıyor…","locFail":"Konum alınamadı. Lütfen şehri yazın.","favs":"Şehirlerim","lookTitle":"Görünüm","thDark":"Koyu","thLight":"Açık","accentT":"Vurgu rengi","accents":["Altın","Turkuaz","Bakır"],"sizeT":"Yazı boyutu","sizes":["Küçük","Normal","Büyük"],"backupT":"Yedekleme","exportB":"Dışa aktar","importB":"İçe aktar","importPh":"Yedek metnini buraya yapıştırın","importDo":"Yükle","importOk":"Yedek yüklendi.","importBad":"Bu metin geçerli bir yedek değil.","backupHint":"Dışa aktarma; ayarları, takibi ve sayaçları metin olarak verir. Yeni telefonda yapıştırıp yükleyin.","qContinue":"Kaldığım yer","qMarks":"Yer imleri","qVerses":"{n} ayet","qMissing":"Bu sürümde Kur’an metni yok.","hNote":"Hicrî tarihler Ümmü’l-Kurâ takvimine göredir; Diyanet takvimi bir gün farklı olabilir.","fNone":"Gelecek Ramazan için tarih henüz yok.","fHead":"Ramazan başlangıcı: {d}","fSum":"Tutulan: {a} · Tutulamayan: {b}","fLegend":"Dokun: tutuldu → tutulamadı → boş","fKaza":"Kaza oruçları","iftarT":"İftar duası","iftarM":"Allah’ım! Senin rızan için oruç tuttum, sana inandım, sana güvendim ve senin rızkınla orucumu açtım.","zCash":"Nakit ve hesaplar","zGold":"Altın (gram)","zPrice":"Altının gram fiyatı","zRecv":"Alacaklar","zGoods":"Ticaret malları","zDebt":"Borçlar","zNisab":"Nisap (80,18 g altın)","zNet":"Zekâta tabi mal","zDue":"Zekât (%2,5)","zBelow":"Nisabın altında: zekât gerekmez.","zHint":"Diyanet’e göre nisap 80,18 g altındır. Mal bir kamerî yıl boyunca nisabın üzerinde kalırsa zekât gerekir. Güncel altın fiyatını girin.","gA":"Abdest","gN":"Namaz (örnek: iki rekât)","gNote":"Hanefî uygulamasına göre kısa özet; okunacak metinler yer almaz. Ayrıntılar için imamınıza veya Diyanet İlmihali’ne başvurun."});
+Object.assign(T.de, {"m_hijri":"Hijri-Kalender","m_hijri_s":"Beide Kalender im Monatsblick","m_quran":"Koran","m_quran_s":"Alle Suren mit Übersetzung, offline","m_dua":"Bittgebete","m_dua_s":"Dua und Gedenken aus Überlieferungen","m_guide":"Abdest und Gebet","m_guide_s":"Kurzanleitung Schritt für Schritt","m_fast":"Fasten-Tracker","m_fast_s":"Ramadan-Tage und nachzuholende Tage","m_zekat":"Zekat-Rechner","m_zekat_s":"Nisab und Betrag berechnen","m_mosque":"Moscheen in der Nähe","m_mosque_s":"Öffnet die Karten-App","mosqueQuery":"Moschee","seq":"Tesbihat nach dem Gebet (33 · 33 · 33)","stat":"Letzte 30 Tage: {p} % · Serie: {n} Tage","ongoing":"Dauer-Anzeige","ongoingSub":"Nächstes Gebet mit Countdown als feste Benachrichtigung","ezanFile":"Ezan-Aufnahme","ezanFajrFile":"Eigener Ezan für Fajr","builtIn":"Eingebaut","ownFile":"Eigene Datei","sameAs":"Wie oben","choose":"Datei wählen","resetBtn":"Zurücksetzen","stopEzan":"Ezan stoppen","locBtn":"Meinen Standort verwenden","locWait":"Standort wird bestimmt …","locFail":"Standort nicht verfügbar. Bitte die Stadt eintippen.","favs":"Meine Städte","lookTitle":"Darstellung","thDark":"Dunkel","thLight":"Hell","accentT":"Akzentfarbe","accents":["Gold","Türkis","Kupfer"],"sizeT":"Schriftgröße","sizes":["Klein","Normal","Groß"],"backupT":"Sicherung","exportB":"Exportieren","importB":"Importieren","importPh":"Gesicherten Text hier einfügen","importDo":"Einlesen","importOk":"Sicherung eingelesen.","importBad":"Der Text ist keine gültige Sicherung.","backupHint":"Der Export enthält Einstellungen, Tracker und Zähler als Text. Auf dem neuen Handy einfügen und einlesen.","qContinue":"Weiterlesen","qMarks":"Lesezeichen","qVerses":"{n} Verse","qMissing":"Die Korantexte sind in dieser Version nicht enthalten.","hNote":"Hijri-Daten nach dem Umm-al-Qura-Kalender; der Diyanet-Kalender kann um einen Tag abweichen.","fNone":"Für den nächsten Ramadan sind noch keine Termine hinterlegt.","fHead":"Ramadan ab {d}","fSum":"Gefastet: {a} · Versäumt: {b}","fLegend":"Tippen: gefastet → versäumt → leer","fKaza":"Nachzuholende Fastentage","iftarT":"Dua zum Fastenbrechen","iftarM":"O Allah, für Dich habe ich gefastet, an Dich glaube ich, auf Dich vertraue ich und mit Deiner Versorgung breche ich mein Fasten.","zCash":"Bargeld und Guthaben","zGold":"Gold (Gramm)","zPrice":"Goldpreis pro Gramm","zRecv":"Forderungen","zGoods":"Handelswaren","zDebt":"Schulden","zNisab":"Nisab (80,18 g Gold)","zNet":"Zekat-pflichtiges Vermögen","zDue":"Zekat (2,5 %)","zBelow":"Unter dem Nisab: kein Zekat fällig.","zHint":"Nisab nach Diyanet: 80,18 g Gold. Zekat wird fällig, wenn das Vermögen ein Mondjahr lang über dem Nisab liegt. Bitte den aktuellen Goldpreis eintragen.","gA":"Abdest (Gebetswaschung)","gN":"Gebet (Beispiel: zwei Rekat)","gNote":"Kurzfassung nach hanafitischer Praxis ohne Rezitationstexte. Für Einzelheiten bitte beim Imam oder im İlmihal des Diyanet nachsehen."});
+Object.assign(T.en, {"m_hijri":"Hijri calendar","m_hijri_s":"Both calendars at a glance","m_quran":"Qur’an","m_quran_s":"All surahs with translation, offline","m_dua":"Supplications","m_dua_s":"Dua and remembrance from narrations","m_guide":"Wudu and prayer","m_guide_s":"Short step-by-step guide","m_fast":"Fasting tracker","m_fast_s":"Ramadan days and days to make up","m_zekat":"Zakat calculator","m_zekat_s":"Nisab and amount","m_mosque":"Mosques nearby","m_mosque_s":"Opens your maps app","mosqueQuery":"mosque","seq":"Tasbih after prayer (33 · 33 · 33)","stat":"Last 30 days: {p}% · Streak: {n} days","ongoing":"Permanent display","ongoingSub":"Next prayer with countdown as a fixed notification","ezanFile":"Adhan recording","ezanFajrFile":"Separate adhan for Fajr","builtIn":"Built-in","ownFile":"My file","sameAs":"Same as above","choose":"Choose file","resetBtn":"Reset","stopEzan":"Stop adhan","locBtn":"Use my location","locWait":"Finding your location…","locFail":"Location not available. Please type the city.","favs":"My cities","lookTitle":"Appearance","thDark":"Dark","thLight":"Light","accentT":"Accent colour","accents":["Gold","Teal","Copper"],"sizeT":"Text size","sizes":["Small","Normal","Large"],"backupT":"Backup","exportB":"Export","importB":"Import","importPh":"Paste the backup text here","importDo":"Restore","importOk":"Backup restored.","importBad":"This text is not a valid backup.","backupHint":"The export contains settings, tracker and counters as text. Paste and restore it on the new phone.","qContinue":"Continue reading","qMarks":"Bookmarks","qVerses":"{n} verses","qMissing":"This version does not include the Qur’an text.","hNote":"Hijri dates follow the Umm al-Qura calendar; the Diyanet calendar can differ by one day.","fNone":"No dates are stored yet for the next Ramadan.","fHead":"Ramadan from {d}","fSum":"Fasted: {a} · Missed: {b}","fLegend":"Tap: fasted → missed → empty","fKaza":"Fasts to make up","iftarT":"Dua for breaking the fast","iftarM":"O Allah, for You I have fasted, in You I believe, on You I rely, and with Your provision I break my fast.","zCash":"Cash and balances","zGold":"Gold (grams)","zPrice":"Gold price per gram","zRecv":"Receivables","zGoods":"Trade goods","zDebt":"Debts","zNisab":"Nisab (80.18 g gold)","zNet":"Wealth subject to zakat","zDue":"Zakat (2.5%)","zBelow":"Below the nisab: no zakat due.","zHint":"Nisab according to Diyanet: 80.18 g of gold. Zakat is due when wealth stays above the nisab for one lunar year. Please enter the current gold price.","gA":"Wudu (ablution)","gN":"Prayer (example: two rak‘ahs)","gNote":"Short summary following Hanafi practice, without recitation texts. For details please ask your imam or consult the Diyanet catechism."});
+Object.assign(T.fr, {"m_hijri":"Calendrier hégirien","m_hijri_s":"Les deux calendriers en un coup d’œil","m_quran":"Coran","m_quran_s":"Toutes les sourates avec traduction, hors ligne","m_dua":"Invocations","m_dua_s":"Dou‘a et rappels tirés des hadiths","m_guide":"Ablutions et prière","m_guide_s":"Petit guide pas à pas","m_fast":"Suivi du jeûne","m_fast_s":"Jours de Ramadan et jours à rattraper","m_zekat":"Calcul de la zakat","m_zekat_s":"Nisab et montant","m_mosque":"Mosquées à proximité","m_mosque_s":"Ouvre l’application de cartes","mosqueQuery":"mosquée","seq":"Tasbih après la prière (33 · 33 · 33)","stat":"30 derniers jours : {p} % · Série : {n} jours","ongoing":"Affichage permanent","ongoingSub":"Prochaine prière avec compte à rebours en notification fixe","ezanFile":"Enregistrement de l’adhan","ezanFajrFile":"Adhan distinct pour Fajr","builtIn":"Intégré","ownFile":"Mon fichier","sameAs":"Comme ci-dessus","choose":"Choisir un fichier","resetBtn":"Réinitialiser","stopEzan":"Arrêter l’adhan","locBtn":"Utiliser ma position","locWait":"Localisation en cours…","locFail":"Position indisponible. Veuillez saisir la ville.","favs":"Mes villes","lookTitle":"Apparence","thDark":"Sombre","thLight":"Clair","accentT":"Couleur d’accent","accents":["Or","Turquoise","Cuivre"],"sizeT":"Taille du texte","sizes":["Petit","Normal","Grand"],"backupT":"Sauvegarde","exportB":"Exporter","importB":"Importer","importPh":"Collez ici le texte de sauvegarde","importDo":"Restaurer","importOk":"Sauvegarde restaurée.","importBad":"Ce texte n’est pas une sauvegarde valide.","backupHint":"L’export contient réglages, suivi et compteurs sous forme de texte. Collez-le sur le nouveau téléphone.","qContinue":"Reprendre la lecture","qMarks":"Signets","qVerses":"{n} versets","qMissing":"Cette version ne contient pas le texte du Coran.","hNote":"Dates hégiriennes selon le calendrier Umm al-Qura ; celui du Diyanet peut différer d’un jour.","fNone":"Aucune date enregistrée pour le prochain Ramadan.","fHead":"Ramadan à partir du {d}","fSum":"Jeûnés : {a} · Manqués : {b}","fLegend":"Toucher : jeûné → manqué → vide","fKaza":"Jours de jeûne à rattraper","iftarT":"Invocation de la rupture du jeûne","iftarM":"Ô Allah, c’est pour Toi que j’ai jeûné, en Toi que je crois, sur Toi que je compte, et c’est avec Ta subsistance que je romps mon jeûne.","zCash":"Espèces et avoirs","zGold":"Or (grammes)","zPrice":"Prix de l’or au gramme","zRecv":"Créances","zGoods":"Marchandises","zDebt":"Dettes","zNisab":"Nisab (80,18 g d’or)","zNet":"Biens soumis à la zakat","zDue":"Zakat (2,5 %)","zBelow":"En dessous du nisab : pas de zakat due.","zHint":"Nisab selon le Diyanet : 80,18 g d’or. La zakat est due lorsque les biens restent au-dessus du nisab pendant une année lunaire. Saisissez le prix actuel de l’or.","gA":"Ablutions (wudu)","gN":"Prière (exemple : deux rak‘a)","gNote":"Résumé selon la pratique hanafite, sans les textes à réciter. Pour les détails, adressez-vous à votre imam."});
+Object.assign(T.bs, {"m_hijri":"Hidžretski kalendar","m_hijri_s":"Oba kalendara na jednom mjestu","m_quran":"Kur’an","m_quran_s":"Sve sure s prijevodom, bez interneta","m_dua":"Dove","m_dua_s":"Dove i zikr iz predaja","m_guide":"Abdest i namaz","m_guide_s":"Kratak vodič korak po korak","m_fast":"Praćenje posta","m_fast_s":"Ramazanski dani i napaštanje","m_zekat":"Računanje zekata","m_zekat_s":"Nisab i iznos","m_mosque":"Džamije u blizini","m_mosque_s":"Otvara aplikaciju s kartama","mosqueQuery":"džamija","seq":"Tespih nakon namaza (33 · 33 · 33)","stat":"Zadnjih 30 dana: {p} % · Niz: {n} dana","ongoing":"Stalni prikaz","ongoingSub":"Sljedeći namaz s odbrojavanjem kao stalno obavještenje","ezanFile":"Snimak ezana","ezanFajrFile":"Poseban ezan za sabah","builtIn":"Ugrađeni","ownFile":"Moja datoteka","sameAs":"Kao gore","choose":"Odaberi datoteku","resetBtn":"Poništi","stopEzan":"Zaustavi ezan","locBtn":"Koristi moju lokaciju","locWait":"Određivanje lokacije…","locFail":"Lokacija nije dostupna. Unesite grad.","favs":"Moji gradovi","lookTitle":"Izgled","thDark":"Tamno","thLight":"Svijetlo","accentT":"Boja isticanja","accents":["Zlatna","Tirkizna","Bakarna"],"sizeT":"Veličina teksta","sizes":["Mala","Normalna","Velika"],"backupT":"Sigurnosna kopija","exportB":"Izvezi","importB":"Uvezi","importPh":"Ovdje zalijepite tekst kopije","importDo":"Učitaj","importOk":"Kopija je učitana.","importBad":"Ovaj tekst nije ispravna kopija.","backupHint":"Izvoz sadrži postavke, praćenje i brojače kao tekst. Zalijepite ga na novom telefonu.","qContinue":"Nastavi čitanje","qMarks":"Oznake","qVerses":"{n} ajeta","qMissing":"Ova verzija ne sadrži tekst Kur’ana.","hNote":"Hidžretski datumi prema kalendaru Ummu-l-Kura; kalendar Diyaneta može odstupati jedan dan.","fNone":"Za sljedeći ramazan još nema datuma.","fHead":"Ramazan od {d}","fSum":"Ispošteno: {a} · Propušteno: {b}","fLegend":"Dodir: ispošteno → propušteno → prazno","fKaza":"Dani posta za napaštanje","iftarT":"Dova pri iftaru","iftarM":"Allahu, radi Tebe sam postio, u Tebe vjerujem, na Tebe se oslanjam i Tvojom opskrbom se iftarim.","zCash":"Gotovina i računi","zGold":"Zlato (grami)","zPrice":"Cijena zlata po gramu","zRecv":"Potraživanja","zGoods":"Trgovačka roba","zDebt":"Dugovi","zNisab":"Nisab (80,18 g zlata)","zNet":"Imetak na koji se daje zekat","zDue":"Zekat (2,5 %)","zBelow":"Ispod nisaba: zekat nije obavezan.","zHint":"Nisab prema Diyanetu: 80,18 g zlata. Zekat je obavezan kada imetak godinu dana ostane iznad nisaba. Unesite trenutnu cijenu zlata.","gA":"Abdest","gN":"Namaz (primjer: dva rekata)","gNote":"Kratak pregled prema hanefijskoj praksi, bez tekstova koji se uče. Za pojedinosti pitajte imama."});
+(function () { var c = ['bs-BA', 'bs', 'sr-Latn-BA', 'hr-HR', 'en-GB']; for (var i = 0; i < c.length; i++) { try { if (!/^M?\d+$/.test(new Intl.DateTimeFormat(c[i], {month: 'long', timeZone: 'UTC'}).format(new Date(Date.UTC(2024, 11, 15))))) { T.bs.loc = c[i]; return; } } catch (e) {} } })();
+var GUIDE = {"de":{"a":["Absicht fassen und mit der Besmele beginnen.","Die Hände dreimal bis zu den Handgelenken waschen.","Den Mund dreimal ausspülen.","Die Nase dreimal mit Wasser reinigen.","Das Gesicht dreimal waschen (Pflichtteil).","Den rechten, dann den linken Arm dreimal bis einschließlich Ellbogen waschen (Pflichtteil).","Mit der nassen Hand über den Kopf streichen (Pflichtteil: ein Viertel des Kopfes).","Die Ohren innen und außen feucht ausstreichen.","Mit den Handrücken über den Nacken streichen.","Den rechten, dann den linken Fuß dreimal bis einschließlich Knöchel waschen (Pflichtteil)."],"n":["Mit Abdest in Richtung Qibla stehen und die Absicht für das Gebet fassen.","Eröffnungs-Tekbir: Hände heben und „Allahu ekber“ sprechen, dann die Hände verschränken.","Im Stehen: Sübhaneke, Eûzü-Besmele, die Sure Fatiha und eine weitere Sure oder einige Verse rezitieren.","Rükû: sich verbeugen und dreimal „Sübhâne rabbiye’l-azîm“ sprechen.","Sich aufrichten: „Semiallahu limen hamideh“, dann „Rabbenâ leke’l-hamd“.","Zwei Niederwerfungen (Secde), jeweils dreimal „Sübhâne rabbiye’l-a‘lâ“, dazwischen kurz sitzen.","Zur zweiten Rekat aufstehen: Besmele, Fatiha und eine Sure, danach Rükû und zwei Secde wie zuvor.","Letztes Sitzen: Ettehiyyatü, Salli-Bârik und die Rabbenâ-Bittgebete sprechen.","Abschluss mit dem Selam: Kopf nach rechts, dann nach links, jeweils „Esselâmü aleyküm ve rahmetullah“."]},"tr":{"a":["Niyet edilir ve besmele çekilir.","Eller bileklere kadar üç kez yıkanır.","Ağza üç kez su verilir.","Buruna üç kez su çekilir.","Yüz üç kez yıkanır (farz).","Önce sağ, sonra sol kol dirseklerle birlikte üç kez yıkanır (farz).","Islak elle baş mesh edilir (farz: başın dörtte biri).","Kulakların içi ve dışı mesh edilir.","Ellerin dışıyla boyun mesh edilir.","Önce sağ, sonra sol ayak topuklarla birlikte üç kez yıkanır (farz)."],"n":["Abdestli olarak kıbleye dönülür ve kılınacak namaza niyet edilir.","İftitah tekbiri: Eller kaldırılır, “Allahu ekber” denir ve eller bağlanır.","Kıyam: Sübhaneke, Eûzü-Besmele, Fâtiha ve bir sure veya birkaç ayet okunur.","Rükû: Eğilip üç kez “Sübhâne rabbiye’l-azîm” denir.","Doğrulurken “Semiallahu limen hamideh”, ardından “Rabbenâ leke’l-hamd” denir.","İki secde yapılır; her birinde üç kez “Sübhâne rabbiye’l-a‘lâ” denir, arada kısa bir oturuş vardır.","İkinci rekâta kalkılır: Besmele, Fâtiha ve bir sure okunur; rükû ve iki secde aynı şekilde yapılır.","Son oturuş: Ettehiyyâtü, Salli-Bârik ve Rabbenâ duaları okunur.","Selam: Baş önce sağa, sonra sola çevrilerek “Esselâmü aleyküm ve rahmetullah” denir."]},"en":{"a":["Make the intention and begin with the basmala.","Wash the hands three times up to the wrists.","Rinse the mouth three times.","Clean the nose with water three times.","Wash the face three times (obligatory).","Wash the right arm, then the left, three times including the elbows (obligatory).","Wipe the head with a wet hand (obligatory: a quarter of the head).","Wipe the inside and outside of the ears.","Wipe the neck with the backs of the hands.","Wash the right foot, then the left, three times including the ankles (obligatory)."],"n":["With wudu, stand facing the Qibla and make the intention for the prayer.","Opening takbir: raise the hands, say “Allahu akbar”, then fold the hands.","Standing: recite Subhanaka, the ta‘awwudh and basmala, Surah al-Fatihah and another surah or a few verses.","Ruku: bow and say “Subhana rabbiyal-‘azim” three times.","Rise saying “Sami‘allahu liman hamidah”, then “Rabbana lakal-hamd”.","Two prostrations, each with “Subhana rabbiyal-a‘la” three times, with a short sitting in between.","Stand for the second rak‘ah: basmala, al-Fatihah and a surah, then ruku and two prostrations as before.","Final sitting: recite the Tahiyyat, the Salli–Barik prayers and the Rabbana supplications.","Finish with the salam: turn the head right, then left, saying “As-salamu ‘alaykum wa rahmatullah” each time."]},"fr":{"a":["Formuler l’intention et commencer par la basmala.","Laver les mains trois fois jusqu’aux poignets.","Se rincer la bouche trois fois.","Nettoyer le nez à l’eau trois fois.","Laver le visage trois fois (obligatoire).","Laver le bras droit puis le gauche trois fois, coudes compris (obligatoire).","Passer la main mouillée sur la tête (obligatoire : un quart de la tête).","Essuyer l’intérieur et l’extérieur des oreilles.","Passer le dos des mains sur la nuque.","Laver le pied droit puis le gauche trois fois, chevilles comprises (obligatoire)."],"n":["En état d’ablution, se tenir face à la Qibla et formuler l’intention de la prière.","Takbir d’ouverture : lever les mains, dire « Allahu akbar », puis croiser les mains.","Debout : réciter Subhanaka, la formule de protection et la basmala, la sourate al-Fatiha et une autre sourate ou quelques versets.","Ruku‘ : s’incliner et dire trois fois « Subhana rabbiyal-‘azim ».","Se redresser en disant « Sami‘allahu liman hamidah », puis « Rabbana lakal-hamd ».","Deux prosternations, chacune avec trois fois « Subhana rabbiyal-a‘la », séparées par une courte assise.","Se relever pour la deuxième rak‘a : basmala, al-Fatiha et une sourate, puis ruku‘ et deux prosternations comme avant.","Dernière assise : réciter le Tahiyyat, les prières Salli–Barik et les invocations Rabbana.","Terminer par le salam : tourner la tête à droite puis à gauche en disant « As-salamu ‘alaykum wa rahmatullah »."]},"bs":{"a":["Zanijetiti i početi s bismillom.","Oprati ruke tri puta do zglobova.","Isprati usta tri puta.","Isprati nos vodom tri puta.","Oprati lice tri puta (farz).","Oprati desnu pa lijevu ruku tri puta zajedno s laktovima (farz).","Mokrom rukom potrati glavu (farz: četvrtina glave).","Potrati uši iznutra i izvana.","Vanjskom stranom šaka potrati vrat.","Oprati desnu pa lijevu nogu tri puta zajedno sa člancima (farz)."],"n":["S abdestom stati prema Kibli i zanijetiti namaz.","Početni tekbir: podići ruke, izgovoriti „Allahu ekber“ i svezati ruke.","Na stajanju: proučiti Subhaneke, Euzu-Bismillu, Fatihu i još jednu suru ili nekoliko ajeta.","Ruku: pregnuti se i tri puta reći „Subhane rabbijel-azim“.","Uspraviti se uz „Semiallahu limen hamideh“, zatim „Rabbena lekel-hamd“.","Dvije sedžde, na svakoj tri puta „Subhane rabbijel-e‘ala“, s kratkim sjedenjem između.","Ustati na drugi rekat: Bismilla, Fatiha i sura, zatim ruku i dvije sedžde kao prije.","Posljednje sjedenje: proučiti Et-tehijjatu, salavate i Rabbena dove.","Završiti selamom: okrenuti glavu desno pa lijevo uz „Es-selamu alejkum ve rahmetullah“."]}};
+var QN = {"tr":["Fâtiha","Bakara","Âl-i İmrân","Nisâ","Mâide","En‘âm","A‘râf","Enfâl","Tevbe","Yûnus","Hûd","Yûsuf","Ra‘d","İbrâhîm","Hicr","Nahl","İsrâ","Kehf","Meryem","Tâhâ","Enbiyâ","Hac","Mü’minûn","Nûr","Furkân","Şuarâ","Neml","Kasas","Ankebût","Rûm","Lokmân","Secde","Ahzâb","Sebe’","Fâtır","Yâsîn","Sâffât","Sâd","Zümer","Mü’min","Fussılet","Şûrâ","Zuhruf","Duhân","Câsiye","Ahkâf","Muhammed","Fetih","Hucurât","Kâf","Zâriyât","Tûr","Necm","Kamer","Rahmân","Vâkıa","Hadîd","Mücâdele","Haşr","Mümtehine","Saff","Cum‘a","Münâfikûn","Tegâbün","Talâk","Tahrîm","Mülk","Kalem","Hâkka","Meâric","Nûh","Cin","Müzzemmil","Müddessir","Kıyâme","İnsân","Mürselât","Nebe’","Nâziât","Abese","Tekvîr","İnfitâr","Mutaffifîn","İnşikâk","Bürûc","Târık","A‘lâ","Gâşiye","Fecr","Beled","Şems","Leyl","Duhâ","İnşirâh","Tîn","Alak","Kadir","Beyyine","Zilzâl","Âdiyât","Kâria","Tekâsür","Asr","Hümeze","Fîl","Kureyş","Mâûn","Kevser","Kâfirûn","Nasr","Tebbet","İhlâs","Felak","Nâs"],"en":["Al-Fatihah","Al-Baqarah","Ali ‘Imran","An-Nisa","Al-Ma’idah","Al-An‘am","Al-A‘raf","Al-Anfal","At-Tawbah","Yunus","Hud","Yusuf","Ar-Ra‘d","Ibrahim","Al-Hijr","An-Nahl","Al-Isra","Al-Kahf","Maryam","Ta-Ha","Al-Anbiya","Al-Hajj","Al-Mu’minun","An-Nur","Al-Furqan","Ash-Shu‘ara","An-Naml","Al-Qasas","Al-‘Ankabut","Ar-Rum","Luqman","As-Sajdah","Al-Ahzab","Saba","Fatir","Ya-Sin","As-Saffat","Sad","Az-Zumar","Ghafir","Fussilat","Ash-Shura","Az-Zukhruf","Ad-Dukhan","Al-Jathiyah","Al-Ahqaf","Muhammad","Al-Fath","Al-Hujurat","Qaf","Adh-Dhariyat","At-Tur","An-Najm","Al-Qamar","Ar-Rahman","Al-Waqi‘ah","Al-Hadid","Al-Mujadila","Al-Hashr","Al-Mumtahanah","As-Saff","Al-Jumu‘ah","Al-Munafiqun","At-Taghabun","At-Talaq","At-Tahrim","Al-Mulk","Al-Qalam","Al-Haqqah","Al-Ma‘arij","Nuh","Al-Jinn","Al-Muzzammil","Al-Muddaththir","Al-Qiyamah","Al-Insan","Al-Mursalat","An-Naba","An-Nazi‘at","‘Abasa","At-Takwir","Al-Infitar","Al-Mutaffifin","Al-Inshiqaq","Al-Buruj","At-Tariq","Al-A‘la","Al-Ghashiyah","Al-Fajr","Al-Balad","Ash-Shams","Al-Layl","Ad-Duha","Ash-Sharh","At-Tin","Al-‘Alaq","Al-Qadr","Al-Bayyinah","Az-Zalzalah","Al-‘Adiyat","Al-Qari‘ah","At-Takathur","Al-‘Asr","Al-Humazah","Al-Fil","Quraysh","Al-Ma‘un","Al-Kawthar","Al-Kafirun","An-Nasr","Al-Masad","Al-Ikhlas","Al-Falaq","An-Nas"]};
+
 var ZIKR = [
-  {ar: 'سُبْحَانَ اللّٰه', name: 'Sübhânallah', tr: 'Allah her türlü eksiklikten uzaktır', de: 'Gepriesen sei Allah', en: 'Glory be to Allah'},
-  {ar: 'اَلْحَمْدُ لِلّٰه', name: 'Elhamdülillah', tr: 'Hamd Allah’a mahsustur', de: 'Alles Lob gebührt Allah', en: 'All praise is due to Allah'},
-  {ar: 'اَللّٰهُ أَكْبَر', name: 'Allâhu ekber', tr: 'Allah en büyüktür', de: 'Allah ist am größten', en: 'Allah is the Greatest'}
+  {ar: 'سُبْحَانَ اللّٰه', name: 'Sübhânallah', tr: 'Allah her türlü eksiklikten uzaktır', de: 'Gepriesen sei Allah', en: 'Glory be to Allah', fr: 'Gloire à Allah', bs: 'Slavljen neka je Allah'},
+  {ar: 'اَلْحَمْدُ لِلّٰه', name: 'Elhamdülillah', tr: 'Hamd Allah’a mahsustur', de: 'Alles Lob gebührt Allah', en: 'All praise is due to Allah', fr: 'Louange à Allah', bs: 'Hvala Allahu'},
+  {ar: 'اَللّٰهُ أَكْبَر', name: 'Allâhu ekber', tr: 'Allah en büyüktür', de: 'Allah ist am größten', en: 'Allah is the Greatest', fr: 'Allah est le Plus Grand', bs: 'Allah je najveći'}
 ];
-var PAGES = ['month', 'zikr', 'track', 'days', 'names', 'settings', 'info'];
+var PAGES = ['month', 'hijri', 'quran', 'dua', 'guide', 'zikr', 'track', 'fast', 'zekat', 'days', 'names', 'settings', 'info'];
 var S = null, TM = null, L = T.de;
-var DATA = {hadith: null, ayah: null, names: null};
+var DATA = {hadith: null, ayah: null, names: null, dua: null, qmeta: null};
 var ui = {tab: 0, page: null, preview: null, sheet: false, heading: null, rot: 0, aligned: false, reqId: 0, results: null, searching: false, lastMinute: -1,
-  month: null, trackDay: null, upd: {state: 'idle'}, zikr: null, track: null};
+  month: null, trackDay: null, upd: {state: 'idle'}, zikr: null, track: null, langMenu: false, look: null, hm: null, hsel: null, q: {sura: null, data: null}, locating: false, locFail: false, zk: null, importOpen: false, importMsg: ''};
 var $ = function (id) { return document.getElementById(id); };
 var N = window.Native;
 
@@ -465,8 +602,37 @@ var ICONS = {
   days: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
   names: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-3-5.3 3 1.1-6L3.4 9.4l6-.8z"/></svg>',
   settings: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
-  info: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'
+  info: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+  hijri: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M9 3v4M15 3v4"/><path d="M15 16a3.6 3.6 0 1 1-2-6.4 3 3 0 0 0 2 6.4z"/></svg>',
+  quran: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-1.4-4.5-2-8-2v14c3.5 0 6 .6 8 2 2-1.4 4.5-2 8-2V4c-3.5 0-6 .6-8 2zM12 6v14"/></svg>',
+  dua: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.2-7-9.6A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.4C19 15.8 12 20 12 20z"/></svg>',
+  guide: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
+  fast: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 15.5A7 7 0 1 1 10.5 5 5.5 5.5 0 0 0 17 15.5z"/><path d="M17.5 4v3M16 5.5h3"/></svg>',
+  zekat: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 15l6-6"/><circle cx="9.3" cy="9.3" r="1"/><circle cx="14.7" cy="14.7" r="1"/></svg>',
+  mosque: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7a7 7 0 0 1 14 0v7M3 20h18M12 3v3M10 20v-4a2 2 0 0 1 4 0v4"/></svg>'
 };
+var MARK = '<svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>';
+var SHARE = '<svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.5M8.2 13.2l7.6 4.5"/></svg>';
+var XICON = '<svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function fmt(str, o) { return String(str).replace(/\{(\w+)\}/g, function (m, k) { return o[k] == null ? '' : o[k]; }); }
+function look() { if (!ui.look) ui.look = kv('look', {theme: 'dark', accent: 0, size: 1}); return ui.look; }
+function applyLook() {
+  var k = look(), light = k.theme === 'light';
+  document.documentElement.className = light ? 'light' : '';
+  document.documentElement.style.setProperty('--accent', ACC[light ? 'light' : 'dark'][k.accent] || ACC.dark[0]);
+  if (N.setLook) N.setLook(light, [90, 100, 115][k.size] || 100);
+}
+function favs() { var f = kv('favs', null); if (!f) { f = []; if (S && S.hasCity) f.push({label: S.city.name, name: S.city.name, country: S.city.country, countryName: S.city.countryName, region: S.city.region, lat: S.city.lat, lon: S.city.lon, tz: S.city.tz}); } return f; }
+function sameCity(a, b) { return a.name === b.name && a.country === b.country && Math.abs(a.lat - b.lat) < .05 && Math.abs(a.lon - b.lon) < .05; }
+function chooseCity(c) {
+  var f = favs().filter(function (x) { return !sameCity(x, c); });
+  f.unshift(c); kvSave('favs', f.slice(0, 8));
+  N.setCity(JSON.stringify(c));
+  ui.sheet = false; ui.tab = 0; ui.page = null; ui.preview = null; ui.month = null; ui.hm = null; ui.locating = false; $('cq').blur();
+  load();
+  if (!S.notifAllowed) N.requestNotifications();
+  render();
+}
 
 function kv(key, def) { try { var v = N.kvGet(key); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
 function kvSave(key, val) { N.kvSet(key, JSON.stringify(val)); }
@@ -523,16 +689,21 @@ function texts() {
   $('closeSheet').setAttribute('aria-label', L.close);
   $('shareHadith').setAttribute('aria-label', L.share); $('shareAyah').setAttribute('aria-label', L.share);
   $('cN').textContent = L.card[0]; $('cE').textContent = L.card[1]; $('cS').textContent = L.card[2]; $('cW').textContent = L.card[3];
-  var seg = $('langSeg').children;
-  for (var j = 0; j < seg.length; j++) { var on = seg[j].getAttribute('data-lang') === S.lang; seg[j].className = on ? 'on' : ''; seg[j].setAttribute('aria-pressed', on); }
+  $('langCode').textContent = S.lang.toUpperCase();
+  $('langBtn').setAttribute('aria-label', L.language + ': ' + FULL[S.lang]);
+  $('langBtn').setAttribute('aria-expanded', ui.langMenu);
+  var mh = '';
+  for (var j = 0; j < LANGS.length; j++) mh += '<button class="' + (LANGS[j] === S.lang ? 'on' : '') + '" data-lang="' + LANGS[j] + '" lang="' + LANGS[j] + '">' + FULL[LANGS[j]] + CHECK + '</button>';
+  $('langMenu').innerHTML = mh;
+  $('langMenu').className = 'menu' + (ui.langMenu ? ' on' : '');
 }
 
 function hadithOfDay() { var d = DATA.hadith; if (!d || !d.items || !d.items.length) return null; return d.items[epochDay() % d.items.length]; }
 function ayahOfDay() { var d = DATA.ayah; if (!d || !d.items || !d.items.length) return null; return d.items[epochDay() % d.items.length]; }
 function hadithShare() { var h = hadithOfDay(); if (!h) return ''; var t = h[S.lang] || h.en; return t.t + '\n' + t.a + '\n(HadeethEnc.com)'; }
 function ayahRef(a) { return L.quran + ' ' + a.s + ':' + a.a; }
-function ayahSrc() { var m = DATA.ayah && DATA.ayah.meta && DATA.ayah.meta[S.lang]; return 'QuranEnc.com' + (m ? ' · ' + m.title.replace(/^.*? - /, '') + ' (v' + m.version + ')' : ''); }
-function ayahShare() { var a = ayahOfDay(); if (!a) return ''; return a[S.lang] + '\n' + ayahRef(a) + '\n(' + ayahSrc() + ')'; }
+function ayahSrc() { var a = ayahOfDay(), m = DATA.ayah && DATA.ayah.meta && DATA.ayah.meta[a && a[S.lang] ? S.lang : 'en']; return 'QuranEnc.com' + (m ? ' · ' + m.title.replace(/^.*? - /, '') + ' (v' + m.version + ')' : ''); }
+function ayahShare() { var a = ayahOfDay(); if (!a) return ''; return (a[S.lang] || a.en) + '\n' + ayahRef(a) + '\n(' + ayahSrc() + ')'; }
 
 function renderQuotes() {
   var h = hadithOfDay(), a = ayahOfDay();
@@ -631,9 +802,15 @@ function renderAlerts() {
   }
   $('alertRows').innerHTML = html;
   $('befores').innerHTML = opts([0, 10, 15, 30], S.before, 'before', function (v) { return v ? v + ' ' + L.min : L.off; });
-  var vals = S.hasEzan ? [3, 0, 1, 2] : [0, 1, 2], names = {3: L.sounds[0], 0: L.sounds[1], 1: L.sounds[2], 2: L.sounds[3]};
-  $('sounds').innerHTML = opts(vals, S.sound === 3 && !S.hasEzan ? 0 : S.sound, 'sound', function (v) { return names[v]; });
-  $('ezanNote').textContent = S.hasEzan ? L.ezanOn : L.ezanOff;
+  var can = S.hasEzan || S.ezanCustom, ez = S.sound === 3 && can;
+  var vals = [3, 0, 1, 2], names = {3: L.sounds[0], 0: L.sounds[1], 1: L.sounds[2], 2: L.sounds[3]};
+  $('sounds').innerHTML = opts(vals, S.sound === 3 && !can ? 0 : S.sound, 'sound', function (v) { return names[v]; });
+  $('ezanNote').textContent = can ? L.ezanOn : L.ezanOff;
+  var fl = $('ezanFiles'), fh = '', rows = [['main', L.ezanFile, S.ezanCustom ? L.ownFile : (S.hasEzan ? L.builtIn : '–'), S.ezanCustom], ['fajr', L.ezanFajrFile, S.ezanFajr ? L.ownFile : L.sameAs, S.ezanFajr]];
+  for (i = 0; i < 2; i++) fh += '<div class="frow"><span class="tx"><b>' + esc(rows[i][1]) + '</b><span>' + esc(rows[i][2]) + '</span></span><button class="btn2" data-pick="' + rows[i][0] + '">' + esc(L.choose) + '</button>' + (rows[i][3] ? '<button class="xbtn" data-clear="' + rows[i][0] + '" aria-label="' + esc(L.resetBtn) + '">' + XICON + '</button>' : '') + '</div>';
+  fl.innerHTML = fh; fl.style.display = S.sound === 3 ? 'block' : 'none';
+  $('stopEzanBtn').style.display = ez ? 'block' : 'none';
+  sw($('ongoingSw'), S.ongoing, L.ongoing);
   sw($('fridaySw'), S.friday, L.friday);
 }
 
@@ -641,6 +818,8 @@ function renderHub() {
   var html = '', upd = ui.upd && ui.upd.available;
   for (var i = 0; i < PAGES.length; i++) {
     var k = PAGES[i], title = k === 'settings' ? L.settingsTitle : L['m_' + k];
+    if ((k === 'quran' && !DATA.qmeta) || (k === 'dua' && !(DATA.dua && DATA.dua.items && DATA.dua.items.length))) continue;
+    if (k === 'settings') html += '<button class="hrow" data-act="mosque"><span class="ic">' + ICONS.mosque + '</span><span class="tx"><b>' + esc(L.m_mosque) + '</b><span>' + esc(L.m_mosque_s) + '</span></span>' + CHEV + '</button>';
     html += '<button class="hrow" data-page="' + k + '"><span class="ic">' + ICONS[k] + '</span><span class="tx"><b>' + esc(title) + '</b><span>' + esc(L['m_' + k + '_s']) + '</span></span>'
       + (k === 'info' && upd ? '<span class="badge">' + esc(L.updBadge) + '</span>' : '') + CHEV + '</button>';
   }
@@ -672,14 +851,21 @@ function renderZikr() {
   $('zikrAr').textContent = ZIKR[z.sel].ar;
   $('zikrMean').textContent = ZIKR[z.sel][S.lang] || ZIKR[z.sel].en;
   $('zikrN').textContent = z.n;
-  $('zikrOf').textContent = z.target ? '/ ' + z.target : '∞';
+  $('zikrOf').textContent = z.seq ? '/ 33 · ' + (z.sel + 1) + '/3' : (z.target ? '/ ' + z.target : '∞');
+  sw($('zikrSeqSw'), z.seq, L.seq);
+  $('zikrTargetH').style.display = $('zikrTarget').style.display = z.seq ? 'none' : '';
   $('zikrTarget').innerHTML = opts([33, 99, 0], z.target, 'ztarget', function (v) { return v ? String(v) : L.zFree; });
   $('zikrRounds').textContent = L.zRounds(z.rounds);
 }
 function zikrTap() {
-  var z = zikrState();
+  var z = zikrState(), tgt = z.seq ? 33 : z.target;
   z.n++;
-  if (z.target && z.n >= z.target) { z.n = 0; z.rounds++; N.vibrate(250); } else N.vibrate(12);
+  if (z.seq && z.n >= 33) {
+    z.n = 0;
+    if (z.sel < 2) { z.sel++; N.vibrate(150); } else { z.sel = 0; z.rounds++; N.vibrate(450); }
+    kvSave('zikr', z); return renderZikr();
+  }
+  if (tgt && z.n >= tgt) { z.n = 0; z.rounds++; N.vibrate(250); } else N.vibrate(12);
   kvSave('zikr', z);
   $('zikrN').textContent = z.n; $('zikrRounds').textContent = L.zRounds(z.rounds);
 }
@@ -693,6 +879,10 @@ function renderTrack() {
     html += '<button class="' + (ds === ui.trackDay ? 'on ' : '') + (n === 5 ? 'full' : '') + '" data-tday="' + ds + '" aria-pressed="' + (ds === ui.trackDay) + '"><span>' + esc(fmtDate(ds, {weekday: 'short'}).replace('.', '')) + '</span><b>' + n + '/5</b></button>';
   }
   $('trackWeek').innerHTML = html;
+  var sum = 0, streak = 0, a5;
+  for (i = 0; i < 30; i++) { a5 = tr.days[addDays(today, -i)]; if (a5) sum += a5[0] + a5[1] + a5[2] + a5[3] + a5[4]; }
+  for (i = 0; i < 60; i++) { a5 = tr.days[addDays(today, -i)]; if (a5 && a5[0] + a5[1] + a5[2] + a5[3] + a5[4] === 5) streak++; else if (i > 0) break; }
+  $('trackStat').textContent = fmt(L.stat, {p: Math.round(sum / 150 * 100), n: streak});
   var cur = tr.days[ui.trackDay] || [0, 0, 0, 0, 0], done = cur[0] + cur[1] + cur[2] + cur[3] + cur[4];
   $('trackDay').textContent = (ui.trackDay === today ? L.tToday : fmtDate(ui.trackDay, {weekday: 'long', day: 'numeric', month: 'long'})) + ' · ' + L.tDone(done);
   html = '';
@@ -722,9 +912,17 @@ function renderNames() {
 
 function renderSettings() {
   $('cityName2').textContent = S.city.name + (cityLine(S.city) ? ' · ' + cityLine(S.city) : '');
-  var html = '', i, ks = ['tr', 'de', 'en'];
-  for (i = 0; i < 3; i++) html += '<button class="opt' + (S.lang === ks[i] ? ' on' : '') + '" aria-pressed="' + (S.lang === ks[i]) + '" data-lang="' + ks[i] + '">' + FULL[ks[i]] + '</button>';
+  var html = '', i, ks = LANGS, lk = look();
+  for (i = 0; i < ks.length; i++) html += '<button class="opt' + (S.lang === ks[i] ? ' on' : '') + '" aria-pressed="' + (S.lang === ks[i]) + '" data-lang="' + ks[i] + '">' + FULL[ks[i]] + '</button>';
   $('langs').innerHTML = html;
+  $('themes').innerHTML = opts(['dark', 'light'], lk.theme, 'theme', function (v) { return v === 'dark' ? L.thDark : L.thLight; });
+  html = '';
+  for (i = 0; i < 3; i++) html += '<button class="opt' + (lk.accent === i ? ' on' : '') + '" aria-pressed="' + (lk.accent === i) + '" data-accent="' + i + '"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:' + ACC[lk.theme === 'light' ? 'light' : 'dark'][i] + ';box-shadow:0 0 0 1.5px currentColor"></span>' + esc(L.accents[i]) + '</button>';
+  $('accents').innerHTML = html;
+  $('sizes').innerHTML = opts([0, 1, 2], lk.size, 'size', function (v) { return L.sizes[v]; });
+  $('importBox').style.display = ui.importOpen ? 'flex' : 'none';
+  $('importText').placeholder = L.importPh;
+  $('importMsg').textContent = ui.importMsg || '';
   html = '';
   for (i = 0; i < METHODS.length; i++) html += '<button class="mrow' + (S.method === i ? ' on' : '') + '" aria-pressed="' + (S.method === i) + '" data-method="' + i + '"><span>' + esc(METHODS[i]) + '</span>' + (i === 0 ? '<span class="tag">' + esc(L.def) + '</span>' : '') + CHECK + '</button>';
   $('methods').innerHTML = html;
@@ -740,7 +938,8 @@ function renderSettings() {
 }
 
 function renderInfo() {
-  $('appName').textContent = S.lang === 'tr' ? 'Namaz Vakitleri' : S.lang === 'de' ? 'Gebetszeiten' : 'Prayer Times';
+  $('appName').textContent = APPNAME[S.lang] || APPNAME.en;
+  $('updHead').style.display = S.canUpdate ? '' : 'none'; $('updCard').style.display = S.canUpdate ? 'flex' : 'none';
   $('about').textContent = 'Version ' + S.version;
   var u = ui.upd || {state: 'idle'}, st = '', btn = L.iCheck, act = 'check', bar = false, dis = false;
   if (u.state === 'checking') { st = L.iChecking; dis = true; }
@@ -753,7 +952,8 @@ function renderInfo() {
   $('updStatus').textContent = st;
   $('updBar').style.display = bar ? 'block' : 'none'; $('updBarIn').style.width = (u.pct || 0) + '%';
   var b = $('updBtn'); b.textContent = btn; b.dataset.act = act; b.disabled = dis; b.style.opacity = dis ? .5 : 1;
-  var src = [L.srcCalc, L.srcCity, L.srcHadith, L.srcAyah + (DATA.ayah && DATA.ayah.meta && DATA.ayah.meta[S.lang] ? ' · ' + DATA.ayah.meta[S.lang].title + ' (v' + DATA.ayah.meta[S.lang].version + ')' : ''), L.srcDays, L.srcFont];
+  var qms = (DATA.qmeta && DATA.qmeta.meta) || (DATA.ayah && DATA.ayah.meta) || {}, qm = qms[S.lang] || qms.en;
+  var src = [L.srcCalc, L.srcCity, L.srcHadith, L.srcAyah + (qm ? ' · ' + qm.title + ' (v' + qm.version + ')' : ''), L.srcDays, L.srcFont];
   if (S.hasEzan) src.splice(4, 0, L.srcEzan);
   var html = '';
   for (var i = 0; i < src.length; i++) html += '<span>' + esc(src[i]) + '</span>';
@@ -779,11 +979,171 @@ function renderSheet() {
       html += '<button class="crow" data-city="' + i + '"><span class="tx"><b>' + esc(c.label) + '</b><span>' + esc(sub) + '</span></span></button>';
     }
   }
+  if (q.length < 2 && !first) {
+    var f = favs();
+    if (f.length) html += '<h2 style="margin:2px 4px">' + esc(L.favs) + '</h2>';
+    for (var k = 0; k < f.length; k++) {
+      var cur = sameCity(f[k], S.city);
+      html += '<div class="crow' + (cur ? ' on' : '') + '"><button class="favm" data-fav="' + k + '"><span class="tx"><b>' + esc(f[k].label || f[k].name) + '</b><span>' + esc(cityLine(f[k])) + '</span></span></button>' + (cur ? CHECK : '<button class="xdel" data-favdel="' + k + '" aria-label="' + esc(L.resetBtn) + '">' + XICON + '</button>') + '</div>';
+    }
+    if (f.length) msg = '';
+  }
+  if (ui.locating) msg = L.locWait; else if (ui.locFail) msg = L.locFail;
   $('clist').innerHTML = html;
   $('cmsg').textContent = msg;
 }
 
-var RENDER = {month: renderMonth, zikr: renderZikr, track: renderTrack, days: renderDays, names: renderNames, settings: renderSettings, info: renderInfo};
+// ---------------------------------------------------------------- Hijri-Kalender
+function hij(ds, o) {
+  o.timeZone = 'UTC';
+  try { return new Intl.DateTimeFormat(L.loc + '-u-ca-islamic-umalqura-nu-latn', o).format(parseD(ds)); }
+  catch (e) { try { return new Intl.DateTimeFormat('en-GB-u-ca-islamic-umalqura-nu-latn', o).format(parseD(ds)); } catch (e2) { return ''; } }
+}
+function renderHijri() {
+  var today = todayStr(), i, html = '';
+  if (!ui.hm) { var t = today.split('-'); ui.hm = {y: +t[0], m: +t[1]}; ui.hsel = today; }
+  var y = ui.hm.y, m = ui.hm.m, pre = y + '-' + pad(m) + '-', n = new Date(Date.UTC(y, m, 0)).getUTCDate(), off = (parseD(pre + '01').getUTCDay() + 6) % 7;
+  $('hMonth').textContent = fmtDate(pre + '15', {month: 'long', year: 'numeric'});
+  var h1 = hij(pre + '01', {month: 'long', year: 'numeric'}), h2 = hij(pre + pad(n), {month: 'long', year: 'numeric'});
+  $('hMonthH').textContent = h1 === h2 ? h1 : h1 + ' – ' + h2;
+  var marks = {}, list = '';
+  for (i = 0; i < S.days.length; i++) {
+    var d = S.days[i];
+    if (d.d.indexOf(pre) !== 0) continue;
+    marks[d.d] = 1;
+    list += '<div class="drow"><span class="tx"><b>' + esc(d.name) + '</b><span>' + esc(fmtDate(d.d, {weekday: 'long', day: 'numeric', month: 'long'})) + (d.night ? ' · ' + esc(L.dNight) : '') + '</span></span><span class="in">' + esc(hij(d.d, {day: 'numeric', month: 'long'})) + '</span></div>';
+  }
+  for (i = 1; i <= 7; i++) html += '<span class="wd">' + esc(fmtDate('2024-01-0' + i, {weekday: 'short'}).replace('.', '')) + '</span>';
+  for (i = 0; i < off; i++) html += '<span></span>';
+  for (i = 1; i <= n; i++) {
+    var ds = pre + pad(i), hd = hij(ds, {day: 'numeric'}).replace(/[^0-9]/g, '');
+    html += '<button class="' + (ds === today ? 'td ' : '') + (ds === ui.hsel ? 'on ' : '') + (marks[ds] ? 'mk' : '') + '" data-hday="' + ds + '" aria-pressed="' + (ds === ui.hsel) + '"><b>' + i + '</b><span>' + hd + '</span></button>';
+  }
+  $('hGrid').innerHTML = html;
+  $('hDays').innerHTML = list;
+  var sel = ui.hsel && ui.hsel.indexOf(pre) === 0 ? ui.hsel : pre + '01';
+  $('hSelG').textContent = fmtDate(sel, {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+  $('hSelH').textContent = hij(sel, {day: 'numeric', month: 'long', year: 'numeric'});
+}
+
+// ---------------------------------------------------------------- Koran
+function suraName(n) { return (S.lang === 'tr' ? QN.tr : QN.en)[n - 1]; }
+function qMarks() { return kv('qmarks', []); }
+function renderQuran() {
+  var meta = DATA.qmeta, html = '', i, q = ui.q;
+  if (!meta) { $('qTitle').textContent = L.m_quran; $('qBody').innerHTML = '<p class="hint">' + esc(L.qMissing) + '</p>'; $('qFoot').textContent = ''; return; }
+  var lang = meta.meta[S.lang] ? S.lang : 'en', m = meta.meta[lang];
+  $('qFoot').textContent = 'QuranEnc.com' + (m ? ' · ' + m.title + ' (v' + m.version + ')' : '');
+  if (q.sura == null) {
+    $('qTitle').textContent = L.m_quran;
+    var last = kv('qlast', null), marks = qMarks();
+    if (last) html += '<button class="hrow" data-qopen="' + last.s + ':' + last.a + '"><span class="ic">' + ICONS.quran + '</span><span class="tx"><b>' + esc(L.qContinue) + '</b><span>' + esc(suraName(last.s)) + ' ' + last.s + ':' + last.a + '</span></span>' + CHEV + '</button>';
+    if (marks.length) {
+      html += '<h2>' + esc(L.qMarks) + '</h2>';
+      for (i = 0; i < marks.length; i++) html += '<button class="nrow" data-qopen="' + marks[i].s + ':' + marks[i].a + '"><i style="color:var(--accent)">' + MARK + '</i><span class="tx"><b>' + esc(suraName(marks[i].s)) + '</b><span>' + marks[i].s + ':' + marks[i].a + '</span></span>' + CHEV + '</button>';
+      html += '<h2>' + esc(L.m_quran) + '</h2>';
+    }
+    for (i = 1; i <= 114; i++) html += '<button class="nrow" data-qopen="' + i + ':1"><i>' + i + '</i><span class="tx"><b>' + esc(suraName(i)) + '</b><span>' + esc(fmt(L.qVerses, {n: meta.counts[i - 1]})) + '</span></span>' + CHEV + '</button>';
+    $('qBody').innerHTML = html;
+    return;
+  }
+  $('qTitle').textContent = q.sura + '. ' + suraName(q.sura);
+  if (!q.data) { $('qBody').innerHTML = '<p class="hint">' + esc(q.failed ? L.qMissing : L.searching) + '</p>'; return; }
+  var tx = q.data[S.lang] || q.data.en || [], ar = q.data.ar || [], mk = {}, ms = qMarks();
+  for (i = 0; i < ms.length; i++) if (ms[i].s === q.sura) mk[ms[i].a] = 1;
+  for (i = 0; i < ar.length; i++) {
+    html += '<div class="vrow" id="v' + (i + 1) + '" data-v="' + (i + 1) + '"><p class="qar" lang="ar" dir="rtl">' + esc(ar[i]) + '</p><p class="qt">' + esc(tx[i] || '') + '</p>'
+      + '<div class="vf"><span>' + q.sura + ':' + (i + 1) + '</span><button class="ibtn' + (mk[i + 1] ? ' on' : '') + '" data-qmark="' + (i + 1) + '" aria-pressed="' + !!mk[i + 1] + '" aria-label="' + esc(L.qMarks) + '">' + MARK + '</button></div></div>';
+  }
+  $('qBody').innerHTML = html;
+}
+function openSura(sn, a) {
+  ui.q = {sura: sn, data: null};
+  renderQuran(); $('p_quran').scrollTop = 0;
+  fetch('data/quran/' + sn + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (ui.q.sura !== sn) return;
+    if (!j) { ui.q.failed = true; return renderQuran(); }
+    ui.q.data = j; renderQuran();
+    kvSave('qlast', {s: sn, a: a || 1});
+    var el = a > 1 ? $('v' + a) : null;
+    if (el) el.scrollIntoView();
+  }).catch(function () { if (ui.q.sura === sn) { ui.q.failed = true; renderQuran(); } });
+}
+var qTimer = 0;
+$('p_quran').addEventListener('scroll', function () {
+  if (ui.q.sura == null || !ui.q.data) return;
+  clearTimeout(qTimer);
+  qTimer = setTimeout(function () {
+    if (ui.q.sura == null || ui.page !== 'quran') return;
+    var top = $('p_quran').getBoundingClientRect().top, els = $('qBody').children;
+    for (var i = 0; i < els.length; i++) if (els[i].getBoundingClientRect().bottom > top + 60) { kvSave('qlast', {s: ui.q.sura, a: +els[i].dataset.v}); break; }
+  }, 500);
+});
+
+// ---------------------------------------------------------------- Bittgebete, Anleitung
+function renderDua() {
+  var d = DATA.dua, html = '';
+  if (d && d.items) for (var i = 0; i < d.items.length; i++) {
+    var it = d.items[i], t = it[S.lang] || it.en;
+    html += '<section class="quote"><div class="qh"><b>' + (i + 1) + '</b><button class="ibtn" data-dshare="' + i + '" aria-label="' + esc(L.share) + '">' + SHARE + '</button></div>'
+      + (it.ar && it.ar.length <= 420 ? '<p class="qar" lang="ar" dir="rtl" style="font-size:19px">' + esc(it.ar) + '</p>' : '')
+      + '<p class="qt">' + esc(t.t) + '</p><p class="qa">' + esc(t.a) + '</p></section>';
+  }
+  $('duaRows').innerHTML = html;
+}
+function renderGuide() {
+  var g = GUIDE[S.lang] || GUIDE.en, ks = ['a', 'n'], ids = ['guideA', 'guideN'];
+  for (var k = 0; k < 2; k++) {
+    var html = '';
+    for (var i = 0; i < g[ks[k]].length; i++) html += '<div class="srow"><i>' + (i + 1) + '</i><span>' + esc(g[ks[k]][i]) + '</span></div>';
+    $(ids[k]).innerHTML = html;
+  }
+}
+
+// ---------------------------------------------------------------- Fasten
+function fastInfo() {
+  var today = todayStr(), st = null, en = null, i;
+  for (i = 0; i < S.days.length; i++) if (S.days[i].k === 'arefe_r' && S.days[i].d >= today) { en = S.days[i].d; break; }
+  if (!en) return null;
+  for (i = 0; i < S.days.length; i++) if (S.days[i].k === 'ramazan' && S.days[i].d <= en) st = S.days[i].d;
+  if (!st || diffDays(st, en) > 30) return null;
+  return {start: st, n: diffDays(st, en) + 1};
+}
+function fastState() { if (!ui.fast) ui.fast = kv('fast', {r: {}, kaza: 0}); return ui.fast; }
+function renderFast() {
+  var f = fastInfo(), st = fastState(), html = '', i, a = 0, b = 0, today = todayStr();
+  $('fKn').textContent = st.kaza || 0;
+  if (!f) { $('fHead').textContent = L.fNone; $('fGrid').style.display = 'none'; $('fSum').textContent = ''; $('fLegend').style.display = 'none'; return; }
+  $('fGrid').style.display = ''; $('fLegend').style.display = '';
+  $('fHead').textContent = fmt(L.fHead, {d: fmtDate(f.start, {day: 'numeric', month: 'long', year: 'numeric'})});
+  var arr = st.r[f.start] || [];
+  for (i = 0; i < f.n; i++) {
+    var ds = addDays(f.start, i), v = arr[i] || 0;
+    if (v === 1) a++; if (v === 2) b++;
+    html += '<button class="' + (v === 1 ? 'f1 ' : v === 2 ? 'f2 ' : '') + (ds === today ? 'td' : '') + '" data-fday="' + i + '"><b>' + (i + 1) + '</b><span>' + esc(fmtDate(ds, {day: 'numeric', month: 'numeric'})) + '</span></button>';
+  }
+  $('fGrid').innerHTML = html;
+  $('fSum').textContent = fmt(L.fSum, {a: a, b: b});
+}
+
+// ---------------------------------------------------------------- Zekat
+var ZKEYS = ['cash', 'gold', 'price', 'recv', 'goods', 'debt'];
+function num(v) { var n = parseFloat(String(v == null ? '' : v).replace(/\s/g, '').replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; }
+function money(n) { try { return n.toLocaleString(L.loc, {maximumFractionDigits: 2}); } catch (e) { return String(Math.round(n * 100) / 100); } }
+function zekatCalc() {
+  var z = ui.zk, price = num(z.price), net = num(z.cash) + num(z.gold) * price + num(z.recv) + num(z.goods) - num(z.debt), nisab = 80.18 * price;
+  $('zkNisab').textContent = price ? money(nisab) : '–';
+  $('zkNet').textContent = money(Math.max(0, net));
+  var due = price && net >= nisab ? net * .025 : 0;
+  $('zkDue').textContent = price ? money(due) : '–';
+  $('zkMsg').textContent = price && net < nisab ? L.zBelow : '';
+}
+function renderZekat() {
+  if (!ui.zk) { ui.zk = kv('zekat', {}); for (var i = 0; i < ZKEYS.length; i++) $('zk_' + ZKEYS[i]).value = ui.zk[ZKEYS[i]] || ''; }
+  zekatCalc();
+}
+
+var RENDER = {month: renderMonth, zikr: renderZikr, track: renderTrack, days: renderDays, names: renderNames, settings: renderSettings, info: renderInfo, hijri: renderHijri, quran: renderQuran, dua: renderDua, guide: renderGuide, fast: renderFast, zekat: renderZekat};
 
 function render() {
   texts();
@@ -811,10 +1171,10 @@ function setTab(n) {
   if (n === 1 && S.hasCompass) N.compass(true);
   render();
 }
-function openPage(k) { ui.page = k; render(); $('p_' + k).scrollTop = 0; if (k === 'info' && ui.upd.state === 'idle') checkUpdate(); }
-function openSheet() { ui.sheet = true; ui.results = null; $('cq').value = ''; render(); setTimeout(function () { $('cq').focus(); }, 80); }
+function openPage(k) { ui.page = k; if (k === 'quran') ui.q = {sura: null, data: null}; if (k === 'zekat') ui.zk = null; if (k === 'settings') { ui.importOpen = false; ui.importMsg = ''; } render(); $('p_' + k).scrollTop = 0; if (k === 'info' && S.canUpdate && ui.upd.state === 'idle') checkUpdate(); }
+function openSheet() { ui.sheet = true; ui.results = null; ui.locating = false; ui.locFail = false; $('cq').value = ''; render(); if (!favs().length) setTimeout(function () { $('cq').focus(); }, 80); }
 function closeSheet() { if (!S.hasCity) return; ui.sheet = false; $('cq').blur(); render(); }
-function checkUpdate() { ui.upd = {state: 'checking'}; kvSave('updCheck', Date.now()); N.checkUpdate(); if (ui.page === 'info') renderInfo(); }
+function checkUpdate() { if (!S.canUpdate) return; ui.upd = {state: 'checking'}; kvSave('updCheck', Date.now()); N.checkUpdate(); if (ui.page === 'info') renderInfo(); }
 
 var searchTimer = 0;
 function onQuery() {
@@ -841,16 +1201,52 @@ window.onUpdate = function (o) {
   if (ui.tab === 3) { if (ui.page === 'info') renderInfo(); else if (!ui.page) renderHub(); }
 };
 window.onNativeChange = function () { refresh(); };
+window.onLocated = function (c) {
+  if (!ui.locating) return;
+  ui.locating = false;
+  if (!c) { ui.locFail = true; return renderSheet(); }
+  chooseCity(c);
+};
 window.onBack = function () {
+  if (ui.langMenu) { ui.langMenu = false; render(); return true; }
   if (ui.sheet && S.hasCity) { closeSheet(); return true; }
+  if (ui.tab === 3 && ui.page === 'quran' && ui.q.sura != null) { ui.q = {sura: null, data: null}; renderQuran(); $('p_quran').scrollTop = 0; return true; }
   if (ui.tab === 3 && ui.page) { ui.page = null; render(); return true; }
   if (ui.tab !== 0) { setTab(0); return true; }
   return false;
 };
 
 document.addEventListener('click', function (e) {
-  var el = e.target.closest('button'); if (!el) return;
+  var el = e.target.closest('button');
+  if (ui.langMenu && !(el && el.id === 'langBtn')) { ui.langMenu = false; $('langMenu').className = 'menu'; $('langBtn').setAttribute('aria-expanded', false); }
+  if (!el) return;
   var d = el.dataset, i, v;
+  if (d.act === 'mosque') return N.openMap(L.mosqueQuery);
+  if (d.theme) { v = look(); v.theme = d.theme; kvSave('look', v); applyLook(); return render(); }
+  if (d.accent != null) { v = look(); v.accent = +d.accent; kvSave('look', v); applyLook(); return render(); }
+  if (d.size != null) { v = look(); v.size = +d.size; kvSave('look', v); applyLook(); return render(); }
+  if (d.pick) return N.pickEzan(d.pick);
+  if (d.clear) { N.clearEzan(d.clear); return refresh(); }
+  if (d.fav != null) return chooseCity(favs()[+d.fav]);
+  if (d.favdel != null) { v = favs(); v.splice(+d.favdel, 1); kvSave('favs', v); return renderSheet(); }
+  if (d.hday) { ui.hsel = d.hday; return renderHijri(); }
+  if (d.qopen) { v = d.qopen.split(':'); return openSura(+v[0], +v[1]); }
+  if (d.qmark != null) {
+    v = qMarks(); var qa = +d.qmark, qi = -1;
+    for (i = 0; i < v.length; i++) if (v[i].s === ui.q.sura && v[i].a === qa) qi = i;
+    if (qi >= 0) v.splice(qi, 1); else { v.unshift({s: ui.q.sura, a: qa}); v = v.slice(0, 40); }
+    kvSave('qmarks', v);
+    el.className = 'ibtn' + (qi >= 0 ? '' : ' on'); el.setAttribute('aria-pressed', qi < 0);
+    return;
+  }
+  if (d.dshare != null) { v = DATA.dua.items[+d.dshare]; var dt = v[S.lang] || v.en; return N.share(dt.t + '\n' + dt.a + '\n(HadeethEnc.com)'); }
+  if (d.fday != null) {
+    var fi = fastInfo(); if (!fi) return;
+    v = fastState(); var fa = v.r[fi.start] || [];
+    for (i = 0; i < fi.n; i++) fa[i] = fa[i] || 0;
+    fa[+d.fday] = (fa[+d.fday] + 1) % 3; v.r[fi.start] = fa;
+    kvSave('fast', v); return renderFast();
+  }
   if (d.tab != null) return setTab(+d.tab);
   if (d.back) { ui.page = null; return render(); }
   if (d.page) return openPage(d.page);
@@ -870,7 +1266,7 @@ document.addEventListener('click', function (e) {
   if (d.asr != null) { N.set('asr', d.asr); return refresh(); }
   if (d.mute != null) { N.set('mute', d.mute); return refresh(); }
   if (d.adj != null) { i = +d.adj; v = Math.max(-30, Math.min(30, (S.adj[i] || 0) + (+d.dir))); N.set('adj' + i, String(v)); return refresh(); }
-  if (d.zsel != null) { v = zikrState(); v.sel = +d.zsel; v.n = 0; kvSave('zikr', v); return renderZikr(); }
+  if (d.zsel != null) { v = zikrState(); v.sel = +d.zsel; v.n = 0; v.seq = false; kvSave('zikr', v); return renderZikr(); }
   if (d.ztarget != null) { v = zikrState(); v.target = +d.ztarget; v.n = 0; kvSave('zikr', v); return renderZikr(); }
   if (d.tday) { ui.trackDay = d.tday; return renderTrack(); }
   if (d.tp != null) {
@@ -879,16 +1275,25 @@ document.addEventListener('click', function (e) {
     kvSave('track', v); return renderTrack();
   }
   if (d.kz != null) { v = trackState(); v.kaza[+d.kz] = Math.max(0, (v.kaza[+d.kz] || 0) + (+d.dir)); kvSave('track', v); return renderTrack(); }
-  if (d.city != null) {
-    var c = ui.results[+d.city];
-    N.setCity(JSON.stringify(c));
-    ui.sheet = false; ui.tab = 0; ui.page = null; ui.preview = null; ui.month = null; $('cq').blur();
-    load();
-    if (!S.notifAllowed) N.requestNotifications();
-    return render();
-  }
+  if (d.city != null) return chooseCity(ui.results[+d.city]);
   switch (el.id) {
     case 'cityBtn': case 'cityBtn2': return openSheet();
+    case 'langBtn': ui.langMenu = !ui.langMenu; $('langMenu').className = 'menu' + (ui.langMenu ? ' on' : ''); el.setAttribute('aria-expanded', ui.langMenu); return;
+    case 'locBtn': ui.locating = true; ui.locFail = false; renderSheet(); return N.locate();
+    case 'ongoingSw': N.set('ongoing', S.ongoing ? '0' : '1'); load(); if (S.ongoing && !S.notifAllowed) N.requestNotifications(); return render();
+    case 'stopEzanBtn': return N.stopEzan();
+    case 'zikrSeqSw': v = zikrState(); v.seq = !v.seq; v.sel = 0; v.n = 0; kvSave('zikr', v); return renderZikr();
+    case 'hPrev': ui.hm.m--; if (ui.hm.m < 1) { ui.hm.m = 12; ui.hm.y--; } return renderHijri();
+    case 'hNext': ui.hm.m++; if (ui.hm.m > 12) { ui.hm.m = 1; ui.hm.y++; } return renderHijri();
+    case 'qBack': if (ui.q.sura != null) { ui.q = {sura: null, data: null}; renderQuran(); $('p_quran').scrollTop = 0; } else { ui.page = null; render(); } return;
+    case 'fKm': case 'fKp': v = fastState(); v.kaza = Math.max(0, (v.kaza || 0) + (el.id === 'fKp' ? 1 : -1)); kvSave('fast', v); return renderFast();
+    case 'exportBtn': return N.share(N.exportData());
+    case 'importBtn': ui.importOpen = !ui.importOpen; ui.importMsg = ''; return renderSettings();
+    case 'importDo':
+      v = N.importData($('importText').value.trim());
+      ui.importMsg = v ? L.importOk : L.importBad;
+      if (v) { ui.importOpen = false; $('importText').value = ''; ui.zikr = ui.track = ui.look = ui.fast = ui.zk = null; load(); applyLook(); L = T[S.lang] || T.en; ui.importMsg = L.importOk; }
+      return render();
     case 'closeSheet': return closeSheet();
     case 'nowBtn': ui.preview = null; return renderHome();
     case 'fridaySw': N.set('friday', S.friday ? '0' : '1'); return refresh();
@@ -908,13 +1313,19 @@ document.addEventListener('click', function (e) {
   }
 });
 $('cq').addEventListener('input', onQuery);
+document.addEventListener('input', function (e) {
+  var k = e.target && e.target.dataset && e.target.dataset.zk;
+  if (!k || !ui.zk) return;
+  ui.zk[k] = e.target.value; kvSave('zekat', ui.zk); zekatCalc();
+});
 document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
 
 function loadData() {
-  ['hadith', 'ayah', 'names'].forEach(function (k) {
-    fetch('data/' + k + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+  var files = {hadith: 'hadith', ayah: 'ayah', names: 'names', dua: 'dua', qmeta: 'quran/meta'};
+  Object.keys(files).forEach(function (k) {
+    fetch('data/' + files[k] + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       DATA[k] = j;
-      if (S && S.hasCity && (ui.tab === 0 || ui.page === 'names' || ui.page === 'info')) render();
+      if (S && S.hasCity && (ui.tab === 0 || (ui.tab === 3 && (!ui.page || ui.page === 'names' || ui.page === 'info' || ui.page === 'dua' || (ui.page === 'quran' && ui.q.sura == null))))) render();
     }).catch(function () {});
   });
 }
@@ -924,10 +1335,11 @@ function loadData() {
   for (i = 0; i < STARS.length; i++) s += '<i style="left:' + STARS[i][0] + '%;top:' + STARS[i][1] + '%;animation-delay:' + STARS[i][2] + 's"></i>';
   $('stars').innerHTML = s;
   load();
+  applyLook();
   if (!S.hasCity) ui.sheet = true;
   render();
   loadData();
-  if (Date.now() - (kv('updCheck', 0) || 0) > 12 * 3600000) { kvSave('updCheck', Date.now()); N.checkUpdate(); }
+  if (S.canUpdate && Date.now() - (kv('updCheck', 0) || 0) > 12 * 3600000) { kvSave('updCheck', Date.now()); N.checkUpdate(); }
   setInterval(function () {
     var m = Math.floor(Date.now() / 60000);
     if (m !== ui.lastMinute) { ui.lastMinute = m; if (S.hasCity) { TM = JSON.parse(N.getTimes()); if (ui.tab === 0) renderHome(); } }

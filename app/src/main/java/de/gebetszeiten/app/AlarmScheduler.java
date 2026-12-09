@@ -42,7 +42,7 @@ final class AlarmScheduler {
             }
             Prefs p = new Prefs(ctx);
             if (p.hasCity()) {
-                List<Engine.Event> events = Engine.plan(p, System.currentTimeMillis(), PrayerWidget.hasWidgets(ctx));
+                List<Engine.Event> events = Engine.plan(p, System.currentTimeMillis(), PrayerWidget.hasWidgets(ctx) || p.ongoing());
                 boolean exact = exactAllowed(ctx);
                 int n = 0;
                 for (Engine.Event e : events) {
@@ -71,6 +71,7 @@ final class AlarmScheduler {
             }
         }
         PrayerWidget.updateAll(ctx);
+        Notifier.updateOngoing(ctx, new Prefs(ctx));
     }
 
     private static Intent baseIntent(Context ctx) {

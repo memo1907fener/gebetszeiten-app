@@ -6,4 +6,6 @@
     <string name="channel_silent">Silent reminders</string>
     <string name="channel_ezan">Ezan</string>
     <string name="channel_info">Information (religious days, hadith)</string>
+    <string name="channel_ezan_play">Adhan playback</string>
+    <string name="channel_ongoing">Next prayer (permanent)</string>
 </resources>

@@ -25,6 +25,9 @@ final class Notifier {
     private static final String CH_SILENT = "prayer_silent_v1";
     private static final String CH_EZAN = "prayer_ezan_v1";
     private static final String CH_INFO = "info_v1";
+    private static final String CH_PLAY = "ezan_play_v1";
+    private static final String CH_ONGOING = "ongoing_v1";
+    private static final int ID_ONGOING = 600;
 
     private Notifier() {
     }
@@ -59,6 +62,18 @@ final class Notifier {
         NotificationChannel info = new NotificationChannel(CH_INFO, ctx.getString(R.string.channel_info), NotificationManager.IMPORTANCE_DEFAULT);
         nm.createNotificationChannel(info);
 
+        NotificationChannel play = new NotificationChannel(CH_PLAY, ctx.getString(R.string.channel_ezan_play), NotificationManager.IMPORTANCE_HIGH);
+        play.setSound(null, null);
+        play.enableVibration(true);
+        play.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+        nm.createNotificationChannel(play);
+
+        NotificationChannel ongoing = new NotificationChannel(CH_ONGOING, ctx.getString(R.string.channel_ongoing), NotificationManager.IMPORTANCE_LOW);
+        ongoing.setSound(null, null);
+        ongoing.enableVibration(false);
+        ongoing.setShowBadge(false);
+        nm.createNotificationChannel(ongoing);
+
         int ezan = ezanResource(ctx);
         if (ezan != 0) {
             NotificationChannel ch = new NotificationChannel(CH_EZAN, ctx.getString(R.string.channel_ezan), NotificationManager.IMPORTANCE_HIGH);
@@ -87,15 +102,100 @@ final class Notifier {
         return CH_TONE;
     }
 
+    /** true, wenn zur Gebetszeit der Ezan erklingen soll und das Handy nicht stumm geschaltet ist. */
+    private static boolean ezanWanted(Context ctx, Prefs p) {
+        if (p.sound() != 3) {
+            return false;
+        }
+        if (ezanResource(ctx) == 0 && !EzanService.file(ctx, "main").exists()) {
+            return false;
+        }
+        android.media.AudioManager am = (android.media.AudioManager) ctx.getSystemService(Context.AUDIO_SERVICE);
+        return am == null || am.getRingerMode() == android.media.AudioManager.RINGER_MODE_NORMAL;
+    }
+
     static void showEvent(Context ctx, Prefs p, int type, int prayer, long prayerTime) {
         String[] t = Texts.event(p.lang(), type, prayer, Engine.hm(prayerTime, p.tz()), p.cityName(), p.before());
         int id = type == Engine.TYPE_FRIDAY ? 200 : 100 + prayer;
+        if (type == Engine.TYPE_PRAYER && ezanWanted(ctx, p) && EzanService.play(ctx, prayer, t[0], t[1])) {
+            return;
+        }
         show(ctx, id, prayerChannel(ctx, p, type == Engine.TYPE_PRAYER), t[0], t[1]);
     }
 
     static void showTest(Context ctx, Prefs p, int prayer, long prayerTime) {
         String[] t = Texts.event(p.lang(), Engine.TYPE_PRAYER, prayer, Engine.hm(prayerTime, p.tz()), p.cityName(), 0);
+        if (ezanWanted(ctx, p) && EzanService.play(ctx, prayer, t[0], t[1])) {
+            return;
+        }
         show(ctx, 300, prayerChannel(ctx, p, true), t[0], t[1]);
+    }
+
+    static void showSilent(Context ctx, int id, String title, String text) {
+        show(ctx, id, CH_SILENT, title, text);
+    }
+
+    /** Benachrichtigung waehrend der Ezan-Wiedergabe, mit Stopp-Knopf. */
+    static Notification ezanNotification(Context ctx, String title, String text, PendingIntent stop) {
+        ensureChannels(ctx);
+        Intent open = new Intent(ctx, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        PendingIntent pi = PendingIntent.getActivity(ctx, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        String label = Texts.stop(new Prefs(ctx).lang());
+        Notification.Action action = new Notification.Action.Builder(
+                android.graphics.drawable.Icon.createWithResource(ctx, R.drawable.ic_stat), label, stop).build();
+        return new Notification.Builder(ctx, CH_PLAY)
+                .setSmallIcon(R.drawable.ic_stat)
+                .setContentTitle(title)
+                .setContentText(text)
+                .setColor(0xFF1F2D5A)
+                .setCategory(Notification.CATEGORY_ALARM)
+                .setVisibility(Notification.VISIBILITY_PUBLIC)
+                .setOngoing(true)
+                .setShowWhen(true)
+                .setContentIntent(pi)
+                .setDeleteIntent(stop)
+                .addAction(action)
+                .build();
+    }
+
+    /** Dauer-Anzeige mit dem naechsten Gebet und laufendem Countdown; wird bei jedem Planen erneuert. */
+    static void updateOngoing(Context ctx, Prefs p) {
+        NotificationManager nm = ctx.getSystemService(NotificationManager.class);
+        if (nm == null) {
+            return;
+        }
+        if (!p.ongoing() || !p.hasCity()) {
+            nm.cancel(ID_ONGOING);
+            return;
+        }
+        ensureChannels(ctx);
+        long[] next = Engine.next(p, System.currentTimeMillis());
+        if (next[1] == Long.MIN_VALUE) {
+            nm.cancel(ID_ONGOING);
+            return;
+        }
+        String lang = p.lang();
+        Intent open = new Intent(ctx, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+        PendingIntent pi = PendingIntent.getActivity(ctx, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        Notification n = new Notification.Builder(ctx, CH_ONGOING)
+                .setSmallIcon(R.drawable.ic_stat)
+                .setContentTitle(Texts.name(lang, (int) next[0]) + " \u00b7 " + Engine.hm(next[1], p.tz()))
+                .setContentText(Texts.widgetNext(lang) + " \u00b7 " + p.cityName())
+                .setColor(0xFF1F2D5A)
+                .setOngoing(true)
+                .setOnlyAlertOnce(true)
+                .setShowWhen(true)
+                .setWhen(next[1])
+                .setUsesChronometer(true)
+                .setChronometerCountDown(true)
+                .setVisibility(Notification.VISIBILITY_PUBLIC)
+                .setContentIntent(pi)
+                .build();
+        try {
+            nm.notify(ID_ONGOING, n);
+        } catch (SecurityException ignored) {
+            // Benachrichtigungen nicht erlaubt
+        }
     }
 
     static void showDay(Context ctx, Prefs p, String keys) {

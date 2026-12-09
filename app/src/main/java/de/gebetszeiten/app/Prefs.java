@@ -17,7 +17,7 @@ final class Prefs {
         String l = sp.getString("lang", null);
         if (l == null) {
             String d = Locale.getDefault().getLanguage();
-            l = "tr".equals(d) ? "tr" : ("de".equals(d) ? "de" : "en");
+            l = "tr".equals(d) || "de".equals(d) || "fr".equals(d) || "bs".equals(d) ? d : "en";
         }
         return l;
     }
@@ -91,6 +91,11 @@ final class Prefs {
     /** Erinnerung an religioese Tage. */
     boolean dayRemind() {
         return sp.getBoolean("dayRemind", true);
+    }
+
+    /** Dauer-Anzeige: feste Benachrichtigung mit dem naechsten Gebet. */
+    boolean ongoing() {
+        return sp.getBoolean("ongoing", false);
     }
 
     /** Taegliche Benachrichtigung mit dem Hadis des Tages. */

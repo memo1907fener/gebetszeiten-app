@@ -14,6 +14,8 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.location.Address;
 import android.location.Geocoder;
+import android.location.Location;
+import android.location.LocationManager;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -21,6 +23,8 @@ import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.provider.Settings;
 import android.view.View;
+import android.view.WindowInsets;
+import android.widget.FrameLayout;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
@@ -36,7 +40,10 @@ import org.json.JSONObject;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Calendar;
 import java.util.HashMap;
@@ -56,7 +63,10 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     private static final String BASE_URL = "https://app.local/";
 
+    private static final int REQ_NOTIFY = 1, REQ_LOCATION = 2, REQ_EZAN_MAIN = 10, REQ_EZAN_FAJR = 11;
+
     private WebView web;
+    private FrameLayout root;
     private Prefs prefs;
     private final CityDb cityDb = new CityDb();
     private volatile boolean cityDbLoaded;
@@ -92,7 +102,30 @@ public class MainActivity extends Activity implements SensorEventListener {
         ws.setSupportZoom(false);
         web.setWebViewClient(new AssetClient());
         web.addJavascriptInterface(new Bridge(), "Native");
-        setContentView(web);
+        root = new FrameLayout(this);
+        root.setBackgroundColor(0xFF0E1630);
+        root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+        // Ab Android 15 zeichnet eine App mit neuem Ziel-API hinter die Systemleisten; dann Abstand halten.
+        if (Build.VERSION.SDK_INT >= 35 && getApplicationInfo().targetSdkVersion >= 35) {
+            root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+                @Override
+                public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
+                    android.graphics.Insets i = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+                    v.setPadding(i.left, i.top, i.right, i.bottom);
+                    return insets;
+                }
+            });
+        }
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT,
+                    new android.window.OnBackInvokedCallback() {
+                        @Override
+                        public void onBackInvoked() {
+                            handleBack();
+                        }
+                    });
+        }
 
         io.execute(new Runnable() {
             @Override
@@ -148,6 +181,10 @@ public class MainActivity extends Activity implements SensorEventListener {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
+        handleBack();
+    }
+
+    private void handleBack() {
         web.evaluateJavascript("(window.onBack && window.onBack()) ? 'yes' : 'no'", new ValueCallback<String>() {
             @Override
             public void onReceiveValue(String value) {
@@ -161,8 +198,147 @@ public class MainActivity extends Activity implements SensorEventListener {
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_LOCATION) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                doLocate();
+            } else {
+                js("window.onLocated && window.onLocated(null)");
+            }
+            return;
+        }
         AlarmScheduler.rescheduleAll(this);
         js("window.onNativeChange && window.onNativeChange()");
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if ((requestCode == REQ_EZAN_MAIN || requestCode == REQ_EZAN_FAJR) && resultCode == RESULT_OK && data != null && data.getData() != null) {
+            final Uri uri = data.getData();
+            final File target = EzanService.file(this, requestCode == REQ_EZAN_FAJR ? "fajr" : "main");
+            io.execute(new Runnable() {
+                @Override
+                public void run() {
+                    File tmp = new File(target.getPath() + ".tmp");
+                    try {
+                        InputStream in = getContentResolver().openInputStream(uri);
+                        if (in == null) {
+                            return;
+                        }
+                        OutputStream out = new FileOutputStream(tmp);
+                        byte[] buf = new byte[65536];
+                        long total = 0;
+                        int n;
+                        while ((n = in.read(buf)) > 0 && total < 40L * 1024 * 1024) {
+                            out.write(buf, 0, n);
+                            total += n;
+                        }
+                        out.close();
+                        in.close();
+                        if (total > 0 && tmp.renameTo(target)) {
+                            js("window.onNativeChange && window.onNativeChange()");
+                        }
+                    } catch (Exception ignored) {
+                        tmp.delete();
+                    }
+                }
+            });
+        }
+    }
+
+    /** Standort einmalig bestimmen und die naechstgelegene Stadt der Datenbank melden. */
+    private void doLocate() {
+        try {
+            final LocationManager lm = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
+            if (lm == null) {
+                js("window.onLocated && window.onLocated(null)");
+                return;
+            }
+            Location best = null;
+            String provider = null;
+            for (String p : lm.getProviders(true)) {
+                if (LocationManager.NETWORK_PROVIDER.equals(p) || provider == null) {
+                    provider = p;
+                }
+                try {
+                    Location l = lm.getLastKnownLocation(p);
+                    if (l != null && (best == null || l.getTime() > best.getTime())) {
+                        best = l;
+                    }
+                } catch (SecurityException ignored) {
+                    // dieser Anbieter ist mit ungefaehrem Standort nicht erlaubt
+                }
+            }
+            final Location last = best;
+            if (Build.VERSION.SDK_INT >= 30 && provider != null) {
+                lm.getCurrentLocation(provider, null, getMainExecutor(), new java.util.function.Consumer<Location>() {
+                    @Override
+                    public void accept(Location loc) {
+                        deliverLocation(loc != null ? loc : last);
+                    }
+                });
+            } else {
+                deliverLocation(last);
+            }
+        } catch (RuntimeException e) {
+            js("window.onLocated && window.onLocated(null)");
+        }
+    }
+
+    private void deliverLocation(final Location loc) {
+        if (loc == null) {
+            js("window.onLocated && window.onLocated(null)");
+            return;
+        }
+        io.execute(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    loadCityDb();
+                    CityDb.City near = cityDb.nearest(loc.getLatitude(), loc.getLongitude());
+                    if (near == null) {
+                        js("window.onLocated && window.onLocated(null)");
+                        return;
+                    }
+                    String lang = prefs.lang();
+                    JSONObject o = new JSONObject();
+                    o.put("label", near.name);
+                    o.put("name", near.name);
+                    o.put("country", near.country);
+                    o.put("countryName", countryName(near.country, lang));
+                    o.put("region", near.region);
+                    o.put("lat", loc.getLatitude());
+                    o.put("lon", loc.getLongitude());
+                    o.put("tz", near.tz);
+                    js("window.onLocated && window.onLocated(" + o + ")");
+                } catch (Exception e) {
+                    js("window.onLocated && window.onLocated(null)");
+                }
+            }
+        });
+    }
+
+    /** Farben der Systemleisten passend zum hellen oder dunklen Design. */
+    @SuppressWarnings("deprecation")
+    private void applyBars(boolean light) {
+        int bg = light ? 0xFFF6F2E8 : 0xFF0E1630;
+        int nav = light ? 0xFFEFE9DB : 0xFF111A3A;
+        root.setBackgroundColor(bg);
+        web.setBackgroundColor(bg);
+        getWindow().setStatusBarColor(bg);
+        getWindow().setNavigationBarColor(nav);
+        View decor = getWindow().getDecorView();
+        if (Build.VERSION.SDK_INT >= 30) {
+            android.view.WindowInsetsController c = decor.getWindowInsetsController();
+            if (c != null) {
+                int mask = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                c.setSystemBarsAppearance(light ? mask : 0, mask);
+            }
+        } else {
+            int flags = decor.getSystemUiVisibility();
+            int lightFlags = View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
+            decor.setSystemUiVisibility(light ? (flags | lightFlags) : (flags & ~lightFlags));
+        }
     }
 
     // ------------------------------------------------------------------ Hilfen
@@ -420,6 +596,10 @@ public class MainActivity extends Activity implements SensorEventListener {
                 o.put("dayRemind", prefs.dayRemind());
                 o.put("hadithRemind", prefs.hadithRemind());
                 o.put("days", Days.json(lang));
+                o.put("ongoing", prefs.ongoing());
+                o.put("ezanCustom", EzanService.file(MainActivity.this, "main").exists());
+                o.put("ezanFajr", EzanService.file(MainActivity.this, "fajr").exists());
+                o.put("canUpdate", BuildConfig.SELF_UPDATE);
             } catch (JSONException ignored) {
                 // kann bei festen Schluesseln nicht auftreten
             }
@@ -459,7 +639,7 @@ public class MainActivity extends Activity implements SensorEventListener {
             SharedPreferences.Editor ed = prefs.sp.edit();
             try {
                 if ("lang".equals(key)) {
-                    if ("tr".equals(value) || "de".equals(value) || "en".equals(value)) {
+                    if ("tr".equals(value) || "de".equals(value) || "en".equals(value) || "fr".equals(value) || "bs".equals(value)) {
                         ed.putString("lang", value);
                     }
                 } else if ("method".equals(key)) {
@@ -472,6 +652,8 @@ public class MainActivity extends Activity implements SensorEventListener {
                     ed.putInt("sound", clamp(Integer.parseInt(value), 0, 3));
                 } else if ("mute".equals(key)) {
                     ed.putInt("mute", clamp(Integer.parseInt(value), 0, 90));
+                } else if ("ongoing".equals(key)) {
+                    ed.putBoolean("ongoing", "1".equals(value));
                 } else if ("dayRemind".equals(key)) {
                     ed.putBoolean("dayRemind", "1".equals(value));
                 } else if ("hadithRemind".equals(key)) {
@@ -546,6 +728,146 @@ public class MainActivity extends Activity implements SensorEventListener {
         }
 
         @JavascriptInterface
+        public void pickEzan(final String which) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        Intent in = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("audio/*");
+                        startActivityForResult(in, "fajr".equals(which) ? REQ_EZAN_FAJR : REQ_EZAN_MAIN);
+                    } catch (Exception ignored) {
+                        // keine Dateiauswahl vorhanden
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void clearEzan(String which) {
+            EzanService.file(MainActivity.this, "fajr".equals(which) ? "fajr" : "main").delete();
+        }
+
+        @JavascriptInterface
+        public void stopEzan() {
+            EzanService.stop(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void locate() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    if (checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+                        requestPermissions(new String[]{Manifest.permission.ACCESS_COARSE_LOCATION}, REQ_LOCATION);
+                    } else {
+                        doLocate();
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void openMap(final String query) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        String geo = String.format(Locale.ROOT, "geo:%.5f,%.5f?q=%s", prefs.lat(), prefs.lon(), Uri.encode(String.valueOf(query)));
+                        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(geo)));
+                    } catch (Exception ignored) {
+                        // keine Karten-App vorhanden
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void setLook(final boolean light, final int textZoom) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    applyBars(light);
+                    web.getSettings().setTextZoom(Math.max(85, Math.min(130, textZoom)));
+                }
+            });
+        }
+
+        /** Alle Einstellungen und gespeicherten Zaehler als Text (fuer die Sicherung). */
+        @JavascriptInterface
+        public String exportData() {
+            JSONObject o = new JSONObject();
+            try {
+                for (java.util.Map.Entry<String, ?> e : prefs.sp.getAll().entrySet()) {
+                    String k = e.getKey();
+                    Object v = e.getValue();
+                    if ("notifAsked".equals(k) || "mutedByApp".equals(k)) {
+                        continue;
+                    }
+                    JSONArray pair = new JSONArray();
+                    if (v instanceof Boolean) {
+                        pair.put("b").put(((Boolean) v).booleanValue());
+                    } else if (v instanceof Integer) {
+                        pair.put("i").put(((Integer) v).intValue());
+                    } else if (v instanceof Long) {
+                        pair.put("l").put(String.valueOf(v));
+                    } else if (v instanceof String) {
+                        pair.put("s").put((String) v);
+                    } else {
+                        continue;
+                    }
+                    o.put(k, pair);
+                }
+            } catch (JSONException ignored) {
+                // feste Struktur
+            }
+            JSONObject wrap = new JSONObject();
+            try {
+                wrap.put("app", "gebetszeiten");
+                wrap.put("v", 1);
+                wrap.put("data", o);
+            } catch (JSONException ignored) {
+                // feste Struktur
+            }
+            return wrap.toString();
+        }
+
+        /** Liest eine Sicherung ein; true bei Erfolg. */
+        @JavascriptInterface
+        public boolean importData(String json) {
+            try {
+                JSONObject wrap = new JSONObject(json);
+                if (!"gebetszeiten".equals(wrap.optString("app"))) {
+                    return false;
+                }
+                JSONObject o = wrap.getJSONObject("data");
+                SharedPreferences.Editor ed = prefs.sp.edit();
+                java.util.Iterator<String> it = o.keys();
+                while (it.hasNext()) {
+                    String k = it.next();
+                    if (!k.matches("[A-Za-z0-9_]{1,48}")) {
+                        continue;
+                    }
+                    JSONArray pair = o.getJSONArray(k);
+                    String type = pair.getString(0);
+                    if ("b".equals(type)) {
+                        ed.putBoolean(k, pair.getBoolean(1));
+                    } else if ("i".equals(type)) {
+                        ed.putInt(k, pair.getInt(1));
+                    } else if ("l".equals(type)) {
+                        ed.putLong(k, Long.parseLong(pair.getString(1)));
+                    } else if ("s".equals(type)) {
+                        ed.putString(k, pair.getString(1));
+                    }
+                }
+                ed.commit();
+                AlarmScheduler.rescheduleAll(MainActivity.this);
+                return true;
+            } catch (Exception e) {
+                return false;
+            }
+        }
+
+        @JavascriptInterface
         public void share(final String text) {
             if (text == null) {
                 return;
@@ -565,6 +887,9 @@ public class MainActivity extends Activity implements SensorEventListener {
 
         @JavascriptInterface
         public void checkUpdate() {
+            if (!BuildConfig.SELF_UPDATE) {
+                return;
+            }
             net.execute(new Runnable() {
                 @Override
                 public void run() {
@@ -587,6 +912,9 @@ public class MainActivity extends Activity implements SensorEventListener {
 
         @JavascriptInterface
         public void installUpdate() {
+            if (!BuildConfig.SELF_UPDATE) {
+                return;
+            }
             net.execute(new Runnable() {
                 @Override
                 public void run() {
@@ -721,7 +1049,7 @@ public class MainActivity extends Activity implements SensorEventListener {
                         int asked = prefs.sp.getInt("notifAsked", 0);
                         if (asked < 2) {
                             prefs.sp.edit().putInt("notifAsked", asked + 1).apply();
-                            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+                            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIFY);
                             return;
                         }
                     }

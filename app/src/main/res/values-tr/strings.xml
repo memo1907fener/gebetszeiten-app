@@ -6,4 +6,6 @@
     <string name="channel_silent">Sessiz hatırlatmalar</string>
     <string name="channel_ezan">Ezan</string>
     <string name="channel_info">Bilgilendirme (dinî günler, hadis)</string>
+    <string name="channel_ezan_play">Ezan çalma</string>
+    <string name="channel_ongoing">Sıradaki vakit (sürekli)</string>
 </resources>
