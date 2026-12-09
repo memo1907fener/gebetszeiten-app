@@ -205,28 +205,162 @@ def fetch_audio(outdir):
     return meta
 
 
+LANGS5 = ("en", "de", "tr", "fr", "bs")
+PREFER.update({"fr": ["french_montada", "french_rashid", "french_hameedullah"], "bs": ["bosnian_rwwad", "bosnian_korkut", "bosnian_mihanovich"]})
+
+
+def fetch_quran(data_dir):
+    """Alle 114 Suren (arabischer Text und Uebersetzungen) als je eine Datei; daraus auch die Verse des Tages."""
+    base = "https://quranenc.com/api/v1"
+    qdir = os.path.join(data_dir, "quran")
+    os.makedirs(qdir, exist_ok=True)
+    keys, meta = {}, {}
+    for lang in LANGS5:
+        lst = get(f"{base}/translations/list/{lang}") or []
+        if isinstance(lst, dict):
+            lst = lst.get("translations") or lst.get("result") or []
+        avail = {t.get("key"): t for t in lst if isinstance(t, dict)}
+        pick = next((k for k in PREFER[lang] if k in avail), None) or (next(iter(avail)) if avail else None)
+        log("QuranEnc", lang, "->", pick, "| verfuegbar:", list(avail))
+        if pick:
+            keys[lang] = pick
+            meta[lang] = {"key": pick, "title": avail[pick].get("title"), "version": avail[pick].get("version")}
+    counts, verses = [], {}
+    for s in range(1, 115):
+        out = {}
+        for lang, key in keys.items():
+            d = get(f"{base}/translation/sura/{key}/{s}?without_footnotes_symbols=1")
+            time.sleep(0.05)
+            rows = (d or {}).get("result") or []
+            if not rows:
+                log("FEHLT Sure", s, lang)
+                continue
+            out[lang] = [(r.get("translation") or "").strip() for r in rows]
+            if "ar" not in out:
+                out["ar"] = [(r.get("arabic_text") or "").strip() for r in rows]
+        n = len(out.get("ar") or [])
+        counts.append(n)
+        if n:
+            json.dump(out, open(os.path.join(qdir, f"{s}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        for ref in VERSES:
+            rs, ra = ref.split(":")
+            if int(rs) == s and int(ra) <= n:
+                item = {"s": s, "a": int(ra), "ar": out["ar"][int(ra) - 1]}
+                for lang in keys:
+                    if lang in out and len(out[lang]) >= int(ra):
+                        item[lang] = out[lang][int(ra) - 1]
+                verses[ref] = item
+    log("Suren geladen:", sum(1 for c in counts if c), "Verse gesamt:", sum(counts))
+    json.dump({"meta": meta, "counts": counts}, open(os.path.join(qdir, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    items = [verses[r] for r in VERSES if r in verses and all(len(verses[r].get(l, "")) <= 560 for l in keys) and "en" in verses[r]]
+    if items:
+        json.dump({"meta": meta, "items": items, "fetched": time.strftime("%Y-%m-%d", time.gmtime())},
+                  open(os.path.join(data_dir, "ayah.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    log("Verse des Tages:", len(items))
+
+
+def one(hid, lang, maxlen):
+    d = get(f"https://hadeethenc.com/api/v1/hadeeths/one/?language={lang}&id={hid}", tries=2)
+    time.sleep(0.06)
+    t = ((d or {}).get("hadeeth") or "").strip()
+    if not t or len(t) > maxlen:
+        return None
+    return {"t": t, "a": (d.get("attribution") or "").strip(), "g": (d.get("grade") or "").strip()}, d
+
+
+def extend_hadith(data_dir):
+    """Ergaenzt die vorhandene Auswahl um Franzoesisch und Bosnisch, wo vorhanden."""
+    path = os.path.join(data_dir, "hadith.json")
+    data = json.load(open(path, encoding="utf-8"))
+    n = {"fr": 0, "bs": 0}
+    for item in data["items"]:
+        for lang in ("fr", "bs"):
+            if lang not in item:
+                r = one(item["id"], lang, 700)
+                if r:
+                    item[lang] = r[0]
+            if lang in item:
+                n[lang] += 1
+    json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    log("Hadithe mit fr/bs:", n, "von", len(data["items"]))
+
+
+def fetch_dua(data_dir, target=70):
+    """Bittgebete und Gedenken aus den passenden HadeethEnc-Kategorien."""
+    base = "https://hadeethenc.com/api/v1"
+    cats = get(base + "/categories/list/?language=en") or []
+    words = ("supplicat", "dhikr", "remembrance", "du‘ā", "du'a", "invocation")
+    pick = [c for c in cats if any(w in (c.get("title") or "").lower() for w in words)]
+    log("Kategorien gesamt:", len(cats), "| Dua-Kategorien:", [(c.get("id"), c.get("title"), c.get("hadeeths_count")) for c in pick])
+    ids, seen = [], set()
+    for c in pick:
+        for page in range(1, 6):
+            d = get(f"{base}/hadeeths/list/?language=en&category_id={c['id']}&page={page}&per_page=50")
+            if not d or not d.get("data"):
+                break
+            for it in d["data"]:
+                tr = it.get("translations") or []
+                if it["id"] not in seen and all(l in tr for l in ("en", "tr", "de")):
+                    seen.add(it["id"])
+                    ids.append((it["id"], c.get("title")))
+            if page >= int((d.get("meta") or {}).get("last_page") or page):
+                break
+    log("Dua-Kandidaten:", len(ids))
+    out = []
+    for hid, cat in ids:
+        if len(out) >= target:
+            break
+        r = one(hid, "en", 700)
+        if not r:
+            continue
+        low = (r[0]["g"] + " " + r[0]["a"]).lower()
+        if not ("authentic" in low or "sahih" in low or "agreed" in low) or "weak" in low:
+            continue
+        item = {"id": str(hid), "cat": cat, "ar": (r[1].get("hadeeth_ar") or "").strip(), "en": r[0]}
+        ok = True
+        for lang in ("tr", "de"):
+            x = one(hid, lang, 900)
+            if not x:
+                ok = False
+                break
+            item[lang] = x[0]
+        if not ok:
+            continue
+        for lang in ("fr", "bs"):
+            x = one(hid, lang, 900)
+            if x:
+                item[lang] = x[0]
+        out.append(item)
+    log("Dua ausgewaehlt:", len(out))
+    if out:
+        json.dump({"source": "HadeethEnc.com", "items": out}, open(os.path.join(data_dir, "dua.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
 def main():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     data_dir = os.path.join(root, "app", "src", "main", "assets", "www", "data")
     os.makedirs(data_dir, exist_ok=True)
     tdir = os.path.join(root, "tools", "data")
     os.makedirs(tdir, exist_ok=True)
-    what = sys.argv[1:] or ["hadith"]
+    what = sys.argv[1:] or ["quran", "dua", "hadith_ext"]
     stamp = time.strftime("%Y-%m-%d", time.gmtime())
-    if "audio" in what:
-        meta = fetch_audio(os.path.join(root, "build", "audio"))
-        json.dump(meta, open(os.path.join(tdir, "commons_meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    if "ayah" in what:
-        ay = fetch_ayah()
-        ay["fetched"] = stamp
-        if ay["items"]:
-            json.dump(ay, open(os.path.join(data_dir, "ayah.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    if "hadith" in what:
-        hs = fetch_hadith()
-        if hs:
-            json.dump({"fetched": stamp, "source": "HadeethEnc.com", "items": hs}, open(os.path.join(data_dir, "hadith.json"), "w", encoding="utf-8"),
-                      ensure_ascii=False, separators=(",", ":"))
-    open(os.path.join(tdir, "fetch_log.txt"), "w", encoding="utf-8").write("\n".join(LOG) + "\n")
+    try:
+        if "audio" in what:
+            meta = fetch_audio(os.path.join(root, "build", "audio"))
+            json.dump(meta, open(os.path.join(tdir, "commons_meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        if "quran" in what:
+            fetch_quran(data_dir)
+        if "dua" in what:
+            fetch_dua(data_dir)
+        if "hadith_ext" in what:
+            extend_hadith(data_dir)
+        if "hadith" in what:
+            hs = fetch_hadith()
+            if hs:
+                json.dump({"fetched": stamp, "source": "HadeethEnc.com", "items": hs}, open(os.path.join(data_dir, "hadith.json"), "w", encoding="utf-8"),
+                          ensure_ascii=False, separators=(",", ":"))
+    finally:
+        open(os.path.join(tdir, "fetch_log.txt"), "w", encoding="utf-8").write("\n".join(LOG) + "\n")
 
 
 if __name__ == "__main__":
