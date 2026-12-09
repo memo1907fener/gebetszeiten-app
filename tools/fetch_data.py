@@ -85,11 +85,13 @@ def fetch_hadith(target=366, max_candidates=2600):
         attr = (en.get("attribution") or "").strip()
         grade = (en.get("grade") or "").strip()
         low = (attr + " " + grade).lower()
-        if not text or len(text) > 340:
+        if not text or len(text) > 430:
             continue
-        if "bukhari" not in low and "muslim" not in low:
+        glow = grade.lower()
+        # nur als authentisch (sahih) eingestufte Ueberlieferungen
+        if not ("authentic" in glow or "sahih" in glow or "agreed" in low):
             continue
-        if "weak" in low or "fabricat" in low:
+        if "weak" in low or "fabricat" in low or "da'if" in low:
             continue
         item = {"id": str(hid), "ar": (en.get("hadeeth_ar") or "").strip(), "ar_attr": (en.get("attribution_ar") or "").strip(),
                 "en": {"t": text, "a": attr, "g": grade}}
@@ -98,7 +100,7 @@ def fetch_hadith(target=366, max_candidates=2600):
             d = get(f"{base}/hadeeths/one/?language={lang}&id={hid}")
             time.sleep(0.08)
             t = ((d or {}).get("hadeeth") or "").strip()
-            if not t or len(t) > 460:
+            if not t or len(t) > 580:
                 ok = False
                 break
             item[lang] = {"t": t, "a": (d.get("attribution") or "").strip(), "g": (d.get("grade") or "").strip()}
@@ -160,8 +162,8 @@ def fetch_ayah():
 
 
 # --------------------------------------------------------------------------- Ezan-Kandidaten
-COMMONS = ["File:Islamic call to worship.oga", "File:The Adhan - Muslim Call to Prayer - Aaqib Azeez.mp3",
-           "File:Call to prayer by Sabah Fakhry.mp3", "File:Llamada a oración Mezquita Hassan II.wav"]
+# Gewaehlt wurde die Aufnahme von Aaqib Azeez (Commons-Nutzer Atcovi), freigegeben unter CC0.
+COMMONS = ["File:The Adhan - Muslim Call to Prayer - Aaqib Azeez.mp3"]
 
 
 def fetch_audio(outdir):
@@ -209,10 +211,10 @@ def main():
     os.makedirs(data_dir, exist_ok=True)
     tdir = os.path.join(root, "tools", "data")
     os.makedirs(tdir, exist_ok=True)
-    what = sys.argv[1:] or ["audio", "ayah", "hadith"]
+    what = sys.argv[1:] or ["hadith"]
     stamp = time.strftime("%Y-%m-%d", time.gmtime())
     if "audio" in what:
-        meta = fetch_audio(os.path.join(tdir, "audio"))
+        meta = fetch_audio(os.path.join(root, "build", "audio"))
         json.dump(meta, open(os.path.join(tdir, "commons_meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if "ayah" in what:
         ay = fetch_ayah()
