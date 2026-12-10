@@ -206,6 +206,7 @@ def fetch_audio(outdir):
 
 
 LANGS5 = ("en", "de", "tr", "fr", "bs")
+KNOWN = {"tr": {"key": "turkish_rwwad", "title": "Turkish Translation - Rowwad Translation Center", "version": "1.0.4"}}
 PREFER.update({"fr": ["french_montada", "french_rashid", "french_hameedullah"], "bs": ["bosnian_rwwad", "bosnian_korkut", "bosnian_mihanovich"]})
 
 
@@ -216,26 +217,40 @@ def fetch_quran(data_dir):
     os.makedirs(qdir, exist_ok=True)
     keys, meta = {}, {}
     for lang in LANGS5:
-        lst = get(f"{base}/translations/list/{lang}") or []
-        if isinstance(lst, dict):
-            lst = lst.get("translations") or lst.get("result") or []
-        avail = {t.get("key"): t for t in lst if isinstance(t, dict)}
+        avail = {}
+        for attempt in range(5):
+            lst = get(f"{base}/translations/list/{lang}") or []
+            if isinstance(lst, dict):
+                lst = lst.get("translations") or lst.get("result") or []
+            avail = {t.get("key"): t for t in lst if isinstance(t, dict)}
+            if avail:
+                break
+            time.sleep(6)
         pick = next((k for k in PREFER[lang] if k in avail), None) or (next(iter(avail)) if avail else None)
         log("QuranEnc", lang, "->", pick, "| verfuegbar:", list(avail))
         if pick:
             keys[lang] = pick
             meta[lang] = {"key": pick, "title": avail[pick].get("title"), "version": avail[pick].get("version")}
+        elif lang in KNOWN:
+            # Liste nicht erreichbar: die zuletzt erfolgreich geladene Uebersetzung verwenden
+            keys[lang] = KNOWN[lang]["key"]
+            meta[lang] = dict(KNOWN[lang])
+            log("QuranEnc", lang, "-> Rueckfall auf", keys[lang])
     counts, verses = [], {}
     for s in range(1, 115):
         out = {}
         for lang, key in keys.items():
-            d = get(f"{base}/translation/sura/{key}/{s}?without_footnotes_symbols=1")
+            d = get(f"{base}/translation/sura/{key}/{s}")
             time.sleep(0.05)
             rows = (d or {}).get("result") or []
             if not rows:
                 log("FEHLT Sure", s, lang)
                 continue
             out[lang] = [(r.get("translation") or "").strip() for r in rows]
+            # Fussnoten der Uebersetzung unveraendert mitnehmen (Schluessel: Versnummer)
+            notes = {str(i + 1): (r.get("footnotes") or "").strip() for i, r in enumerate(rows) if (r.get("footnotes") or "").strip()}
+            if notes:
+                out.setdefault("fn", {})[lang] = notes
             if "ar" not in out:
                 out["ar"] = [(r.get("arabic_text") or "").strip() for r in rows]
         n = len(out.get("ar") or [])
@@ -249,10 +264,13 @@ def fetch_quran(data_dir):
                 for lang in keys:
                     if lang in out and len(out[lang]) >= int(ra):
                         item[lang] = out[lang][int(ra) - 1]
+                        note = (out.get("fn") or {}).get(lang, {}).get(ra)
+                        if note:
+                            item.setdefault("fn", {})[lang] = note
                 verses[ref] = item
     log("Suren geladen:", sum(1 for c in counts if c), "Verse gesamt:", sum(counts))
     json.dump({"meta": meta, "counts": counts}, open(os.path.join(qdir, "meta.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    items = [verses[r] for r in VERSES if r in verses and all(len(verses[r].get(l, "")) <= 560 for l in keys) and "en" in verses[r]]
+    items = [verses[r] for r in VERSES if r in verses and all(len(verses[r].get(l, "")) <= 560 for l in keys) and all(l in verses[r] for l in ("en", "de", "tr"))]
     if items:
         json.dump({"meta": meta, "items": items, "fetched": time.strftime("%Y-%m-%d", time.gmtime())},
                   open(os.path.join(data_dir, "ayah.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
@@ -342,7 +360,7 @@ def main():
     os.makedirs(data_dir, exist_ok=True)
     tdir = os.path.join(root, "tools", "data")
     os.makedirs(tdir, exist_ok=True)
-    what = sys.argv[1:] or ["quran", "dua", "hadith_ext"]
+    what = sys.argv[1:] or ["quran"]
     stamp = time.strftime("%Y-%m-%d", time.gmtime())
     try:
         if "audio" in what:
