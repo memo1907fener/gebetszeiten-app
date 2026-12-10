@@ -249,6 +249,7 @@ button.nrow{width:100%;text-align:left}
 .vrow{display:flex;flex-direction:column;gap:8px;padding:14px 16px 6px;border-radius:18px;background:var(--card)}
 .vrow .qar{font-family:"Noto Naskh Arabic",serif;font-size:23px;line-height:2;text-align:right;-webkit-user-select:text;user-select:text}
 .vrow .qt{font-size:16px;line-height:1.5;-webkit-user-select:text;user-select:text}
+.vfn{font-size:13px;line-height:1.45;color:var(--muted);white-space:pre-line;-webkit-user-select:text;user-select:text}
 .vrow .vf{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:13px;color:var(--muted)}
 .vrow .ibtn{margin:0 -10px 0 0}
 .ibtn.on{color:var(--accent)}
@@ -326,7 +327,7 @@ textarea{flex:none;width:100%;height:120px;padding:12px;border-radius:14px;borde
   </section>
   <section class="quote" id="ayahCard" style="display:none">
     <div class="qh"><b data-t="ayahTitle"></b><button class="ibtn" id="shareAyah"><svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.5M8.2 13.2l7.6 4.5"/></svg></button></div>
-    <p class="qar" id="ayahAr" lang="ar" dir="rtl"></p><p class="qt" id="ayahText"></p><p class="qa" id="ayahAttr"></p>
+    <p class="qar" id="ayahAr" lang="ar" dir="rtl"></p><p class="qt" id="ayahText"></p><p class="vfn" id="ayahFn" style="display:none"></p><p class="qa" id="ayahAttr"></p>
   </section>
 </main>
 
@@ -710,7 +711,7 @@ function renderQuotes() {
   $('hadithCard').style.display = h ? 'flex' : 'none';
   if (h) { var t = h[S.lang] || h.en; $('hadithText').textContent = t.t; $('hadithAttr').textContent = t.a + ' · HadeethEnc.com'; }
   $('ayahCard').style.display = a ? 'flex' : 'none';
-  if (a) { $('ayahAr').textContent = a.ar || ''; $('ayahText').textContent = a[S.lang] || a.en; $('ayahAttr').textContent = ayahRef(a) + ' · ' + ayahSrc(); }
+  if (a) { var al = a[S.lang] ? S.lang : 'en', af = a.fn && a.fn[al]; $('ayahAr').textContent = a.ar || ''; $('ayahText').textContent = a[al]; $('ayahFn').textContent = af || ''; $('ayahFn').style.display = af ? '' : 'none'; $('ayahAttr').textContent = ayahRef(a) + ' · ' + ayahSrc(); }
 }
 
 function renderHome() {
@@ -1049,10 +1050,10 @@ function renderQuran() {
   }
   $('qTitle').textContent = q.sura + '. ' + suraName(q.sura);
   if (!q.data) { $('qBody').innerHTML = '<p class="hint">' + esc(q.failed ? L.qMissing : L.searching) + '</p>'; return; }
-  var tx = q.data[S.lang] || q.data.en || [], ar = q.data.ar || [], mk = {}, ms = qMarks();
+  var tl = q.data[S.lang] ? S.lang : 'en', tx = q.data[tl] || [], fn = (q.data.fn && q.data.fn[tl]) || {}, ar = q.data.ar || [], mk = {}, ms = qMarks();
   for (i = 0; i < ms.length; i++) if (ms[i].s === q.sura) mk[ms[i].a] = 1;
   for (i = 0; i < ar.length; i++) {
-    html += '<div class="vrow" id="v' + (i + 1) + '" data-v="' + (i + 1) + '"><p class="qar" lang="ar" dir="rtl">' + esc(ar[i]) + '</p><p class="qt">' + esc(tx[i] || '') + '</p>'
+    html += '<div class="vrow" id="v' + (i + 1) + '" data-v="' + (i + 1) + '"><p class="qar" lang="ar" dir="rtl">' + esc(ar[i]) + '</p><p class="qt">' + esc(tx[i] || '') + '</p>' + (fn[i + 1] ? '<p class="vfn">' + esc(fn[i + 1]) + '</p>' : '')
       + '<div class="vf"><span>' + q.sura + ':' + (i + 1) + '</span><button class="ibtn' + (mk[i + 1] ? ' on' : '') + '" data-qmark="' + (i + 1) + '" aria-pressed="' + !!mk[i + 1] + '" aria-label="' + esc(L.qMarks) + '">' + MARK + '</button></div></div>';
   }
   $('qBody').innerHTML = html;
@@ -1324,6 +1325,11 @@ function loadData() {
   var files = {hadith: 'hadith', ayah: 'ayah', names: 'names', dua: 'dua', qmeta: 'quran/meta'};
   Object.keys(files).forEach(function (k) {
     fetch('data/' + files[k] + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (k === 'dua' && j && j.items) {
+        // eigentliche Bittgebete zuerst, Regeln zur Ruqyah ans Ende (Reihenfolge innerhalb der Gruppen bleibt)
+        var rank = function (it) { var c = String(it.cat || ''); return c.indexOf('Ruqyah') >= 0 ? 3 : c.indexOf('Merits') >= 0 ? 2 : c.indexOf('during Prayer') >= 0 ? 1 : 0; };
+        j.items = j.items.map(function (it, i) { return [rank(it), i, it]; }).sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; }).map(function (x) { return x[2]; });
+      }
       DATA[k] = j;
       if (S && S.hasCity && (ui.tab === 0 || (ui.tab === 3 && (!ui.page || ui.page === 'names' || ui.page === 'info' || ui.page === 'dua' || (ui.page === 'quran' && ui.q.sura == null))))) render();
     }).catch(function () {});

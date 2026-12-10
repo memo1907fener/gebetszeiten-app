@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Store-Variante: kein Internet, kein eigener Updater. Puenktliche Erinnerungen erlaubt der Nutzer
+         unter "Wecker und Erinnerungen"; USE_EXACT_ALARM ist bei Google Play Wecker- und Kalender-Apps vorbehalten. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+</manifest>

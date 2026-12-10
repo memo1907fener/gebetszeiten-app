@@ -6,6 +6,7 @@ on:
     paths-ignore:
       - tools/fetch_data.py
       - tools/data/**
+      - store/**
       - .github/workflows/data.yml
   workflow_dispatch:
 
@@ -37,33 +38,68 @@ jobs:
         run: |
           set -o pipefail
           chmod +x gradlew
-          ./gradlew --no-daemon --stacktrace assembleDebug 2>&1 | tee /tmp/build.log
-          cp app/build/outputs/apk/debug/app-debug.apk Gebetszeiten.apk
+          ./gradlew --no-daemon --stacktrace assembleGithubDebug 2>&1 | tee /tmp/build.log
+          cp app/build/outputs/apk/github/debug/app-github-debug.apk Gebetszeiten.apk
           echo "{\"build\": $GITHUB_RUN_NUMBER, \"name\": \"1.0.$GITHUB_RUN_NUMBER\"}" > version.json
+
+      # Store-Variante fuer Google Play. Mit den Secrets RELEASE_KEYSTORE_BASE64, RELEASE_KEYSTORE_PASSWORD,
+      # RELEASE_KEY_ALIAS und RELEASE_KEY_PASSWORD wird mit dem eigenen Schluessel signiert (siehe store/ANLEITUNG.md),
+      # sonst nur zum Ausprobieren mit dem oeffentlichen Test-Schluessel.
+      - name: Store-Variante bauen
+        id: store
+        continue-on-error: true
+        env:
+          KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          set -o pipefail
+          KEY=test
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            export RELEASE_KEYSTORE_FILE="$RUNNER_TEMP/release.jks"
+            KEY=eigener
+          fi
+          ./gradlew --no-daemon --stacktrace assemblePlayRelease bundlePlayRelease 2>&1 | tee -a /tmp/build.log
+          mkdir -p store-out
+          cp app/build/outputs/bundle/playRelease/app-play-release.aab "store-out/Gebetszeiten-Store-1.0.$GITHUB_RUN_NUMBER-$KEY-schluessel.aab"
+          cp app/build/outputs/apk/play/release/app-play-release.apk Gebetszeiten-Store-Test.apk
+          rm -f "$RUNNER_TEMP/release.jks"
 
       - uses: actions/upload-artifact@v4
         with:
           name: Gebetszeiten-APK
           path: Gebetszeiten.apk
 
+      - uses: actions/upload-artifact@v4
+        if: steps.store.outcome == 'success'
+        with:
+          name: Gebetszeiten-Store-Paket
+          path: |
+            store-out/*.aab
+            Gebetszeiten-Store-Test.apk
+
       - name: APK als Release bereitstellen
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          FILES="Gebetszeiten.apk version.json"
+          if [ -f Gebetszeiten-Store-Test.apk ]; then FILES="$FILES Gebetszeiten-Store-Test.apk"; fi
           gh release delete latest --yes --cleanup-tag || true
           sleep 3
-          gh release create latest Gebetszeiten.apk version.json \
+          gh release create latest $FILES \
             --target "$GITHUB_SHA" \
             --title "Gebetszeiten – Build $GITHUB_RUN_NUMBER" \
-            --notes "Automatisch gebaute Test-APK (Version 1.0.$GITHUB_RUN_NUMBER). Auf dem Handy herunterladen und installieren."
+            --notes "Automatisch gebaute Test-APK (Version 1.0.$GITHUB_RUN_NUMBER). Auf dem Handy **Gebetszeiten.apk** herunterladen und installieren. Gebetszeiten-Store-Test.apk ist die Variante für Google Play zum Ausprobieren (eigene App-Kennung, lässt sich daneben installieren)."
 
       - name: Build-Protokoll ablegen
         if: always()
         run: |
           mkdir -p /tmp/ci && cd /tmp/ci
           git init -q -b ci-logs
-          echo "${{ job.status }} $GITHUB_SHA run=$GITHUB_RUN_NUMBER" > status.txt
-          (tail -c 60000 /tmp/build.log > build.log) 2>/dev/null || echo "kein Protokoll" > build.log
+          echo "${{ job.status }} $GITHUB_SHA run=$GITHUB_RUN_NUMBER store=${{ steps.store.outcome }}" > status.txt
+          (tail -c 90000 /tmp/build.log > build.log) 2>/dev/null || echo "kein Protokoll" > build.log
           git add -A
           git -c user.name="github-actions" -c user.email="actions@users.noreply.github.com" commit -q -m "Build $GITHUB_RUN_NUMBER: ${{ job.status }}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ci-logs

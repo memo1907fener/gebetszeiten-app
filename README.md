@@ -1,15 +1,19 @@
 # Gebetszeiten · Namaz Vakitleri · Prayer Times
 
-Android-App für islamische Gebetszeiten in Türkisch, Deutsch und Englisch.
+Android-App für islamische Gebetszeiten in Türkisch, Deutsch, Englisch, Französisch und Bosnisch.
 
-- Stadt per Suche eingeben (offline, über 100.000 Orte), fünf Gebetszeiten plus Sonnenaufgang
-- Erinnerungen zur Gebetszeit, wahlweise vorab und fürs Freitagsgebet, mit Ezan, Signalton, Vibration oder stumm
+- Stadt per Suche eingeben (offline, über 100.000 Orte) oder Standort verwenden, mehrere Lieblingsstädte
+- Erinnerungen zur Gebetszeit, wahlweise vorab und fürs Freitagsgebet, mit Ezan (auch eigene Aufnahme,
+  eigener Ezan für Fajr, Stopp-Knopf), Signalton, Vibration oder stumm; Dauer-Anzeige mit Countdown
 - Qibla-Kompass mit Kaaba-Symbol, Homescreen-Widget
-- Hadis des Tages und Ayet des Tages
+- Koran offline (114 Suren, arabischer Text und Übersetzung, Lesezeichen, Weiterlesen)
+- Hadis und Ayet des Tages, Bittgebete, Esmaül Hüsna, Kurzanleitung für Abdest und Gebet
 - Monatsübersicht (İmsakiye) mit Ramadan-Karte, Minutenkorrektur pro Gebet
-- Zikirmatik, Gebets-Tracker mit Kaza-Zähler, religiöse Tage, Esmaül Hüsna
-- Stummschaltung während des Gebets
-- Update direkt aus der App (Mehr → Info & Update)
+- Hijri-Kalender, religiöse Tage, Fasten-Tracker, Zekat-Rechner
+- Zikirmatik mit Tesbihat (33 · 33 · 33), Gebets-Tracker mit Statistik und Kaza-Zähler
+- Stummschaltung während des Gebets, Moscheen in der Nähe (öffnet die Karten-App)
+- Dunkles und helles Design, Akzentfarben, Schriftgrößen; Sicherung per Export und Import
+- Update direkt aus der App (Mehr → Info & Update, nur in der GitHub-Variante)
 - Berechnungsmethode Diyanet (Voreinstellung), umschaltbar auf MWL, Umm al-Qura, Ägypten, ISNA
 - Die Gebetszeiten werden auf dem Gerät berechnet; das Internet wird nur für die Update-Suche genutzt
 
@@ -18,6 +22,15 @@ Android-App für islamische Gebetszeiten in Türkisch, Deutsch und Englisch.
 Jeder Push auf `main` baut über GitHub Actions eine APK. Sie liegt danach unter
 **Releases → latest** als `Gebetszeiten.apk`. Auf dem Android-Handy herunterladen, öffnen und die
 Installation aus dieser Quelle erlauben.
+
+## Zwei Varianten
+
+| Variante | Zweck | Besonderheiten |
+| --- | --- | --- |
+| `github` | Test-APK aus den Releases (`Gebetszeiten.apk`) | eigener Updater, Kennung `de.gebetszeiten.app` |
+| `play` | Paket für Google Play (`.aab` als Actions-Artefakt, `Gebetszeiten-Store-Test.apk` zum Ausprobieren) | Ziel-API 36, ohne Internet-Berechtigung und ohne Updater, Kennung `io.github.memo1907fener.gebetszeiten` |
+
+Alles zur Veröffentlichung bei Google Play steht in [`store/ANLEITUNG.md`](store/ANLEITUNG.md).
 
 ## Aufbau
 
@@ -28,12 +41,15 @@ Installation aus dieser Quelle erlauben.
 | `app/src/main/java/de/gebetszeiten/app/` | Android-Teil: Alarme, Benachrichtigungen, Kompass, Speicherung |
 | `app/src/main/assets/cities.tsv` | Städte mit Koordinaten und Zeitzone |
 | `tools/CoreTest.java` | Test der Berechnung gegen veröffentlichte Diyanet-Zeiten |
-| `.github/workflows/build.yml` | Build der APK |
+| `app/src/github/`, `app/src/play/` | Was nur eine der beiden Varianten braucht (Updater, Berechtigungen) |
+| `.github/workflows/build.yml` | Build der APK und des Store-Pakets |
+| `store/` | Anleitung, Texte, Bilder und Datenschutzerklärung für Google Play |
 
 ## Hinweise
 
-- Die APK wird mit dem Test-Schlüssel in `keystore/` signiert, damit sich neue Versionen über alte
-  installieren lassen. Für eine Veröffentlichung im Play Store muss ein eigener, geheimer Schlüssel her.
+- Die Test-APK wird mit dem Test-Schlüssel in `keystore/` signiert, damit sich neue Versionen über alte
+  installieren lassen. Für Google Play braucht es einen eigenen, geheimen Schlüssel; er wird über
+  GitHub-Secrets eingebunden (siehe `store/ANLEITUNG.md`).
 - Diyanet-Methode: Abgleich mit dem amtlichen Kalender 2026 ergibt in der Regel ±1 Minute. Nördlich von
   45° Breite schätzt Diyanet İmsak und Yatsı im Sommer nach einer Sonderregel; die App nähert diese Regel
   an und kann dann um einige Minuten abweichen.
@@ -41,11 +57,13 @@ Installation aus dieser Quelle erlauben.
 ## Inhalte und Lizenzen
 
 - Städtedaten: [GeoNames](https://www.geonames.org/), CC BY 4.0
-- Hadithe: [HadeethEnc.com](https://hadeethenc.com/), Texte unverändert übernommen, Quelle in der App genannt
-- Koranübersetzungen: [QuranEnc.com](https://quranenc.com/) (Englisch: Saheeh International, Deutsch: Frank Bubenheim,
-  Türkisch: Rowwad Translation Center), Texte unverändert, mit Versionsangabe
+- Hadithe und Bittgebete: [HadeethEnc.com](https://hadeethenc.com/), Texte unverändert übernommen, Quelle in der App genannt
+- Korantext und Übersetzungen: [QuranEnc.com](https://quranenc.com/) (Englisch: Saheeh International / Noor International
+  Center, Deutsch: Frank Bubenheim, Türkisch und Bosnisch: Rowwad Translation Center, Französisch: Noor International
+  Center), Texte samt Fußnoten unverändert, mit Versionsangabe in der App
 - Ezan-Aufnahme: „The Adhan - Muslim Call to Prayer“ von Aaqib Azeez, Wikimedia Commons, CC0
-- Religiöse Tage: Kalender des Diyanet für 2026 und 2027
+- Religiöse Tage: Kalender des Diyanet für 2026 und 2027; Hijri-Daten im Kalender nach Umm al-Qura
+- Anleitung für Abdest und Gebet: eigene Kurzfassung nach hanafitischer Praxis, ohne Rezitationstexte
 - Schriften Rubik und Noto Naskh Arabic: SIL Open Font License 1.1 (siehe `licenses/`)
 
 Die Inhalte werden mit `tools/fetch_data.py` über den Workflow „Inhalte laden“ abgerufen.

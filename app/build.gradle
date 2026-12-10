@@ -5,26 +5,53 @@ plugins {
 // Die Build-Nummer kommt von GitHub Actions; lokal ist sie 1.
 def buildNumber = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
 
+// Eigener Schluessel fuer die Store-Variante (kommt aus den GitHub-Secrets, siehe store/ANLEITUNG.md).
+// Fehlt er, wird mit dem oeffentlichen Test-Schluessel signiert; so ein Paket ist nur zum Ausprobieren gedacht.
+def releaseStore = System.getenv('RELEASE_KEYSTORE_FILE')
+def hasReleaseKey = releaseStore != null && !releaseStore.isEmpty() && new File(releaseStore).exists()
+
 android {
     namespace 'de.gebetszeiten.app'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
-        applicationId 'de.gebetszeiten.app'
         minSdk 26
-        targetSdk 34
         versionCode buildNumber
         versionName "1.0.${buildNumber}"
-        buildConfigField 'boolean', 'SELF_UPDATE', 'true'
     }
 
-    // Fester Test-Schluessel, damit sich jede neue APK ueber die alte installieren laesst.
+    // github: Test-APK mit eigenem Updater.  play: Paket fuer Google Play (ohne Internet und ohne Updater).
+    flavorDimensions 'store'
+    productFlavors {
+        github {
+            dimension 'store'
+            applicationId 'de.gebetszeiten.app'
+            targetSdk 34
+            buildConfigField 'boolean', 'SELF_UPDATE', 'true'
+        }
+        play {
+            dimension 'store'
+            applicationId 'io.github.memo1907fener.gebetszeiten'
+            targetSdk 36
+            buildConfigField 'boolean', 'SELF_UPDATE', 'false'
+        }
+    }
+
     signingConfigs {
+        // Fester Test-Schluessel, damit sich jede neue Test-APK ueber die alte installieren laesst.
         shared {
             storeFile rootProject.file('keystore/test.keystore')
             storePassword 'gebetszeiten'
             keyAlias 'test'
             keyPassword 'gebetszeiten'
+        }
+        upload {
+            if (hasReleaseKey) {
+                storeFile new File(releaseStore)
+                storePassword System.getenv('RELEASE_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('RELEASE_KEY_ALIAS')
+                keyPassword System.getenv('RELEASE_KEY_PASSWORD')
+            }
         }
     }
 
@@ -34,7 +61,7 @@ android {
         }
         release {
             minifyEnabled false
-            signingConfig signingConfigs.shared
+            signingConfig hasReleaseKey ? signingConfigs.upload : signingConfigs.shared
         }
     }
 
