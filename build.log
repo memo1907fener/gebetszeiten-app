@@ -1,0 +1,147 @@
+Downloading https://services.gradle.org/distributions/gradle-8.13-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 8.13!
+
+Here are the highlights of this release:
+ - Daemon JVM auto-provisioning
+ - Enhancements for Scala plugin and JUnit testing
+ - Improvements for build authors and plugin developers
+
+For more details see https://docs.gradle.org/8.13/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preGithubDebugBuild UP-TO-DATE
+> Task :app:mergeGithubDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateGithubDebugBuildConfig
+> Task :app:javaPreCompileGithubDebug
+> Task :app:checkGithubDebugAarMetadata
+> Task :app:generateGithubDebugResValues
+> Task :app:mapGithubDebugSourceSetPaths
+> Task :app:generateGithubDebugResources
+> Task :app:packageGithubDebugResources
+> Task :app:mergeGithubDebugResources
+> Task :app:createGithubDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksGithubDebug
+> Task :app:parseGithubDebugLocalResources
+> Task :app:processGithubDebugMainManifest
+> Task :app:processGithubDebugManifest
+> Task :app:mergeGithubDebugShaders
+> Task :app:compileGithubDebugShaders NO-SOURCE
+> Task :app:generateGithubDebugAssets UP-TO-DATE
+> Task :app:mergeGithubDebugAssets
+> Task :app:processGithubDebugManifestForPackage
+> Task :app:checkGithubDebugDuplicateClasses
+> Task :app:compressGithubDebugAssets
+> Task :app:desugarGithubDebugFileDependencies
+> Task :app:processGithubDebugJavaRes NO-SOURCE
+> Task :app:mergeExtDexGithubDebug
+> Task :app:mergeGithubDebugJniLibFolders
+> Task :app:mergeLibDexGithubDebug
+> Task :app:mergeGithubDebugNativeLibs NO-SOURCE
+> Task :app:stripGithubDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningGithubDebug
+> Task :app:writeGithubDebugAppMetadata
+> Task :app:writeGithubDebugSigningConfigVersions
+> Task :app:mergeGithubDebugJavaResource
+> Task :app:processGithubDebugResources
+
+> Task :app:compileGithubDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderGithubDebug
+> Task :app:mergeGithubDebugGlobalSynthetics
+> Task :app:mergeProjectDexGithubDebug
+> Task :app:packageGithubDebug
+> Task :app:createGithubDebugApkListingFileRedirect
+> Task :app:assembleGithubDebug
+
+[Incubating] Problems report is available at: file:///home/runner/work/gebetszeiten-app/gebetszeiten-app/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 31s
+33 actionable tasks: 33 executed
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.13/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :app:preBuild UP-TO-DATE
+> Task :app:prePlayReleaseBuild UP-TO-DATE
+> Task :app:mergePlayReleaseJniLibFolders
+> Task :app:mergePlayReleaseNativeLibs NO-SOURCE
+> Task :app:stripPlayReleaseDebugSymbols NO-SOURCE
+> Task :app:extractPlayReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergePlayReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkPlayReleaseDuplicateClasses
+> Task :app:generatePlayReleaseBuildConfig
+> Task :app:javaPreCompilePlayRelease
+> Task :app:checkPlayReleaseAarMetadata
+> Task :app:generatePlayReleaseResValues
+> Task :app:mapPlayReleaseSourceSetPaths
+> Task :app:generatePlayReleaseResources
+> Task :app:packagePlayReleaseResources
+> Task :app:createPlayReleaseCompatibleScreenManifests
+> Task :app:mergePlayReleaseResources
+> Task :app:extractDeepLinksPlayRelease
+> Task :app:parsePlayReleaseLocalResources
+> Task :app:processPlayReleaseMainManifest
+> Task :app:processPlayReleaseManifest
+> Task :app:desugarPlayReleaseFileDependencies
+> Task :app:mergePlayReleaseStartupProfile
+> Task :app:processPlayReleaseManifestForPackage
+> Task :app:mergePlayReleaseArtProfile
+> Task :app:mergePlayReleaseShaders
+> Task :app:compilePlayReleaseShaders NO-SOURCE
+> Task :app:generatePlayReleaseAssets UP-TO-DATE
+> Task :app:mergeExtDexPlayRelease
+> Task :app:mergePlayReleaseAssets
+> Task :app:extractPlayReleaseVersionControlInfo
+> Task :app:processPlayReleaseJavaRes NO-SOURCE
+> Task :app:processPlayReleaseResources
+> Task :app:mergePlayReleaseJavaResource
+> Task :app:collectPlayReleaseDependencies
+> Task :app:compressPlayReleaseAssets
+
+> Task :app:compilePlayReleaseJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dexBuilderPlayRelease
+> Task :app:mergePlayReleaseGlobalSynthetics
+> Task :app:sdkPlayReleaseDependencyData
+> Task :app:validateSigningPlayRelease
+> Task :app:writePlayReleaseAppMetadata
+> Task :app:writePlayReleaseSigningConfigVersions
+> Task :app:processApplicationManifestPlayReleaseForBundle
+> Task :app:optimizePlayReleaseResources
+> Task :app:mergeDexPlayRelease
+> Task :app:configurePlayReleaseDependencies
+> Task :app:compilePlayReleaseArtProfile
+> Task :app:parsePlayReleaseIntegrityConfig
+> Task :app:bundlePlayReleaseResources
+> Task :app:buildPlayReleasePreBundle
+> Task :app:packagePlayRelease
+> Task :app:createPlayReleaseApkListingFileRedirect
+> Task :app:assemblePlayRelease
+> Task :app:packagePlayReleaseBundle
+> Task :app:signPlayReleaseBundle
+> Task :app:producePlayReleaseBundleIdeListingFile
+> Task :app:createPlayReleaseBundleListingFileRedirect
+> Task :app:bundlePlayRelease
+
+[Incubating] Problems report is available at: file:///home/runner/work/gebetszeiten-app/gebetszeiten-app/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 10s
+48 actionable tasks: 48 executed
