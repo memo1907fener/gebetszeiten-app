@@ -9,6 +9,8 @@ Android-App für islamische Gebetszeiten in Türkisch, Deutsch, Englisch, Franz�
 - Koran offline (114 Suren, arabischer Text und Übersetzung, Lesezeichen, Weiterlesen)
 - Hadis und Ayet des Tages, Bittgebete, Esmaül Hüsna, Kurzanleitung für Abdest und Gebet
 - Monatsübersicht (İmsakiye) mit Ramadan-Karte, Minutenkorrektur pro Gebet
+- Ramadan-İmsakiye zum Anpassen (Überschrift, Sprache, Spalten, Farbe) und Drucken oder als PDF speichern
+- Erinnerung vor Sonnenaufgang, dass die Fajr-Zeit bald endet (15, 30 oder 45 Minuten vorher)
 - Hijri-Kalender, religiöse Tage, Fasten-Tracker, Zekat-Rechner
 - Zikirmatik mit Tesbihat (33 · 33 · 33), Gebets-Tracker mit Statistik und Kaza-Zähler
 - Stummschaltung während des Gebets, Moscheen in der Nähe (öffnet die Karten-App)

@@ -18,6 +18,23 @@ final class Texts {
     }
 
     /** {Titel, Text} fuer eine Gebets-Erinnerung. */
+    /** Titel und Text des Hinweises, dass die Fajr-Zeit bald endet. */
+    static String[] fajrEnd(String lang, String sunriseHm, String city, int min) {
+        if ("tr".equals(lang)) {
+            return new String[]{"Sabah namaz\u0131n\u0131n vakti " + min + " dk sonra \u00e7\u0131k\u0131yor", "G\u00fcne\u015f saat " + sunriseHm + " · " + city};
+        }
+        if ("de".equals(lang)) {
+            return new String[]{"Fajr endet in " + min + " Min", "Sonnenaufgang um " + sunriseHm + " Uhr · " + city};
+        }
+        if ("fr".equals(lang)) {
+            return new String[]{"Fajr se termine dans " + min + " min", "Lever du soleil \u00e0 " + sunriseHm + " · " + city};
+        }
+        if ("bs".equals(lang)) {
+            return new String[]{"Sabah isti\u010de za " + min + " min", "Izlazak sunca u " + sunriseHm + " · " + city};
+        }
+        return new String[]{"Fajr ends in " + min + " min", "Sunrise at " + sunriseHm + " · " + city};
+    }
+
     static String[] event(String lang, int type, int prayer, String hm, String city, int beforeMin) {
         String n = name(lang, prayer);
         if (type == Engine.TYPE_FRIDAY) {

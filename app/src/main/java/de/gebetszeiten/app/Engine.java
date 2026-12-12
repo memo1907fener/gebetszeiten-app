@@ -18,7 +18,7 @@ final class Engine {
     static final int[] PRAYERS = {0, 2, 3, 4, 5};
 
     static final int TYPE_PRAYER = 0, TYPE_BEFORE = 1, TYPE_FRIDAY = 2, TYPE_MUTE_ON = 3, TYPE_MUTE_OFF = 4,
-            TYPE_DAY = 5, TYPE_HADITH = 6, TYPE_TICK = 7;
+            TYPE_DAY = 5, TYPE_HADITH = 6, TYPE_TICK = 7, TYPE_FAJR_END = 8;
 
     static final class Event {
         final long time;
@@ -89,9 +89,14 @@ final class Engine {
         List<Event> out = new ArrayList<>();
         int before = p.before();
         int mute = p.mute();
+        int fajrEnd = p.fajrEnd();
         for (int off = 0; off <= 2; off++) {
             long[] t = times(p, off);
             Calendar c = day(p, off);
+            // Hinweis vor Sonnenaufgang: die Zeit fuer das Fajr-Gebet laeuft ab.
+            if (fajrEnd > 0 && t[0] != Long.MIN_VALUE && t[1] != Long.MIN_VALUE && t[1] - fajrEnd * 60000L > t[0]) {
+                add(out, now, t[1] - fajrEnd * 60000L, TYPE_FAJR_END, 0, t[1], null);
+            }
             for (int i : PRAYERS) {
                 if (t[i] == Long.MIN_VALUE) {
                     continue;

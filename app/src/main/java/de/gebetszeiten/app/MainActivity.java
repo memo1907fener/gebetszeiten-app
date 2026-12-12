@@ -20,6 +20,8 @@ import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.VibrationEffect;
+import android.print.PrintAttributes;
+import android.print.PrintManager;
 import android.os.Vibrator;
 import android.provider.Settings;
 import android.view.View;
@@ -66,6 +68,8 @@ public class MainActivity extends Activity implements SensorEventListener {
     private static final int REQ_NOTIFY = 1, REQ_LOCATION = 2, REQ_EZAN_MAIN = 10, REQ_EZAN_FAJR = 11;
 
     private WebView web;
+    /** Haelt die unsichtbare Druckseite fest, solange der Druckauftrag laeuft. */
+    private WebView printView;
     private FrameLayout root;
     private Prefs prefs;
     private final CityDb cityDb = new CityDb();
@@ -579,6 +583,7 @@ public class MainActivity extends Activity implements SensorEventListener {
                 }
                 o.put("bells", bells);
                 o.put("before", prefs.before());
+                o.put("fajrEnd", prefs.fajrEnd());
                 o.put("sound", prefs.sound());
                 o.put("friday", prefs.friday());
                 o.put("notifAllowed", notificationsAllowed());
@@ -648,6 +653,8 @@ public class MainActivity extends Activity implements SensorEventListener {
                     ed.putInt("asr", clamp(Integer.parseInt(value), 0, 1));
                 } else if ("before".equals(key)) {
                     ed.putInt("before", clamp(Integer.parseInt(value), 0, 60));
+                } else if ("fajrEnd".equals(key)) {
+                    ed.putInt("fajrEnd", clamp(Integer.parseInt(value), 0, 60));
                 } else if ("sound".equals(key)) {
                     ed.putInt("sound", clamp(Integer.parseInt(value), 0, 3));
                 } else if ("mute".equals(key)) {
@@ -761,6 +768,70 @@ public class MainActivity extends Activity implements SensorEventListener {
                         requestPermissions(new String[]{Manifest.permission.ACCESS_COARSE_LOCATION}, REQ_LOCATION);
                     } else {
                         doLocate();
+                    }
+                }
+            });
+        }
+
+        /** Druckt ein fertiges HTML-Blatt (z. B. die Ramadan-Imsakiye) ueber den Android-Druckdialog. */
+        @JavascriptInterface
+        public void printHtml(final String html, final String jobName) {
+            if (html == null) {
+                return;
+            }
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        final String name = jobName == null || jobName.trim().isEmpty() ? "Imsakiye" : jobName.trim();
+                        final AssetClient assets = new AssetClient();
+                        final WebView pw = new WebView(MainActivity.this);
+                        printView = pw;
+                        pw.getSettings().setJavaScriptEnabled(false);
+                        pw.getSettings().setAllowFileAccess(false);
+                        pw.getSettings().setAllowContentAccess(false);
+                        pw.setWebViewClient(new WebViewClient() {
+                            private boolean started;
+
+                            @Override
+                            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                                return assets.shouldInterceptRequest(view, request);
+                            }
+
+                            @Override
+                            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                                return true;
+                            }
+
+                            @Override
+                            public void onPageFinished(final WebView view, String url) {
+                                if (started) {
+                                    return;
+                                }
+                                started = true;
+                                // kurz warten, bis die Schriften geladen sind
+                                view.postDelayed(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        try {
+                                            PrintManager pm = (PrintManager) getSystemService(Context.PRINT_SERVICE);
+                                            if (pm != null) {
+                                                PrintAttributes attrs = new PrintAttributes.Builder()
+                                                        .setMediaSize(PrintAttributes.MediaSize.ISO_A4)
+                                                        .setMinMargins(PrintAttributes.Margins.NO_MARGINS)
+                                                        .build();
+                                                pm.print(name, view.createPrintDocumentAdapter(name), attrs);
+                                            }
+                                        } catch (Exception ignored) {
+                                            // kein Druckdienst vorhanden
+                                        }
+                                    }
+                                }, 600);
+                            }
+                        });
+                        pw.loadDataWithBaseURL("https://app.local/", html, "text/html", "utf-8", null);
+                    } catch (Exception ignored) {
+                        // Druckseite konnte nicht aufgebaut werden
                     }
                 }
             });

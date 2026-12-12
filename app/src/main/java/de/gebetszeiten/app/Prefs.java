@@ -59,6 +59,11 @@ final class Prefs {
         return sp.getInt("asr", 0);
     }
 
+    /** Erinnerung so viele Minuten vor Sonnenaufgang, dass die Fajr-Zeit endet (0 = aus). */
+    int fajrEnd() {
+        return sp.getInt("fajrEnd", 30);
+    }
+
     /** Vorab-Erinnerung in Minuten (0 = aus). */
     int before() {
         return sp.getInt("before", 10);

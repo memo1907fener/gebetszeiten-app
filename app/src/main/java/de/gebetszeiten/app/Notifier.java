@@ -114,6 +114,12 @@ final class Notifier {
         return am == null || am.getRingerMode() == android.media.AudioManager.RINGER_MODE_NORMAL;
     }
 
+    /** Hinweis vor Sonnenaufgang, dass die Fajr-Zeit bald endet (immer mit dem kurzen Ton, nie mit Ezan). */
+    static void showFajrEnd(Context ctx, Prefs p, long sunrise) {
+        String[] t = Texts.fajrEnd(p.lang(), Engine.hm(sunrise, p.tz()), p.cityName(), p.fajrEnd());
+        show(ctx, 106, prayerChannel(ctx, p, false), t[0], t[1]);
+    }
+
     static void showEvent(Context ctx, Prefs p, int type, int prayer, long prayerTime) {
         String[] t = Texts.event(p.lang(), type, prayer, Engine.hm(prayerTime, p.tz()), p.cityName(), p.before());
         int id = type == Engine.TYPE_FRIDAY ? 200 : 100 + prayer;

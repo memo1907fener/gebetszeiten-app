@@ -20,6 +20,8 @@ public class AlarmReceiver extends BroadcastReceiver {
             } else if (p.hasCity() && onTime) {
                 if (type == Engine.TYPE_PRAYER || type == Engine.TYPE_BEFORE || type == Engine.TYPE_FRIDAY) {
                     Notifier.showEvent(context, p, type, intent.getIntExtra("prayer", 0), intent.getLongExtra("pt", at));
+                } else if (type == Engine.TYPE_FAJR_END) {
+                    Notifier.showFajrEnd(context, p, intent.getLongExtra("pt", at));
                 } else if (type == Engine.TYPE_MUTE_ON) {
                     Muter.on(context, p);
                 } else if (type == Engine.TYPE_DAY) {
