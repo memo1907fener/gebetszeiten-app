@@ -65,7 +65,7 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     private static final String BASE_URL = "https://app.local/";
 
-    private static final int REQ_NOTIFY = 1, REQ_LOCATION = 2, REQ_EZAN_MAIN = 10, REQ_EZAN_FAJR = 11;
+    private static final int REQ_NOTIFY = 1, REQ_LOCATION = 2, REQ_EZAN_MAIN = 10, REQ_EZAN_FAJR = 11, REQ_LOGO = 12;
 
     private WebView web;
     /** Haelt die unsichtbare Druckseite fest, solange der Druckauftrag laeuft. */
@@ -217,6 +217,17 @@ public class MainActivity extends Activity implements SensorEventListener {
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_LOGO && resultCode == RESULT_OK && data != null && data.getData() != null) {
+            final Uri uri = data.getData();
+            io.execute(new Runnable() {
+                @Override
+                public void run() {
+                    saveLogo(uri);
+                    js("window.onLogo && window.onLogo()");
+                }
+            });
+            return;
+        }
         if ((requestCode == REQ_EZAN_MAIN || requestCode == REQ_EZAN_FAJR) && resultCode == RESULT_OK && data != null && data.getData() != null) {
             final Uri uri = data.getData();
             final File target = EzanService.file(this, requestCode == REQ_EZAN_FAJR ? "fajr" : "main");
@@ -247,6 +258,54 @@ public class MainActivity extends Activity implements SensorEventListener {
                     }
                 }
             });
+        }
+    }
+
+    private File logoFile() {
+        return new File(getFilesDir(), "imsak_logo");
+    }
+
+    /** Verkleinert das gewaehlte Bild (laengste Seite hoechstens 600 px) und legt es im App-Speicher ab. */
+    private void saveLogo(Uri uri) {
+        File tmp = new File(logoFile().getPath() + ".tmp");
+        try {
+            android.graphics.BitmapFactory.Options bounds = new android.graphics.BitmapFactory.Options();
+            bounds.inJustDecodeBounds = true;
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+                android.graphics.BitmapFactory.decodeStream(in, null, bounds);
+            }
+            int longest = Math.max(bounds.outWidth, bounds.outHeight);
+            if (longest <= 0) {
+                return;
+            }
+            android.graphics.BitmapFactory.Options opts = new android.graphics.BitmapFactory.Options();
+            opts.inSampleSize = 1;
+            while (longest / opts.inSampleSize > 1200) {
+                opts.inSampleSize *= 2;
+            }
+            android.graphics.Bitmap bmp;
+            try (InputStream in = getContentResolver().openInputStream(uri)) {
+                bmp = android.graphics.BitmapFactory.decodeStream(in, null, opts);
+            }
+            if (bmp == null) {
+                return;
+            }
+            float scale = 600f / Math.max(bmp.getWidth(), bmp.getHeight());
+            if (scale < 1f) {
+                bmp = android.graphics.Bitmap.createScaledBitmap(bmp, Math.max(1, Math.round(bmp.getWidth() * scale)), Math.max(1, Math.round(bmp.getHeight() * scale)), true);
+            }
+            try (OutputStream out = new FileOutputStream(tmp)) {
+                if (bmp.hasAlpha()) {
+                    bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out);
+                } else {
+                    bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 88, out);
+                }
+            }
+            if (!tmp.renameTo(logoFile())) {
+                tmp.delete();
+            }
+        } catch (Exception | OutOfMemoryError e) {
+            tmp.delete();
         }
     }
 
@@ -771,6 +830,49 @@ public class MainActivity extends Activity implements SensorEventListener {
                     }
                 }
             });
+        }
+
+        /** Bild oder Logo fuer die Ramadan-Imsakiye auswaehlen; das Ergebnis meldet window.onLogo(). */
+        @JavascriptInterface
+        public void pickLogo() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        Intent in = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*");
+                        startActivityForResult(in, REQ_LOGO);
+                    } catch (Exception ignored) {
+                        // keine Dateiauswahl vorhanden
+                    }
+                }
+            });
+        }
+
+        /** Das gespeicherte Logo als data:-Adresse, oder leer. */
+        @JavascriptInterface
+        public String getLogo() {
+            File f = logoFile();
+            if (!f.exists() || f.length() == 0 || f.length() > 4L * 1024 * 1024) {
+                return "";
+            }
+            try (InputStream in = new java.io.FileInputStream(f)) {
+                ByteArrayOutputStream out = new ByteArrayOutputStream();
+                byte[] buf = new byte[65536];
+                int n;
+                while ((n = in.read(buf)) > 0) {
+                    out.write(buf, 0, n);
+                }
+                byte[] all = out.toByteArray();
+                String mime = all.length > 3 && (all[0] & 0xFF) == 0x89 && all[1] == 'P' ? "image/png" : "image/jpeg";
+                return "data:" + mime + ";base64," + android.util.Base64.encodeToString(all, android.util.Base64.NO_WRAP);
+            } catch (Exception e) {
+                return "";
+            }
+        }
+
+        @JavascriptInterface
+        public void clearLogo() {
+            logoFile().delete();
         }
 
         /** Druckt ein fertiges HTML-Blatt (z. B. die Ramadan-Imsakiye) ueber den Android-Druckdialog. */

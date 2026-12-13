@@ -9,7 +9,10 @@ Android-App für islamische Gebetszeiten in Türkisch, Deutsch, Englisch, Franz�
 - Koran offline (114 Suren, arabischer Text und Übersetzung, Lesezeichen, Weiterlesen)
 - Hadis und Ayet des Tages, Bittgebete, Esmaül Hüsna, Kurzanleitung für Abdest und Gebet
 - Monatsübersicht (İmsakiye) mit Ramadan-Karte, Minutenkorrektur pro Gebet
-- Ramadan-İmsakiye zum Anpassen (Überschrift, Sprache, Spalten, Farbe) und Drucken oder als PDF speichern
+- Ramadan-İmsakiye zum Anpassen und Drucken oder als PDF speichern: sechs Vorlagen mit Ornamenten (Tulpe, Rose,
+  Sterne, Nacht …), Überschrift, Sprache, Spalten, eigenes Logo oder Bild und Banner-Text
+- Rufe aus Ezan und Kamet („Es-salâtü hayrun mine’n-nevm“ zum Fajr u. a.) und Koranverse zum Gebet in Wecker und
+  Benachrichtigung
 - Erinnerung vor Sonnenaufgang, dass die Fajr-Zeit bald endet (15, 30 oder 45 Minuten vorher)
 - Hijri-Kalender, religiöse Tage, Fasten-Tracker, Zekat-Rechner
 - Zikirmatik mit Tesbihat (33 · 33 · 33), Gebets-Tracker mit Statistik und Kaza-Zähler
@@ -65,6 +68,8 @@ Alles zur Veröffentlichung bei Google Play steht in [`store/ANLEITUNG.md`](stor
   Center), Texte samt Fußnoten unverändert, mit Versionsangabe in der App
 - Ezan-Aufnahme: „The Adhan - Muslim Call to Prayer“ von Aaqib Azeez, Wikimedia Commons, CC0
 - Religiöse Tage: Kalender des Diyanet für 2026 und 2027; Hijri-Daten im Kalender nach Umm al-Qura
+- Rufe und Verse in den Benachrichtigungen: Wortlaut aus Ezan und Kamet; Verse unverändert von QuranEnc.com
+  (`tools/make_motto.py` erzeugt daraus `data/motto.json`)
 - Anleitung für Abdest und Gebet: eigene Kurzfassung nach hanafitischer Praxis, ohne Rezitationstexte
 - Schriften Rubik und Noto Naskh Arabic: SIL Open Font License 1.1 (siehe `licenses/`)
 

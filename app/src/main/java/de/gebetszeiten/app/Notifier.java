@@ -117,24 +117,32 @@ final class Notifier {
     /** Hinweis vor Sonnenaufgang, dass die Fajr-Zeit bald endet (immer mit dem kurzen Ton, nie mit Ezan). */
     static void showFajrEnd(Context ctx, Prefs p, long sunrise) {
         String[] t = Texts.fajrEnd(p.lang(), Engine.hm(sunrise, p.tz()), p.cityName(), p.fajrEnd());
-        show(ctx, 106, prayerChannel(ctx, p, false), t[0], t[1]);
+        String motto = Mottos.line(ctx, p, 0);
+        show(ctx, 106, prayerChannel(ctx, p, false), t[0], motto == null ? t[1] : motto, motto == null ? t[1] : motto + "\n" + t[1]);
     }
 
     static void showEvent(Context ctx, Prefs p, int type, int prayer, long prayerTime) {
         String[] t = Texts.event(p.lang(), type, prayer, Engine.hm(prayerTime, p.tz()), p.cityName(), p.before());
         int id = type == Engine.TYPE_FRIDAY ? 200 : 100 + prayer;
-        if (type == Engine.TYPE_PRAYER && ezanWanted(ctx, p) && EzanService.play(ctx, prayer, t[0], t[1])) {
+        // Zur Gebetszeit steht ein Ruf oder Vers in der Benachrichtigung, darunter der Ort.
+        String motto = type == Engine.TYPE_PRAYER ? Mottos.line(ctx, p, prayer) : null;
+        String text = motto == null ? t[1] : motto;
+        String big = motto == null ? t[1] : motto + "\n" + t[1];
+        if (type == Engine.TYPE_PRAYER && ezanWanted(ctx, p) && EzanService.play(ctx, prayer, t[0], big)) {
             return;
         }
-        show(ctx, id, prayerChannel(ctx, p, type == Engine.TYPE_PRAYER), t[0], t[1]);
+        show(ctx, id, prayerChannel(ctx, p, type == Engine.TYPE_PRAYER), t[0], text, big);
     }
 
     static void showTest(Context ctx, Prefs p, int prayer, long prayerTime) {
         String[] t = Texts.event(p.lang(), Engine.TYPE_PRAYER, prayer, Engine.hm(prayerTime, p.tz()), p.cityName(), 0);
-        if (ezanWanted(ctx, p) && EzanService.play(ctx, prayer, t[0], t[1])) {
+        String motto = Mottos.line(ctx, p, prayer);
+        String text = motto == null ? t[1] : motto;
+        String big = motto == null ? t[1] : motto + "\n" + t[1];
+        if (ezanWanted(ctx, p) && EzanService.play(ctx, prayer, t[0], big)) {
             return;
         }
-        show(ctx, 300, prayerChannel(ctx, p, true), t[0], t[1]);
+        show(ctx, 300, prayerChannel(ctx, p, true), t[0], text, big);
     }
 
     static void showSilent(Context ctx, int id, String title, String text) {
@@ -153,6 +161,7 @@ final class Notifier {
                 .setSmallIcon(R.drawable.ic_stat)
                 .setContentTitle(title)
                 .setContentText(text)
+                .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setColor(0xFF1F2D5A)
                 .setCategory(Notification.CATEGORY_ALARM)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
@@ -242,6 +251,11 @@ final class Notifier {
     }
 
     static void show(Context ctx, int id, String channel, String title, String text) {
+        show(ctx, id, channel, title, text, text);
+    }
+
+    /** Wie oben; {@code big} ist der ausfuehrliche Text, der beim Aufklappen erscheint. */
+    static void show(Context ctx, int id, String channel, String title, String text, String big) {
         ensureChannels(ctx);
         NotificationManager nm = ctx.getSystemService(NotificationManager.class);
         if (nm == null) {
@@ -253,7 +267,7 @@ final class Notifier {
                 .setSmallIcon(R.drawable.ic_stat)
                 .setContentTitle(title)
                 .setContentText(text)
-                .setStyle(new Notification.BigTextStyle().bigText(text))
+                .setStyle(new Notification.BigTextStyle().bigText(big))
                 .setColor(0xFF1F2D5A)
                 .setCategory(Notification.CATEGORY_REMINDER)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
