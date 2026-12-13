@@ -10,6 +10,7 @@ Laeuft in GitHub Actions (siehe .github/workflows/data.yml) und schreibt die Erg
 """
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -205,6 +206,78 @@ def fetch_audio(outdir):
     return meta
 
 
+# --------------------------------------------------------------------------- Kurze Toene und Rufe (Wikimedia Commons)
+SOUND_QUERIES = ["takbir", "tekbir", "takbeer", "adhan", "azan", "athan", "ezan", "iqama", "basmala", "bismillah", "salawat", "tasbih",
+                 "Allahu akbar", "shahada", "dhikr", "tahlil", "muezzin", "call to prayer"]
+SOUND_LICENSES = ("cc0", "public domain", "pd", "cc by", "cc-by")
+
+
+def search_sounds(outdir, max_files=45, max_seconds=75.0):
+    """Sucht frei lizenzierte kurze Aufnahmen und legt sie als Kandidaten (ogg) samt Angaben ab."""
+    os.makedirs(outdir, exist_ok=True)
+    seen, cands = set(), []
+    for q in SOUND_QUERIES:
+        url = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=40"
+               "&gsrsearch=" + urllib.parse.quote(q + " filetype:audio") + "&prop=imageinfo&iiprop=url|size|mime|extmetadata")
+        d = get(url)
+        pages = ((d or {}).get("query") or {}).get("pages") or {}
+        log("Commons-Suche", q, len(pages))
+        for p in pages.values():
+            title = p.get("title") or ""
+            if title in seen:
+                continue
+            seen.add(title)
+            ii = (p.get("imageinfo") or [{}])[0]
+            em = ii.get("extmetadata") or {}
+            lic = (em.get("LicenseShortName") or {}).get("value", "")
+            if not ii.get("url") or not str(ii.get("mime", "")).startswith(("audio/", "application/ogg")):
+                continue
+            if not any(lic.lower().startswith(x) for x in SOUND_LICENSES):
+                continue
+            if (ii.get("size") or 0) > 6 * 1024 * 1024:
+                continue
+            m = {"title": title, "query": q, "url": ii.get("url"), "page": ii.get("descriptionurl"), "size": ii.get("size"), "license": lic}
+            for k in ("LicenseUrl", "Artist", "Credit", "AttributionRequired", "ImageDescription", "DateTimeOriginal", "UsageTerms"):
+                if k in em:
+                    m[k] = re.sub(r"<[^>]+>", "", str(em[k].get("value")))[:400]
+            cands.append(m)
+    log("Kandidaten mit freier Lizenz:", len(cands))
+    kept = []
+    for m in cands:
+        if len(kept) >= max_files:
+            break
+        raw = get(m["url"], raw=True, tries=2)
+        time.sleep(0.3)
+        if not raw:
+            continue
+        name = "k%02d" % (len(kept) + 1)
+        src = os.path.join(outdir, name + ".src")
+        with open(src, "wb") as f:
+            f.write(raw)
+        pr = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=nw=1:nk=1", src], capture_output=True, text=True)
+        try:
+            dur = float(pr.stdout.strip())
+        except ValueError:
+            dur = 0.0
+        if dur < 1.0 or dur > max_seconds:
+            os.remove(src)
+            m["skipped"] = "Dauer %.1f s" % dur
+            continue
+        dst = os.path.join(outdir, name + ".ogg")
+        r = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-vn", "-ac", "1", "-ar", "44100", "-c:a", "libvorbis", "-q:a", "3", dst],
+                           capture_output=True, text=True)
+        os.remove(src)
+        if r.returncode != 0:
+            m["skipped"] = "ffmpeg: " + r.stderr[-120:]
+            continue
+        vd = subprocess.run(["ffmpeg", "-hide_banner", "-i", dst, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True)
+        mv = re.findall(r"(mean|max)_volume: ([-0-9.]+) dB", vd.stderr)
+        m.update({"file": name + ".ogg", "duration_s": round(dur, 1), "ogg_bytes": os.path.getsize(dst), "volume": dict(mv)})
+        kept.append(m)
+    log("Heruntergeladen:", len(kept))
+    return {"kept": kept, "skipped": [m for m in cands if "skipped" in m]}
+
+
 LANGS5 = ("en", "de", "tr", "fr", "bs")
 KNOWN = {"tr": {"key": "turkish_rwwad", "title": "Turkish Translation - Rowwad Translation Center", "version": "1.0.4"}}
 PREFER.update({"fr": ["french_montada", "french_rashid", "french_hameedullah"], "bs": ["bosnian_rwwad", "bosnian_korkut", "bosnian_mihanovich"]})
@@ -360,12 +433,15 @@ def main():
     os.makedirs(data_dir, exist_ok=True)
     tdir = os.path.join(root, "tools", "data")
     os.makedirs(tdir, exist_ok=True)
-    what = sys.argv[1:] or ["quran"]
+    what = sys.argv[1:] or ["sounds"]
     stamp = time.strftime("%Y-%m-%d", time.gmtime())
     try:
         if "audio" in what:
             meta = fetch_audio(os.path.join(root, "build", "audio"))
             json.dump(meta, open(os.path.join(tdir, "commons_meta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        if "sounds" in what:
+            res = search_sounds(os.path.join(tdir, "sounds"))
+            json.dump(res, open(os.path.join(tdir, "sound_candidates.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         if "quran" in what:
             fetch_quran(data_dir)
         if "dua" in what:
