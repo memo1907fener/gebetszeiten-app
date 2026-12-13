@@ -3,8 +3,9 @@
 Android-App für islamische Gebetszeiten in Türkisch, Deutsch, Englisch, Französisch und Bosnisch.
 
 - Stadt per Suche eingeben (offline, über 100.000 Orte) oder Standort verwenden, mehrere Lieblingsstädte
-- Erinnerungen zur Gebetszeit, wahlweise vorab und fürs Freitagsgebet, mit Ezan (auch eigene Aufnahme,
-  eigener Ezan für Fajr, Stopp-Knopf), Signalton, Vibration oder stumm; Dauer-Anzeige mit Countdown
+- Erinnerungen zur Gebetszeit, wahlweise vorab und fürs Freitagsgebet; Ton pro Gebet wählbar: Ezan (auch eigene
+  Aufnahme, eigener Ezan für Fajr, Stopp-Knopf), Rufe und Rezitationen, zehn kurze Töne, Systemton, Vibration oder
+  stumm – alles offline, mit Probehören; Dauer-Anzeige mit Countdown
 - Qibla-Kompass mit Kaaba-Symbol, Homescreen-Widget
 - Koran offline (114 Suren, arabischer Text und Übersetzung, Lesezeichen, Weiterlesen)
 - Hadis und Ayet des Tages, Bittgebete, Esmaül Hüsna, Kurzanleitung für Abdest und Gebet
@@ -18,6 +19,7 @@ Android-App für islamische Gebetszeiten in Türkisch, Deutsch, Englisch, Franz�
 - Zikirmatik mit Tesbihat (33 · 33 · 33), Gebets-Tracker mit Statistik und Kaza-Zähler
 - Stummschaltung während des Gebets, Moscheen in der Nähe (öffnet die Karten-App)
 - Dunkles und helles Design, Akzentfarben, Schriftgrößen; Sicherung per Export und Import
+- Oberfläche im Stil von Material 3: Kacheln in Gruppen unter „Mehr“, Einstellungen als Liste mit Auswahlblättern
 - Update direkt aus der App (Mehr → Info & Update, nur in der GitHub-Variante)
 - Berechnungsmethode Diyanet (Voreinstellung), umschaltbar auf MWL, Umm al-Qura, Ägypten, ISNA
 - Die Gebetszeiten werden auf dem Gerät berechnet; das Internet wird nur für die Update-Suche genutzt
@@ -67,6 +69,8 @@ Alles zur Veröffentlichung bei Google Play steht in [`store/ANLEITUNG.md`](stor
   Center, Deutsch: Frank Bubenheim, Türkisch und Bosnisch: Rowwad Translation Center, Französisch: Noor International
   Center), Texte samt Fußnoten unverändert, mit Versionsangabe in der App
 - Ezan-Aufnahme: „The Adhan - Muslim Call to Prayer“ von Aaqib Azeez, Wikimedia Commons, CC0
+- Töne und Rufe: Benachrichtigungstöne aus dem Android Open Source Project (Apache 2.0), Rezitationen von
+  Wikimedia Commons (gemeinfrei bzw. CC BY-SA, Urheber in der App unter „Info“), Einzelheiten in `licenses/TOENE.md`
 - Religiöse Tage: Kalender des Diyanet für 2026 und 2027; Hijri-Daten im Kalender nach Umm al-Qura
 - Rufe und Verse in den Benachrichtigungen: Wortlaut aus Ezan und Kamet; Verse unverändert von QuranEnc.com
   (`tools/make_motto.py` erzeugt daraus `data/motto.json`)

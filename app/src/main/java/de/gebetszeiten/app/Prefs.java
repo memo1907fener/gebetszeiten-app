@@ -69,7 +69,28 @@ final class Prefs {
         return sp.getInt("before", 10);
     }
 
-    /** 0 = Signalton, 1 = Vibration, 2 = stumm, 3 = Ezan. */
+    /** Standard-Ton: "ezan", "vib", "silent", "sys" (Systemton) oder "s:id" (mitgelieferter Ton). */
+    String snd() {
+        String v = sp.getString("snd", "");
+        if (!v.isEmpty()) {
+            return v;
+        }
+        int old = sound();
+        return old == 3 ? "ezan" : old == 1 ? "vib" : old == 2 ? "silent" : "sys";
+    }
+
+    /** Eigener Ton eines Gebets; leer bedeutet: wie der Standard-Ton. */
+    String sndRaw(int prayer) {
+        return sp.getString("snd" + prayer, "");
+    }
+
+    /** Der Ton, der fuer dieses Gebet gilt. */
+    String choice(int prayer) {
+        String v = sndRaw(prayer);
+        return v.isEmpty() ? snd() : v;
+    }
+
+    /** Alte Einstellung (bis Build 8): 0 = Signalton, 1 = Vibration, 2 = stumm, 3 = Ezan. */
     int sound() {
         return sp.getInt("sound", 0);
     }

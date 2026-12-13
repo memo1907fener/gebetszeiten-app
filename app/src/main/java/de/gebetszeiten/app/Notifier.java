@@ -88,23 +88,51 @@ final class Notifier {
         }
     }
 
-    private static String prayerChannel(Context ctx, Prefs p, boolean atPrayerTime) {
-        int sound = p.sound();
-        if (sound == 1) {
+    /** Kanal fuer einen mitgelieferten Ton; wird beim ersten Gebrauch angelegt. */
+    private static String toneChannel(Context ctx, String id) {
+        int res = Sounds.res(ctx, id);
+        NotificationManager nm = ctx.getSystemService(NotificationManager.class);
+        if (res == 0 || nm == null) {
+            return CH_TONE;
+        }
+        String ch = "snd_" + id + "_v1";
+        if (nm.getNotificationChannel(ch) == null) {
+            NotificationChannel c = new NotificationChannel(ch, ctx.getString(R.string.channel_tone) + ": " + Sounds.name(ctx, id), NotificationManager.IMPORTANCE_HIGH);
+            AudioAttributes aa = new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build();
+            c.setSound(Uri.parse("android.resource://" + ctx.getPackageName() + "/" + res), aa);
+            c.enableVibration(true);
+            c.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+            nm.createNotificationChannel(c);
+        }
+        return ch;
+    }
+
+    /** Kanal fuer die Erinnerung zu einem Gebet; vorab und vor Sonnenaufgang erklingen nur kurze Toene. */
+    private static String prayerChannel(Context ctx, Prefs p, int prayer, boolean atPrayerTime) {
+        ensureChannels(ctx);
+        String c = p.choice(prayer);
+        if ("vib".equals(c)) {
             return CH_VIBRATE;
         }
-        if (sound == 2) {
+        if ("silent".equals(c)) {
             return CH_SILENT;
         }
-        if (sound == 3 && atPrayerTime && ezanResource(ctx) != 0) {
-            return CH_EZAN;
+        if ("ezan".equals(c)) {
+            return atPrayerTime && ezanResource(ctx) != 0 ? CH_EZAN : CH_TONE;
+        }
+        if (c.startsWith("s:")) {
+            String id = c.substring(2);
+            return atPrayerTime || Sounds.seconds(ctx, id) <= 6.0 ? toneChannel(ctx, id) : CH_TONE;
         }
         return CH_TONE;
     }
 
     /** true, wenn zur Gebetszeit der Ezan erklingen soll und das Handy nicht stumm geschaltet ist. */
-    private static boolean ezanWanted(Context ctx, Prefs p) {
-        if (p.sound() != 3) {
+    private static boolean ezanWanted(Context ctx, Prefs p, int prayer) {
+        if (!"ezan".equals(p.choice(prayer))) {
             return false;
         }
         if (ezanResource(ctx) == 0 && !EzanService.file(ctx, "main").exists()) {
@@ -118,7 +146,7 @@ final class Notifier {
     static void showFajrEnd(Context ctx, Prefs p, long sunrise) {
         String[] t = Texts.fajrEnd(p.lang(), Engine.hm(sunrise, p.tz()), p.cityName(), p.fajrEnd());
         String motto = Mottos.line(ctx, p, 0);
-        show(ctx, 106, prayerChannel(ctx, p, false), t[0], motto == null ? t[1] : motto, motto == null ? t[1] : motto + "\n" + t[1]);
+        show(ctx, 106, prayerChannel(ctx, p, 0, false), t[0], motto == null ? t[1] : motto, motto == null ? t[1] : motto + "\n" + t[1]);
     }
 
     static void showEvent(Context ctx, Prefs p, int type, int prayer, long prayerTime) {
@@ -128,10 +156,10 @@ final class Notifier {
         String motto = type == Engine.TYPE_PRAYER ? Mottos.line(ctx, p, prayer) : null;
         String text = motto == null ? t[1] : motto;
         String big = motto == null ? t[1] : motto + "\n" + t[1];
-        if (type == Engine.TYPE_PRAYER && ezanWanted(ctx, p) && EzanService.play(ctx, prayer, t[0], big)) {
+        if (type == Engine.TYPE_PRAYER && ezanWanted(ctx, p, prayer) && EzanService.play(ctx, prayer, t[0], big)) {
             return;
         }
-        show(ctx, id, prayerChannel(ctx, p, type == Engine.TYPE_PRAYER), t[0], text, big);
+        show(ctx, id, prayerChannel(ctx, p, prayer, type == Engine.TYPE_PRAYER), t[0], text, big);
     }
 
     static void showTest(Context ctx, Prefs p, int prayer, long prayerTime) {
@@ -139,10 +167,10 @@ final class Notifier {
         String motto = Mottos.line(ctx, p, prayer);
         String text = motto == null ? t[1] : motto;
         String big = motto == null ? t[1] : motto + "\n" + t[1];
-        if (ezanWanted(ctx, p) && EzanService.play(ctx, prayer, t[0], big)) {
+        if (ezanWanted(ctx, p, prayer) && EzanService.play(ctx, prayer, t[0], big)) {
             return;
         }
-        show(ctx, 300, prayerChannel(ctx, p, true), t[0], text, big);
+        show(ctx, 300, prayerChannel(ctx, p, prayer, true), t[0], text, big);
     }
 
     static void showSilent(Context ctx, int id, String title, String text) {

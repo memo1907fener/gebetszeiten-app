@@ -110,7 +110,7 @@ final class Engine {
                     add(out, now, t[i] + 1000L, TYPE_TICK, i, t[i], null);
                 }
                 if (mute > 0) {
-                    long start = t[i] + (p.sound() == 3 ? 5 : 1) * 60000L;
+                    long start = t[i] + ("ezan".equals(p.choice(i)) ? 5 : 1) * 60000L;
                     add(out, now, start, TYPE_MUTE_ON, i, t[i], null);
                     add(out, now, start + mute * 60000L, TYPE_MUTE_OFF, i, t[i], null);
                 }

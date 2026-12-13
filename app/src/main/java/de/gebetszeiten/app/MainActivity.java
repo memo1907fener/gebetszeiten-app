@@ -68,6 +68,8 @@ public class MainActivity extends Activity implements SensorEventListener {
     private static final int REQ_NOTIFY = 1, REQ_LOCATION = 2, REQ_EZAN_MAIN = 10, REQ_EZAN_FAJR = 11, REQ_LOGO = 12;
 
     private WebView web;
+    /** Spielt in der App einen Ton zur Probe ab. */
+    private android.media.MediaPlayer preview;
     /** Haelt die unsichtbare Druckseite fest, solange der Druckauftrag laeuft. */
     private WebView printView;
     private FrameLayout root;
@@ -167,6 +169,7 @@ public class MainActivity extends Activity implements SensorEventListener {
 
     @Override
     protected void onPause() {
+        stopPreviewPlayer();
         stopCompass();
         super.onPause();
     }
@@ -258,6 +261,79 @@ public class MainActivity extends Activity implements SensorEventListener {
                     }
                 }
             });
+        }
+    }
+
+    private void stopPreviewPlayer() {
+        if (preview != null) {
+            try {
+                preview.stop();
+            } catch (Exception ignored) {
+                // spielte nicht mehr
+            }
+            preview.release();
+            preview = null;
+        }
+    }
+
+    /** Spielt den gewaehlten Ton ("ezan", "sys" oder "s:id") einmal ab und meldet das Ende an die Oberflaeche. */
+    private void startPreview(String choice) {
+        stopPreviewPlayer();
+        final String end = "window.onPreviewEnd && window.onPreviewEnd()";
+        try {
+            Uri uri = null;
+            if ("ezan".equals(choice)) {
+                File own = EzanService.file(this, "main");
+                int res = Notifier.ezanResource(this);
+                if (own.exists()) {
+                    uri = Uri.fromFile(own);
+                } else if (res != 0) {
+                    uri = Uri.parse("android.resource://" + getPackageName() + "/" + res);
+                }
+            } else if (choice != null && choice.startsWith("s:")) {
+                int res = Sounds.res(this, choice.substring(2));
+                if (res != 0) {
+                    uri = Uri.parse("android.resource://" + getPackageName() + "/" + res);
+                }
+            }
+            if (uri == null) {
+                uri = android.media.RingtoneManager.getDefaultUri(android.media.RingtoneManager.TYPE_NOTIFICATION);
+            }
+            if (uri == null) {
+                js(end);
+                return;
+            }
+            final android.media.MediaPlayer mp = new android.media.MediaPlayer();
+            mp.setAudioAttributes(new android.media.AudioAttributes.Builder()
+                    .setUsage(android.media.AudioAttributes.USAGE_MEDIA)
+                    .setContentType(android.media.AudioAttributes.CONTENT_TYPE_MUSIC)
+                    .build());
+            mp.setDataSource(this, uri);
+            mp.setOnCompletionListener(new android.media.MediaPlayer.OnCompletionListener() {
+                @Override
+                public void onCompletion(android.media.MediaPlayer player) {
+                    if (preview == player) {
+                        stopPreviewPlayer();
+                    }
+                    js(end);
+                }
+            });
+            mp.setOnErrorListener(new android.media.MediaPlayer.OnErrorListener() {
+                @Override
+                public boolean onError(android.media.MediaPlayer player, int what, int extra) {
+                    if (preview == player) {
+                        stopPreviewPlayer();
+                    }
+                    js(end);
+                    return true;
+                }
+            });
+            preview = mp;
+            mp.prepare();
+            mp.start();
+        } catch (Exception e) {
+            stopPreviewPlayer();
+            js(end);
         }
     }
 
@@ -644,6 +720,12 @@ public class MainActivity extends Activity implements SensorEventListener {
                 o.put("before", prefs.before());
                 o.put("fajrEnd", prefs.fajrEnd());
                 o.put("sound", prefs.sound());
+                o.put("snd", prefs.snd());
+                JSONArray sndP = new JSONArray();
+                for (int i = 0; i < 6; i++) {
+                    sndP.put(prefs.sndRaw(i));
+                }
+                o.put("sndP", sndP);
                 o.put("friday", prefs.friday());
                 o.put("notifAllowed", notificationsAllowed());
                 o.put("exactAllowed", AlarmScheduler.exactAllowed(MainActivity.this));
@@ -712,6 +794,15 @@ public class MainActivity extends Activity implements SensorEventListener {
                     ed.putInt("asr", clamp(Integer.parseInt(value), 0, 1));
                 } else if ("before".equals(key)) {
                     ed.putInt("before", clamp(Integer.parseInt(value), 0, 60));
+                } else if ("snd".equals(key)) {
+                    if (value != null && value.matches("ezan|vib|silent|sys|s:[a-z0-9_]{1,24}")) {
+                        ed.putString("snd", value);
+                        ed.putInt("sound", "ezan".equals(value) ? 3 : "vib".equals(value) ? 1 : "silent".equals(value) ? 2 : 0);
+                    }
+                } else if (key != null && key.matches("snd[0-5]")) {
+                    if (value != null && value.matches("|ezan|vib|silent|sys|s:[a-z0-9_]{1,24}")) {
+                        ed.putString(key, value);
+                    }
                 } else if ("fajrEnd".equals(key)) {
                     ed.putInt("fajrEnd", clamp(Integer.parseInt(value), 0, 60));
                 } else if ("sound".equals(key)) {
@@ -828,6 +919,27 @@ public class MainActivity extends Activity implements SensorEventListener {
                     } else {
                         doLocate();
                     }
+                }
+            });
+        }
+
+        /** Ton zur Probe abspielen; window.onPreviewEnd() meldet das Ende. */
+        @JavascriptInterface
+        public void previewSound(final String choice) {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    startPreview(choice);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void stopPreview() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    stopPreviewPlayer();
                 }
             });
         }

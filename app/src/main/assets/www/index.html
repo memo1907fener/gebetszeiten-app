@@ -332,6 +332,117 @@ textarea{flex:none;width:100%;height:120px;padding:12px;border-radius:14px;borde
 .npre .na{display:flex;gap:8px;margin-top:6px}
 .npre .na .cta{height:44px;padding:0 20px;flex:none}
 .lrow .pd{flex:none;width:10px;height:10px;border-radius:50%;margin-right:10px}
+:root{--tone:rgba(227,181,90,.16)}
+html.light{--tone:rgba(138,94,10,.13)}
+main>h1{font-size:28px;font-weight:400;margin:6px 4px 2px}
+main h2{font-size:14px;font-weight:500;color:var(--accent);margin:10px 4px -2px;letter-spacing:.01em}
+.card{border-radius:20px}
+.phead{min-height:56px;gap:2px}
+.phead .back{width:48px;height:48px;margin-left:-8px;border-radius:50%}
+.phead .back:active{background:var(--card)}
+.phead h1{font-size:22px;font-weight:500}
+.cta{height:52px;border-radius:26px}
+.btn2{border-radius:22px;background:var(--tone);color:var(--accent)}
+.opt{border-radius:12px;background:transparent;box-shadow:inset 0 0 0 1px var(--line2);font-weight:500}
+.opt.on{background:var(--tone);color:var(--accent);box-shadow:inset 0 0 0 1.5px var(--accent);font-weight:600}
+.seg2{gap:0;padding:0;border-radius:22px;background:transparent;box-shadow:inset 0 0 0 1px var(--line2);overflow:hidden}
+.card .seg2{background:transparent}
+.seg2 .opt{height:44px;border-radius:0;box-shadow:inset 1px 0 0 var(--line2);color:var(--text);font-weight:500}
+.seg2 .opt:first-child{box-shadow:none}
+.seg2 .opt.on{background:var(--tone);color:var(--accent);font-weight:600;box-shadow:inset 1px 0 0 var(--line2)}
+.seg2 .opt.on:first-child{box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips .opt{height:40px;padding:0 16px;border-radius:12px;display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.chips .opt.on::before{content:"";width:10px;height:5px;margin-top:-3px;border-left:2px solid;border-bottom:2px solid;transform:rotate(-45deg)}
+.sw2{width:60px}
+.sw2 span{width:52px;height:32px;border-radius:16px;background:transparent;box-shadow:inset 0 0 0 2px var(--line2)}
+.sw2 span i{left:8px;top:8px;width:16px;height:16px;background:var(--line2);transition:transform .2s,background .2s}
+.sw2.on span{background:var(--accent);box-shadow:none}
+.sw2.on span i{transform:translateX(20px) scale(1.5);background:var(--ink)}
+html.light .sw2:not(.on) span{background:transparent}
+html.light .sw2 span i{background:var(--line2)}
+html.light .sw2.on span i{background:var(--ink)}
+nav{height:76px}
+nav button{gap:4px;font-size:12px}
+nav button svg.i{width:64px;height:32px;padding:4px 20px;border-radius:16px;box-sizing:border-box;transition:background .2s}
+nav button.on svg.i{background:var(--tone);color:var(--accent)}
+nav button.on{color:var(--text)}
+.hsec{font-size:14px;font-weight:500;color:var(--accent);margin:12px 4px 0}
+.hsec:first-child{margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:118px;padding:14px;border-radius:20px;background:var(--card);text-align:left;transition:background .15s}
+.tile:active{background:var(--card2)}
+.tile:last-child:nth-child(odd){grid-column:span 2;flex-direction:row;align-items:center;gap:14px;min-height:0}
+.tile .ic{width:44px;height:44px;border-radius:14px;background:var(--tone);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.tile .tx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tile b{font-size:15px;font-weight:500;line-height:1.25}
+.tile .tx span{font-size:12px;line-height:1.35;color:var(--muted)}
+.lgroup{display:flex;flex-direction:column;border-radius:20px;background:var(--card);overflow:hidden}
+.litem{display:flex;align-items:center;gap:16px;width:100%;min-height:68px;padding:10px 12px 10px 16px;text-align:left;transition:background .15s}
+.litem+.litem,.lsub{box-shadow:inset 0 1px 0 var(--line)}
+button.litem:active{background:var(--card2)}
+.litem .lic{flex:none;width:40px;height:40px;border-radius:50%;background:var(--tone);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.litem .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.litem .tx b{font-size:16px;font-weight:400;overflow-wrap:anywhere}
+.litem .tx>span{font-size:14px;color:var(--muted)}
+.litem .chev{flex:none;color:var(--muted);margin-right:4px}
+.litem .chev2{flex:none;color:var(--muted);margin-right:4px;display:flex;transition:transform .2s}
+.litem .chev2.up{transform:rotate(180deg)}
+.litem.wide{align-items:flex-start}
+.litem.wide .lic{margin-top:2px}
+.litem.wide .seg2{margin:8px 4px 4px 0}
+.litem .sw2{margin-right:-4px}
+.dots{display:flex;gap:10px;margin:8px 0 4px}
+.dot{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.dot::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--d)}
+.dot.on{box-shadow:inset 0 0 0 2px var(--d)}
+.lsub{padding:4px 6px 10px 16px}
+.lsub .foot{margin:6px 0 0}
+.arow{display:flex;align-items:center;min-height:64px}
+.arow+.arow{box-shadow:inset 0 1px 0 var(--line)}
+.arow .am{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:64px;text-align:left}
+.arow .pd{flex:none;width:10px;height:10px;border-radius:50%}
+.arow .tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.arow .tx b{font-size:16px;font-weight:400}
+.arow .tx b i{font-style:normal;margin-left:10px;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.arow .tx span{font-size:13px;color:var(--muted)}
+.arow .tx span.own{color:var(--accent)}
+.scrim{position:absolute;inset:0;z-index:7;display:none;background:rgba(0,0,0,.55)}
+.scrim.on{display:block;animation:fade .2s ease-out both}
+.bsheet{position:absolute;left:0;right:0;bottom:0;z-index:8;display:none;flex-direction:column;max-height:82%;padding:8px 8px 12px;border-radius:28px 28px 0 0;background:var(--card)}
+.bsheet.on{display:flex;animation:up .25s ease-out both}
+.bsheet .grab{flex:none;align-self:center;width:32px;height:4px;margin:8px 0 6px;border-radius:2px;background:var(--line2)}
+.bsheet .bh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 4px 0 16px;min-height:48px}
+.bsheet .bh b{font-size:20px;font-weight:500}
+.bsheet .bn{padding:0 16px 8px;font-size:13px;color:var(--muted)}
+.bslist{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.bslist h3{flex:none;margin:12px 16px 4px;font-size:13px;font-weight:500;color:var(--accent)}
+.prow{flex:none;display:flex;align-items:center;border-radius:16px}
+.prow.on{background:var(--tone)}
+.prow .pmain{flex:1;min-width:0;display:flex;align-items:center;gap:16px;min-height:56px;padding:6px 8px 6px 16px;text-align:left}
+.prow .rm{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line2)}
+.prow.on .rm{background:var(--accent);box-shadow:inset 0 0 0 2px var(--accent),inset 0 0 0 5px var(--card)}
+.prow .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.prow .tx b{font-size:16px;font-weight:400}
+.prow.on .tx b{font-weight:500}
+.prow .tx span{font-size:13px;color:var(--muted)}
+.prow .pplay{flex:none;width:48px;height:48px;margin-right:4px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.prow .pplay:active{background:var(--tone)}
+.zres{position:sticky;top:0;z-index:2;display:flex;flex-direction:column;gap:2px;padding:16px 18px;border-radius:24px;background:var(--card2);box-shadow:0 10px 18px -10px rgba(0,0,0,.5)}
+.zres .lab{font-size:13px;font-weight:500;color:var(--muted)}
+.zres>b{font-size:36px;font-weight:500;line-height:1.15;color:var(--accent);font-variant-numeric:tabular-nums}
+.zres .sub{font-size:13px;color:var(--muted);min-height:18px}
+.zres .zmeta{display:flex;gap:20px;margin-top:8px;padding-top:10px;box-shadow:inset 0 1px 0 var(--line)}
+.zres .zmeta span{display:flex;flex-direction:column;gap:1px;font-size:12px;color:var(--muted)}
+.zres .zmeta b{font-size:16px;font-weight:500;color:var(--text);font-variant-numeric:tabular-nums}
+.tfs{display:flex;flex-direction:column;gap:12px;padding:14px}
+.tfs.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tf{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tf span{font-size:13px;color:var(--muted)}
+.tf input{width:100%;height:52px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line2);background:var(--bg);color:var(--text);font-family:inherit;font-size:18px;font-variant-numeric:tabular-nums;-webkit-user-select:text;user-select:text}
+.tf input:focus{border-color:var(--accent);outline:none}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
 @keyframes tw{50%{opacity:.2}}
 @keyframes flow{to{stroke-dashoffset:-28}}
 @keyframes pulse{from{transform:scale(.8);opacity:.8}to{transform:scale(2.4);opacity:0}}
@@ -436,8 +547,8 @@ textarea{flex:none;width:100%;height:120px;padding:12px;border-radius:14px;borde
   <h2 data-t="alPrayers"></h2>
   <div class="card list" id="alertRows"></div>
   <h2 data-t="alSound"></h2>
-  <div class="card rlist" id="sounds" role="radiogroup"></div>
-  <p class="foot" id="ezanNote"></p>
+  <div class="lgroup" id="sounds"></div>
+  <p class="foot" data-t="sndNote"></p>
   <h2 data-t="alExtra"></h2>
   <div class="card xlist">
     <div class="xrow"><div class="tx"><b data-t="before"></b><span id="beforeSub"></span></div><div class="seg2" id="befores"></div></div>
@@ -464,12 +575,12 @@ textarea{flex:none;width:100%;height:120px;padding:12px;border-radius:14px;borde
 <main id="p_zikr" class="pad">
   <div class="phead"><button class="back" data-back="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 data-t="m_zikr"></h1></div>
   <div class="card two"><div class="tx"><b data-t="seq"></b></div><button class="sw2" id="zikrSeqSw" role="switch"><span><i></i></span></button></div>
-  <div class="grid3" id="zikrSel"></div>
+  <div class="chips" id="zikrSel"></div>
   <p class="zar" id="zikrAr" lang="ar" dir="rtl"></p>
   <p class="zmean" id="zikrMean"></p>
   <button class="zbtn" id="zikrBtn"><b id="zikrN">0</b><span id="zikrOf"></span></button>
   <h2 data-t="zTarget" id="zikrTargetH"></h2>
-  <div class="grid3" id="zikrTarget"></div>
+  <div class="seg2" id="zikrTarget"></div>
   <div class="line"><span class="muted" id="zikrRounds" style="font-size:14px"></span><button class="btn2" id="zikrReset" data-t="zReset"></button></div>
 </main>
 
@@ -498,28 +609,14 @@ textarea{flex:none;width:100%;height:120px;padding:12px;border-radius:14px;borde
 
 <main id="p_settings" class="pad">
   <div class="phead"><button class="back" data-back="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 data-t="settingsTitle"></h1></div>
-  <div class="card two" style="padding:12px 12px 12px 16px"><div class="tx"><span data-t="city"></span><b id="cityName2" style="font-size:17px;font-weight:600"></b></div><button class="btn2" id="cityBtn2" data-t="change" style="margin-left:auto"></button></div>
-  <h2 data-t="language"></h2>
-  <div class="grid3" id="langs"></div>
+  <h2 data-t="stLoc"></h2>
+  <div class="lgroup" id="setLoc"></div>
   <h2 data-t="lookTitle"></h2>
-  <div class="grid2" id="themes" style="gap:6px"></div>
-  <h2 data-t="accentT"></h2>
-  <div class="grid3" id="accents"></div>
-  <h2 data-t="sizeT"></h2>
-  <div class="grid3" id="sizes"></div>
-  <h2 data-t="method"></h2>
-  <div class="card" style="padding:4px 14px 4px 16px" id="methods"></div>
-  <h2 data-t="asr"></h2>
-  <div class="grid2" id="asrs" style="gap:6px"></div>
-  <h2 data-t="adjTitle"></h2>
-  <div class="card list" id="adjRows"></div>
-  <p class="foot" data-t="adjHint"></p>
-  <h2 data-t="muteTitle"></h2>
-  <div class="grid4" id="mutes"></div>
-  <p class="foot" data-t="muteHint"></p>
-  <div class="card two"><div class="tx"><b data-t="hadithRemind"></b><span data-t="hadithRemindSub"></span></div><button class="sw2" id="hadithRemindSw" role="switch"><span><i></i></span></button></div>
+  <div class="lgroup" id="setLook"></div>
+  <h2 data-t="stNotif"></h2>
+  <div class="lgroup" id="setNotif"></div>
   <h2 data-t="backupT"></h2>
-  <div class="grid2" style="gap:6px"><button class="opt" id="exportBtn" data-t="exportB"></button><button class="opt" id="importBtn" data-t="importB"></button></div>
+  <div class="lgroup" id="setBackup"></div>
   <div class="col" id="importBox" style="display:none"><textarea id="importText" spellcheck="false" autocomplete="off"></textarea><button class="cta" id="importDo" data-t="importDo"></button></div>
   <p class="hint" id="importMsg" aria-live="polite"></p>
   <p class="foot" data-t="backupHint"></p>
@@ -538,6 +635,8 @@ textarea{flex:none;width:100%;height:120px;padding:12px;border-radius:14px;borde
   </div>
   <h2 data-t="iSources"></h2>
   <div class="card src" id="sources"></div>
+  <h2 data-t="sndCredits" id="sndSrcH"></h2>
+  <div class="card src" id="sndSrc"></div>
   <p class="foot" data-t="note"></p>
 </main>
 
@@ -552,7 +651,7 @@ textarea{flex:none;width:100%;height:120px;padding:12px;border-radius:14px;borde
       <div class="col" style="gap:6px"><label class="lab" for="imTitle" data-t="imTitle"></label><input class="tin" id="imTitle" data-im="titel" type="text" autocomplete="off" maxlength="60"></div>
       <div class="col" style="gap:6px"><label class="lab" for="imExtra" data-t="imExtra"></label><input class="tin" id="imExtra" data-im="zusatz" type="text" autocomplete="off" maxlength="80"></div>
       <h2 data-t="imLang"></h2>
-      <div class="grid3" id="imLangs"></div>
+      <div class="chips" id="imLangs"></div>
       <h2 data-t="imCols"></h2>
       <div class="seg2" id="imCols"></div>
       <div class="card xlist">
@@ -598,9 +697,9 @@ textarea{flex:none;width:100%;height:120px;padding:12px;border-radius:14px;borde
 
 <main id="p_guide" class="pad">
   <div class="phead"><button class="back" data-back="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 data-t="m_guide"></h1></div>
-  <h2 data-t="gA"></h2>
+  <div class="seg2" id="guideTabs"></div>
+  <h2 id="guideH"></h2>
   <div class="card steps" id="guideA"></div>
-  <h2 data-t="gN"></h2>
   <div class="card steps" id="guideN"></div>
   <p class="foot" data-t="gNote"></p>
 </main>
@@ -622,9 +721,19 @@ textarea{flex:none;width:100%;height:120px;padding:12px;border-radius:14px;borde
 
 <main id="p_zekat" class="pad">
   <div class="phead"><button class="back" data-back="1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><h1 data-t="m_zekat"></h1></div>
-  <div class="card list" style="padding-right:12px"><div class="zin"><label for="zk_cash" data-t="zCash"></label><input id="zk_cash" data-zk="cash" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div><div class="zin"><label for="zk_gold" data-t="zGold"></label><input id="zk_gold" data-zk="gold" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div><div class="zin"><label for="zk_price" data-t="zPrice"></label><input id="zk_price" data-zk="price" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div><div class="zin"><label for="zk_recv" data-t="zRecv"></label><input id="zk_recv" data-zk="recv" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div><div class="zin"><label for="zk_goods" data-t="zGoods"></label><input id="zk_goods" data-zk="goods" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div><div class="zin"><label for="zk_debt" data-t="zDebt"></label><input id="zk_debt" data-zk="debt" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>
-  <div class="grid2"><div class="stat"><span data-t="zNisab"></span><b id="zkNisab"></b></div><div class="stat"><span data-t="zNet"></span><b id="zkNet"></b></div></div>
-  <div class="ram"><div class="l"><b data-t="zDue"></b><span id="zkMsg"></span></div><div class="r" id="zkDue"></div></div>
+  <section class="zres" aria-live="polite">
+    <span class="lab" data-t="zRes"></span>
+    <b id="zkDue">0</b>
+    <span class="sub" id="zkMsg"></span>
+    <div class="zmeta"><span><i style="font-style:normal" data-t="zNet"></i><b id="zkNet">0</b></span><span><i style="font-style:normal" data-t="zNisab"></i><b id="zkNisab">–</b></span></div>
+  </section>
+  <h2 data-t="zHave"></h2>
+  <div class="card tfs"><label class="tf"><span data-t="zCash"></span><input id="zk_cash" data-zk="cash" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label><label class="tf"><span data-t="zRecv"></span><input id="zk_recv" data-zk="recv" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label><label class="tf"><span data-t="zGoods"></span><input id="zk_goods" data-zk="goods" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label></div>
+  <h2 data-t="zGoldT"></h2>
+  <div class="card tfs two"><label class="tf"><span data-t="zGold"></span><input id="zk_gold" data-zk="gold" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label><label class="tf"><span data-t="zPrice"></span><input id="zk_price" data-zk="price" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label></div>
+  <h2 data-t="zOwe"></h2>
+  <div class="card tfs"><label class="tf"><span data-t="zDebt"></span><input id="zk_debt" data-zk="debt" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label></div>
+  <button class="btn2" id="zkClear" data-t="zAll" style="align-self:flex-start"></button>
   <p class="foot" data-t="zHint"></p>
 </main>
 
@@ -634,6 +743,14 @@ textarea{flex:none;width:100%;height:120px;padding:12px;border-radius:14px;borde
   <button data-tab="2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span data-t="nav2"></span></button>
   <button data-tab="3"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><span data-t="nav3"></span></button>
 </nav>
+
+<div class="scrim" id="scrim"></div>
+<div class="bsheet" id="bsheet" role="dialog" aria-modal="true" aria-labelledby="bsTitle">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="bh"><b id="bsTitle"></b><button class="xbtn" id="pickClose" style="background:transparent"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="bn" id="bsNote"></p>
+  <div class="bslist" id="bsList" role="radiogroup"></div>
+</div>
 
 <div class="sheet" id="sheet">
   <div class="top"><h1 id="sheetTitle"></h1><button class="xbtn" id="closeSheet"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -678,11 +795,11 @@ var T = {
 
 T.fr = Object.assign({"loc":"fr-FR","names":["Fajr","Lever du soleil","Dhuhr","Asr","Maghrib","Isha"],"next":"Prochaine prière","remaining":"restant","today":"Horaires du jour","preview":"Aperçu","now":"Maintenant","nav0":"Horaires","nav1":"Qibla","nav2":"Rappels","qiblaTitle":"Direction de la Qibla","qiblaHint":"Tenez le téléphone à plat et tournez-vous jusqu’à ce que le symbole de la Kaaba soit sous la flèche.","noCompass":"Cet appareil n’a pas de boussole. L’angle de la Qibla est indiqué ci-dessous.","heading":"orientation","aligned":"Orienté vers la Qibla","angle":"Angle de la Qibla (depuis le nord)","distance":"Distance jusqu’à la Kaaba","calib":"Si la boussole dévie, décrivez un huit avec le téléphone et éloignez-le du métal.","card":["N","E","S","O"],"alertsTitle":"Rappels","warnNotif":"Les notifications sont désactivées. Autorisez-les pour recevoir les rappels.","warnExact":"Pour des rappels ponctuels, autorisez « Alarmes et rappels ».","allow":"Autoriser","perPrayer":"Par prière","before":"Rappel anticipé","off":"Non","min":"min","sound":"Son","sounds":["Adhan","Signal","Vibration","Muet"],"friday":"Prière du vendredi","fridaySub":"Le vendredi, 45 min avant Dhuhr","test":"Tester la notification","battery":"Optimisation de la batterie","batterySub":"Si les rappels arrivent en retard, désactivez la restriction de batterie pour cette appli.","open":"Ouvrir","settingsTitle":"Réglages","language":"Langue","method":"Méthode de calcul","def":"Par défaut","asr":"Calcul de l’Asr","asrOpts":["Standard (chaféite)","Hanafite"],"city":"Ville","change":"Modifier","note":"Les horaires sont calculés sur l’appareil. La méthode Diyanet correspond en général au calendrier officiel à ±1 minute ; au nord de 45° de latitude, Fajr et Isha peuvent différer de quelques minutes en été.","cityTitle":"Choisir une ville","welcome":"Bienvenue ! Saisissez votre ville pour voir les horaires de prière.","cityLabel":"Nom de la ville","cityPh":"p. ex. Berlin","typeMore":"Saisissez au moins deux lettres.","searching":"Recherche…","noCity":"Aucune ville trouvée. Vérifiez l’orthographe ou essayez une grande ville proche.","geonames":"Données des villes : GeoNames (CC BY 4.0)","close":"Fermer","nav3":"Plus","moreTitle":"Plus","shortNames":["Fajr","Lever","Dhuhr","Asr","Magh.","Isha"],"m_month":"Calendrier du mois","m_month_s":"Tous les horaires du mois","m_zikr":"Compteur de dhikr","m_zikr_s":"Tasbih","m_track":"Suivi des prières","m_track_s":"Prières accomplies et à rattraper","m_days":"Jours religieux","m_days_s":"Nuits bénies et fêtes","m_names":"Asma ul-Husna","m_names_s":"Les 99 noms d’Allah","m_settings_s":"Ville, langue, méthode, apparence","m_info":"Infos et mise à jour","m_info_s":"Version, sources","updBadge":"Mise à jour","hadithTitle":"Hadith du jour","ayahTitle":"Verset du jour","quran":"Coran","share":"Partager","zTarget":"Objectif","zReset":"Réinitialiser","zFree":"Libre","tToday":"Aujourd’hui","tKaza":"Prières à rattraper","tKazaHint":"Vous pouvez augmenter ou diminuer vous-même les compteurs.","dRemind":"Me rappeler","dRemindSub":"Notification le jour même à 12 h","dToday":"Aujourd’hui","dTomorrow":"Demain","dNight":"Commence le soir de ce jour","dNote":"Dates selon le calendrier du Diyanet (jusqu’à fin 2027). Les années suivantes arrivent par mise à jour.","adjTitle":"Correction en minutes","adjHint":"Ajustez les horaires au calendrier de votre mosquée. Les rappels en tiennent compte.","muteTitle":"Silencieux pendant la prière","muteHint":"Le téléphone passe en vibreur peu après l’heure de la prière, puis revient à la normale.","hadithRemind":"Notification du hadith du jour","hadithRemindSub":"Chaque jour à 9 h","iUpdate":"Mise à jour","iCheck":"Rechercher une mise à jour","iChecking":"Recherche…","iUpToDate":"L’application est à jour.","iInstall":"Mettre à jour","iInstalling":"En attente de la confirmation de l’installation…","iFailed":"La mise à jour a échoué.","iError":"Vérification impossible. Vérifiez votre connexion Internet.","iIdle":"Vérifiez si une nouvelle version est disponible.","iUpdateHint":"La mise à jour est téléchargée depuis GitHub. La première fois, Android demande si cette appli peut l’installer.","iSources":"Sources","srcCalc":"Les horaires sont calculés sur l’appareil ; Internet ne sert qu’aux mises à jour.","srcCity":"Données des villes : GeoNames (CC BY 4.0)","srcHadith":"Hadiths : HadeethEnc.com (textes non modifiés)","srcAyah":"Traductions du Coran : QuranEnc.com","srcEzan":"Enregistrement de l’adhan : Aaqib Azeez, Wikimedia Commons (CC0)","srcDays":"Jours religieux : calendrier du Diyanet","srcFont":"Polices : Rubik, Noto Naskh Arabic (SIL OFL 1.1)","ezanOn":"L’adhan ne retentit qu’à l’heure de la prière ; le rappel anticipé utilise le signal court. Il reste muet si le téléphone est en silencieux.","ezanOff":"Cette version ne contient pas d’enregistrement de l’adhan."}, {ramDay: function (n) { return 'Ramadan · jour ' + n; }, iftarIn: function (t) { return 'Temps avant l’iftar (' + t + ')'; }, sahurIn: function (t) { return 'Temps avant Fajr (' + t + ')'; }, zRounds: function (n) { return 'Séries terminées : ' + n; }, tDone: function (n) { return n + ' sur 5 accomplies'; }, dIn: function (n) { return 'dans ' + n + ' jours'; }, iAvail: function (v) { return 'Nouvelle version disponible : ' + v; }, iDownloading: function (p) { return 'Téléchargement… ' + p + ' %'; }, at: function (t, tm) { return (tm ? 'demain ' : '') + 'à ' + t; }, right: function (n) { return 'Tournez de ' + n + '° vers la droite'; }, left: function (n) { return 'Tournez de ' + n + '° vers la gauche'; }, bell: function (n) { return 'Rappel pour ' + n; }});
 T.bs = Object.assign({"loc":"bs-BA","names":["Sabah","Izlazak sunca","Podne","Ikindija","Akšam","Jacija"],"next":"Sljedeći namaz","remaining":"preostalo","today":"Današnja vremena","preview":"Pregled","now":"Sada","nav0":"Vremena","nav1":"Kibla","nav2":"Podsjetnici","qiblaTitle":"Pravac Kible","qiblaHint":"Držite telefon vodoravno i okrećite se dok simbol Kabe ne dođe pod strelicu.","noCompass":"Ovaj uređaj nema kompas. Ugao Kible je prikazan ispod.","heading":"smjer telefona","aligned":"Okrenuti ste prema Kibli","angle":"Ugao Kible (od sjevera)","distance":"Udaljenost do Kabe","calib":"Ako kompas griješi, pomjerajte telefon u obliku osmice i držite ga dalje od metala.","card":["S","I","J","Z"],"alertsTitle":"Podsjetnici","warnNotif":"Obavještenja su isključena. Dozvolite ih da bi aplikacija mogla podsjećati.","warnExact":"Za tačne podsjetnike dozvolite „Alarmi i podsjetnici“.","allow":"Dozvoli","perPrayer":"Po namazu","before":"Podsjeti unaprijed","off":"Isklj.","min":"min","sound":"Zvuk","sounds":["Ezan","Kratki ton","Vibracija","Bez zvuka"],"friday":"Džuma-namaz","fridaySub":"Petkom 45 min prije podne","test":"Isprobaj obavještenje","battery":"Optimizacija baterije","batterySub":"Ako podsjetnici kasne, isključite ograničenje baterije za ovu aplikaciju.","open":"Otvori","settingsTitle":"Postavke","language":"Jezik","method":"Metoda računanja","def":"Zadano","asr":"Računanje ikindije","asrOpts":["Standardno (šafijski)","Hanefijski"],"city":"Grad","change":"Promijeni","note":"Vremena se računaju na uređaju. Metoda Diyanet se u pravilu poklapa sa zvaničnim kalendarom na ±1 minutu; sjeverno od 45° širine sabah i jacija ljeti mogu odstupati nekoliko minuta.","cityTitle":"Odaberi grad","welcome":"Dobro došli! Unesite svoj grad da vidite namaska vremena.","cityLabel":"Naziv grada","cityPh":"npr. Sarajevo","typeMore":"Unesite najmanje dva slova.","searching":"Pretraga…","noCity":"Grad nije pronađen. Provjerite pravopis ili pokušajte s većim gradom u blizini.","geonames":"Podaci o gradovima: GeoNames (CC BY 4.0)","close":"Zatvori","nav3":"Više","moreTitle":"Više","shortNames":["Sabah","Izl.","Podne","Ikind.","Akšam","Jacija"],"m_month":"Mjesečni pregled","m_month_s":"Vaktija: sva vremena u mjesecu","m_zikr":"Zikr-brojač","m_zikr_s":"Tespih","m_track":"Praćenje namaza","m_track_s":"Klanjani namazi i kaza-brojač","m_days":"Vjerski dani","m_days_s":"Mubarek noći i bajrami","m_names":"Esmaul-Husna","m_names_s":"99 Allahovih imena","m_settings_s":"Grad, jezik, metoda, izgled","m_info":"Info i ažuriranje","m_info_s":"Verzija, izvori","updBadge":"Ažuriranje","hadithTitle":"Hadis dana","ayahTitle":"Ajet dana","quran":"Kur’an","share":"Podijeli","zTarget":"Cilj","zReset":"Poništi","zFree":"Slobodno","tToday":"Danas","tKaza":"Propušteni namazi (kaza)","tKazaHint":"Kaza-brojače možete sami povećavati i smanjivati.","dRemind":"Podsjeti me","dRemindSub":"Obavještenje tog dana u 12:00","dToday":"Danas","dTomorrow":"Sutra","dNight":"Počinje navečer tog dana","dNote":"Datumi prema kalendaru Diyaneta (do kraja 2027). Naredne godine stižu ažuriranjem.","adjTitle":"Korekcija u minutama","adjHint":"Uskladite vremena s vaktijom vaše džamije. Podsjetnici prate korekciju.","muteTitle":"Bez zvuka tokom namaza","muteHint":"Telefon ubrzo nakon nastupanja vakta prelazi na vibraciju, a zatim se vraća.","hadithRemind":"Obavještenje s hadisom dana","hadithRemindSub":"Svaki dan u 09:00","iUpdate":"Ažuriranje","iCheck":"Provjeri ažuriranje","iChecking":"Provjera…","iUpToDate":"Aplikacija je ažurna.","iInstall":"Ažuriraj sada","iInstalling":"Čeka se potvrda instalacije…","iFailed":"Ažuriranje nije uspjelo.","iError":"Provjera nije moguća. Provjerite internet vezu.","iIdle":"Provjerite ima li nove verzije.","iUpdateHint":"Ažuriranje se preuzima s GitHuba. Prvi put Android pita smije li ova aplikacija instalirati.","iSources":"Izvori","srcCalc":"Namaska vremena se računaju na uređaju; internet se koristi samo za ažuriranja.","srcCity":"Podaci o gradovima: GeoNames (CC BY 4.0)","srcHadith":"Hadisi: HadeethEnc.com (tekstovi neizmijenjeni)","srcAyah":"Prijevodi Kur’ana: QuranEnc.com","srcEzan":"Snimak ezana: Aaqib Azeez, Wikimedia Commons (CC0)","srcDays":"Vjerski dani: kalendar Diyaneta","srcFont":"Fontovi: Rubik, Noto Naskh Arabic (SIL OFL 1.1)","ezanOn":"Ezan se čuje samo u vrijeme namaza; raniji podsjetnik koristi kratki ton. Kad je telefon utišan, ne čuje se.","ezanOff":"Ova verzija ne sadrži snimak ezana."}, {ramDay: function (n) { return 'Ramazan · ' + n + '. dan'; }, iftarIn: function (t) { return 'Do iftara (' + t + ')'; }, sahurIn: function (t) { return 'Do sabaha (' + t + ')'; }, zRounds: function (n) { return 'Završeni krugovi: ' + n; }, tDone: function (n) { return n + ' od 5 klanjano'; }, dIn: function (n) { return 'za ' + n + ' dana'; }, iAvail: function (v) { return 'Dostupna nova verzija: ' + v; }, iDownloading: function (p) { return 'Preuzimanje… ' + p + ' %'; }, at: function (t, tm) { return (tm ? 'sutra ' : '') + 'u ' + t; }, right: function (n) { return 'Okrenite ' + n + '° udesno'; }, left: function (n) { return 'Okrenite ' + n + '° ulijevo'; }, bell: function (n) { return 'Podsjetnik za ' + n; }});
-Object.assign(T.tr, {"m_hijri":"Hicrî takvim","m_hijri_s":"İki takvim bir arada","m_quran":"Kur’an","m_quran_s":"Bütün sureler ve meali, çevrimdışı","m_dua":"Dualar","m_dua_s":"Hadislerden dua ve zikirler","m_guide":"Abdest ve namaz","m_guide_s":"Adım adım kısa rehber","m_fast":"Oruç takibi","m_fast_s":"Ramazan günleri ve kaza oruçları","m_zekat":"Zekât hesaplama","m_zekat_s":"Nisap ve tutar","m_mosque":"Yakındaki camiler","m_mosque_s":"Harita uygulamasını açar","mosqueQuery":"cami","seq":"Namaz sonrası tesbihat (33 · 33 · 33)","stat":"Son 30 gün: %{p} · Seri: {n} gün","ongoing":"Sürekli bildirim","ongoingSub":"Sıradaki vakit ve geri sayım sabit bildirimde","ezanFile":"Ezan kaydı","ezanFajrFile":"Sabah için ayrı ezan","builtIn":"Hazır kayıt","ownFile":"Kendi dosyam","sameAs":"Üstteki gibi","choose":"Dosya seç","resetBtn":"Sıfırla","stopEzan":"Ezanı durdur","locBtn":"Konumumu kullan","locWait":"Konum alınıyor…","locFail":"Konum alınamadı. Lütfen şehri yazın.","favs":"Şehirlerim","lookTitle":"Görünüm","thDark":"Koyu","thLight":"Açık","accentT":"Vurgu rengi","accents":["Altın","Turkuaz","Bakır"],"sizeT":"Yazı boyutu","sizes":["Küçük","Normal","Büyük"],"backupT":"Yedekleme","exportB":"Dışa aktar","importB":"İçe aktar","importPh":"Yedek metnini buraya yapıştırın","importDo":"Yükle","importOk":"Yedek yüklendi.","importBad":"Bu metin geçerli bir yedek değil.","backupHint":"Dışa aktarma; ayarları, takibi ve sayaçları metin olarak verir. Yeni telefonda yapıştırıp yükleyin.","qContinue":"Kaldığım yer","qMarks":"Yer imleri","qVerses":"{n} ayet","qMissing":"Bu sürümde Kur’an metni yok.","hNote":"Hicrî tarihler Ümmü’l-Kurâ takvimine göredir; Diyanet takvimi bir gün farklı olabilir.","fNone":"Gelecek Ramazan için tarih henüz yok.","fHead":"Ramazan başlangıcı: {d}","fSum":"Tutulan: {a} · Tutulamayan: {b}","fLegend":"Dokun: tutuldu → tutulamadı → boş","fKaza":"Kaza oruçları","iftarT":"İftar duası","iftarM":"Allah’ım! Senin rızan için oruç tuttum, sana inandım, sana güvendim ve senin rızkınla orucumu açtım.","zCash":"Nakit ve hesaplar","zGold":"Altın (gram)","zPrice":"Altının gram fiyatı","zRecv":"Alacaklar","zGoods":"Ticaret malları","zDebt":"Borçlar","zNisab":"Nisap (80,18 g altın)","zNet":"Zekâta tabi mal","zDue":"Zekât (%2,5)","zBelow":"Nisabın altında: zekât gerekmez.","zHint":"Diyanet’e göre nisap 80,18 g altındır. Mal bir kamerî yıl boyunca nisabın üzerinde kalırsa zekât gerekir. Güncel altın fiyatını girin.","gA":"Abdest","gN":"Namaz (örnek: iki rekât)","gNote":"Hanefî uygulamasına göre kısa özet; okunacak metinler yer almaz. Ayrıntılar için imamınıza veya Diyanet İlmihali’ne başvurun.","m_imsak":"Ramazan imsakiyesi","m_imsak_s":"Düzenle, yazdır veya PDF olarak kaydet","imA":"Düzenle","imT":"Tablo","imTitle":"Başlık","imExtra":"Ek satır (cami, aile, tebrik)","imExtraPh":"ör. Hayırlı Ramazanlar","imLang":"Sayfanın dili","imCols":"Sütunlar","imAll":"Altı vaktin hepsi","imShort":"Yalnız imsak ve iftar","imColor":"Renk","imColors":["Altın","Yeşil","Mavi","S/B"],"imDua":"Tablonun altında iftar duası","imMark":"Cumaları ve Kadir Gecesi’ni işaretle","imPrint":"Yazdır veya PDF olarak kaydet","imPrintS":"Android yazdırma penceresini açar: yazıcı seçin veya PDF olarak kaydedin.","imPrev":"Önizleme","imDay":"Gün","fajrEndT":"Sabah namazı vakti çıkıyor","fajrEndS":"Sabah namazını kaçırmamak için güneş doğmadan önce hatırlatır. Ezanla değil, kısa sesle gelir.","sinceT":"giriş {t}","fore":"Kuşluk","foreS":"farz vakti değil","npNow":"şimdi","alPrayers":"Hangi vakitler?","alSound":"Nasıl haber versin?","soundSubs":["Vakit girince ezan okunur","Kısa bir ses","Yalnız titreşim","Yalnız bildirim, ses yok"],"alExtra":"Ek hatırlatmalar","beforeOn":"Her vakitten {n} dakika önce","beforeOff":"Önceden hatırlatma yok","fajrEndOn":"Güneş doğmadan {n} dakika önce","fajrEndOff":"Güneşten önce hatırlatma yok","alRely":"Hatırlatmalar kaçmasın","testShort":"Dene","imTheme":"Tema","imThemes":["Klasik","Lale","Gül","Yıldız","Gece","Sade"],"imLogo":"Logo veya resim","imLogoS":"Cami, dernek veya işletme için; sayfada küçük bir tanıtım olarak.","imLogoPick":"Resim seç","imLogoNone":"Resim seçilmedi","imLogoSet":"Resim seçildi","imPos":["Üstte, başlıkta","Altta, şerit olarak"],"imFoot":"Alt şerit yazısı","imFootPh":"ör. Ad · Adres · Telefon"});
-Object.assign(T.de, {"m_hijri":"Hijri-Kalender","m_hijri_s":"Beide Kalender im Monatsblick","m_quran":"Koran","m_quran_s":"Alle Suren mit Übersetzung, offline","m_dua":"Bittgebete","m_dua_s":"Dua und Gedenken aus Überlieferungen","m_guide":"Abdest und Gebet","m_guide_s":"Kurzanleitung Schritt für Schritt","m_fast":"Fasten-Tracker","m_fast_s":"Ramadan-Tage und nachzuholende Tage","m_zekat":"Zekat-Rechner","m_zekat_s":"Nisab und Betrag berechnen","m_mosque":"Moscheen in der Nähe","m_mosque_s":"Öffnet die Karten-App","mosqueQuery":"Moschee","seq":"Tesbihat nach dem Gebet (33 · 33 · 33)","stat":"Letzte 30 Tage: {p} % · Serie: {n} Tage","ongoing":"Dauer-Anzeige","ongoingSub":"Nächstes Gebet mit Countdown als feste Benachrichtigung","ezanFile":"Ezan-Aufnahme","ezanFajrFile":"Eigener Ezan für Fajr","builtIn":"Eingebaut","ownFile":"Eigene Datei","sameAs":"Wie oben","choose":"Datei wählen","resetBtn":"Zurücksetzen","stopEzan":"Ezan stoppen","locBtn":"Meinen Standort verwenden","locWait":"Standort wird bestimmt …","locFail":"Standort nicht verfügbar. Bitte die Stadt eintippen.","favs":"Meine Städte","lookTitle":"Darstellung","thDark":"Dunkel","thLight":"Hell","accentT":"Akzentfarbe","accents":["Gold","Türkis","Kupfer"],"sizeT":"Schriftgröße","sizes":["Klein","Normal","Groß"],"backupT":"Sicherung","exportB":"Exportieren","importB":"Importieren","importPh":"Gesicherten Text hier einfügen","importDo":"Einlesen","importOk":"Sicherung eingelesen.","importBad":"Der Text ist keine gültige Sicherung.","backupHint":"Der Export enthält Einstellungen, Tracker und Zähler als Text. Auf dem neuen Handy einfügen und einlesen.","qContinue":"Weiterlesen","qMarks":"Lesezeichen","qVerses":"{n} Verse","qMissing":"Die Korantexte sind in dieser Version nicht enthalten.","hNote":"Hijri-Daten nach dem Umm-al-Qura-Kalender; der Diyanet-Kalender kann um einen Tag abweichen.","fNone":"Für den nächsten Ramadan sind noch keine Termine hinterlegt.","fHead":"Ramadan ab {d}","fSum":"Gefastet: {a} · Versäumt: {b}","fLegend":"Tippen: gefastet → versäumt → leer","fKaza":"Nachzuholende Fastentage","iftarT":"Dua zum Fastenbrechen","iftarM":"O Allah, für Dich habe ich gefastet, an Dich glaube ich, auf Dich vertraue ich und mit Deiner Versorgung breche ich mein Fasten.","zCash":"Bargeld und Guthaben","zGold":"Gold (Gramm)","zPrice":"Goldpreis pro Gramm","zRecv":"Forderungen","zGoods":"Handelswaren","zDebt":"Schulden","zNisab":"Nisab (80,18 g Gold)","zNet":"Zekat-pflichtiges Vermögen","zDue":"Zekat (2,5 %)","zBelow":"Unter dem Nisab: kein Zekat fällig.","zHint":"Nisab nach Diyanet: 80,18 g Gold. Zekat wird fällig, wenn das Vermögen ein Mondjahr lang über dem Nisab liegt. Bitte den aktuellen Goldpreis eintragen.","gA":"Abdest (Gebetswaschung)","gN":"Gebet (Beispiel: zwei Rekat)","gNote":"Kurzfassung nach hanafitischer Praxis ohne Rezitationstexte. Für Einzelheiten bitte beim Imam oder im İlmihal des Diyanet nachsehen.","m_imsak":"Ramadan-İmsakiye","m_imsak_s":"Anpassen, drucken oder als PDF speichern","imA":"Anpassen","imT":"Tabelle","imTitle":"Überschrift","imExtra":"Zusatzzeile (Moschee, Familie, Gruß)","imExtraPh":"z. B. Hayırlı Ramazanlar","imLang":"Sprache des Blattes","imCols":"Spalten","imAll":"Alle sechs Zeiten","imShort":"Nur İmsak und İftar","imColor":"Farbe","imColors":["Gold","Grün","Blau","S/W"],"imDua":"İftar-Dua unter der Tabelle","imMark":"Freitage und Kadir-Nacht markieren","imPrint":"Drucken oder als PDF speichern","imPrintS":"Öffnet den Android-Druckdialog: Drucker wählen oder als PDF speichern.","imPrev":"Vorschau","imDay":"Tag","fajrEndT":"Fajr endet bald","fajrEndS":"Erinnerung vor dem Sonnenaufgang, damit das Fajr-Gebet nicht verpasst wird. Kommt mit dem kurzen Ton, nie mit Ezan.","sinceT":"seit {t} Uhr","fore":"Vormittag","foreS":"keine Gebetszeit","npNow":"jetzt","alPrayers":"Für welche Gebete?","alSound":"Wie soll es klingen?","soundSubs":["Gebetsruf zur Gebetszeit","Kurzer Ton","Nur Vibration","Nur Anzeige, kein Ton"],"alExtra":"Zusätzlich erinnern","beforeOn":"{n} Minuten vor jedem Gebet","beforeOff":"Keine Vorab-Erinnerung","fajrEndOn":"{n} Minuten vor Sonnenaufgang","fajrEndOff":"Keine Erinnerung vor Sonnenaufgang","alRely":"Damit nichts verloren geht","testShort":"Testen","imTheme":"Vorlage","imThemes":["Klassisch","Tulpe","Rose","Sterne","Nacht","Schlicht"],"imLogo":"Logo oder Bild","imLogoS":"Für Moschee, Verein oder Geschäft, zum Beispiel als kleine Werbung auf dem Blatt.","imLogoPick":"Bild wählen","imLogoNone":"Kein Bild gewählt","imLogoSet":"Bild gewählt","imPos":["Oben im Kopf","Unten als Banner"],"imFoot":"Text im Banner unten","imFootPh":"z. B. Name · Adresse · Telefon"});
-Object.assign(T.en, {"m_hijri":"Hijri calendar","m_hijri_s":"Both calendars at a glance","m_quran":"Qur’an","m_quran_s":"All surahs with translation, offline","m_dua":"Supplications","m_dua_s":"Dua and remembrance from narrations","m_guide":"Wudu and prayer","m_guide_s":"Short step-by-step guide","m_fast":"Fasting tracker","m_fast_s":"Ramadan days and days to make up","m_zekat":"Zakat calculator","m_zekat_s":"Nisab and amount","m_mosque":"Mosques nearby","m_mosque_s":"Opens your maps app","mosqueQuery":"mosque","seq":"Tasbih after prayer (33 · 33 · 33)","stat":"Last 30 days: {p}% · Streak: {n} days","ongoing":"Permanent display","ongoingSub":"Next prayer with countdown as a fixed notification","ezanFile":"Adhan recording","ezanFajrFile":"Separate adhan for Fajr","builtIn":"Built-in","ownFile":"My file","sameAs":"Same as above","choose":"Choose file","resetBtn":"Reset","stopEzan":"Stop adhan","locBtn":"Use my location","locWait":"Finding your location…","locFail":"Location not available. Please type the city.","favs":"My cities","lookTitle":"Appearance","thDark":"Dark","thLight":"Light","accentT":"Accent colour","accents":["Gold","Teal","Copper"],"sizeT":"Text size","sizes":["Small","Normal","Large"],"backupT":"Backup","exportB":"Export","importB":"Import","importPh":"Paste the backup text here","importDo":"Restore","importOk":"Backup restored.","importBad":"This text is not a valid backup.","backupHint":"The export contains settings, tracker and counters as text. Paste and restore it on the new phone.","qContinue":"Continue reading","qMarks":"Bookmarks","qVerses":"{n} verses","qMissing":"This version does not include the Qur’an text.","hNote":"Hijri dates follow the Umm al-Qura calendar; the Diyanet calendar can differ by one day.","fNone":"No dates are stored yet for the next Ramadan.","fHead":"Ramadan from {d}","fSum":"Fasted: {a} · Missed: {b}","fLegend":"Tap: fasted → missed → empty","fKaza":"Fasts to make up","iftarT":"Dua for breaking the fast","iftarM":"O Allah, for You I have fasted, in You I believe, on You I rely, and with Your provision I break my fast.","zCash":"Cash and balances","zGold":"Gold (grams)","zPrice":"Gold price per gram","zRecv":"Receivables","zGoods":"Trade goods","zDebt":"Debts","zNisab":"Nisab (80.18 g gold)","zNet":"Wealth subject to zakat","zDue":"Zakat (2.5%)","zBelow":"Below the nisab: no zakat due.","zHint":"Nisab according to Diyanet: 80.18 g of gold. Zakat is due when wealth stays above the nisab for one lunar year. Please enter the current gold price.","gA":"Wudu (ablution)","gN":"Prayer (example: two rak‘ahs)","gNote":"Short summary following Hanafi practice, without recitation texts. For details please ask your imam or consult the Diyanet catechism.","m_imsak":"Ramadan timetable","m_imsak_s":"Customise, print or save as PDF","imA":"Customise","imT":"Table","imTitle":"Heading","imExtra":"Extra line (mosque, family, greeting)","imExtraPh":"e.g. Ramadan Mubarak","imLang":"Language of the sheet","imCols":"Columns","imAll":"All six times","imShort":"Imsak and iftar only","imColor":"Colour","imColors":["Gold","Green","Blue","B/W"],"imDua":"Iftar dua below the table","imMark":"Mark Fridays and Laylat al-Qadr","imPrint":"Print or save as PDF","imPrintS":"Opens the Android print dialog: choose a printer or save as PDF.","imPrev":"Preview","imDay":"Day","fajrEndT":"Fajr is ending soon","fajrEndS":"A reminder before sunrise so the Fajr prayer is not missed. Uses the short tone, never the adhan.","sinceT":"since {t}","fore":"Forenoon","foreS":"no prayer time","npNow":"now","alPrayers":"Which prayers?","alSound":"How should it sound?","soundSubs":["Call to prayer at prayer time","A short tone","Vibration only","Display only, no sound"],"alExtra":"Extra reminders","beforeOn":"{n} minutes before each prayer","beforeOff":"No advance reminder","fajrEndOn":"{n} minutes before sunrise","fajrEndOff":"No reminder before sunrise","alRely":"So nothing gets lost","testShort":"Test","imTheme":"Theme","imThemes":["Classic","Tulip","Rose","Stars","Night","Plain"],"imLogo":"Logo or picture","imLogoS":"For a mosque, association or business, for example as a small advert on the sheet.","imLogoPick":"Choose picture","imLogoNone":"No picture chosen","imLogoSet":"Picture chosen","imPos":["Top, in the header","Bottom, as a banner"],"imFoot":"Banner text at the bottom","imFootPh":"e.g. Name · Address · Phone"});
-Object.assign(T.fr, {"m_hijri":"Calendrier hégirien","m_hijri_s":"Les deux calendriers en un coup d’œil","m_quran":"Coran","m_quran_s":"Toutes les sourates avec traduction, hors ligne","m_dua":"Invocations","m_dua_s":"Dou‘a et rappels tirés des hadiths","m_guide":"Ablutions et prière","m_guide_s":"Petit guide pas à pas","m_fast":"Suivi du jeûne","m_fast_s":"Jours de Ramadan et jours à rattraper","m_zekat":"Calcul de la zakat","m_zekat_s":"Nisab et montant","m_mosque":"Mosquées à proximité","m_mosque_s":"Ouvre l’application de cartes","mosqueQuery":"mosquée","seq":"Tasbih après la prière (33 · 33 · 33)","stat":"30 derniers jours : {p} % · Série : {n} jours","ongoing":"Affichage permanent","ongoingSub":"Prochaine prière avec compte à rebours en notification fixe","ezanFile":"Enregistrement de l’adhan","ezanFajrFile":"Adhan distinct pour Fajr","builtIn":"Intégré","ownFile":"Mon fichier","sameAs":"Comme ci-dessus","choose":"Choisir un fichier","resetBtn":"Réinitialiser","stopEzan":"Arrêter l’adhan","locBtn":"Utiliser ma position","locWait":"Localisation en cours…","locFail":"Position indisponible. Veuillez saisir la ville.","favs":"Mes villes","lookTitle":"Apparence","thDark":"Sombre","thLight":"Clair","accentT":"Couleur d’accent","accents":["Or","Turquoise","Cuivre"],"sizeT":"Taille du texte","sizes":["Petit","Normal","Grand"],"backupT":"Sauvegarde","exportB":"Exporter","importB":"Importer","importPh":"Collez ici le texte de sauvegarde","importDo":"Restaurer","importOk":"Sauvegarde restaurée.","importBad":"Ce texte n’est pas une sauvegarde valide.","backupHint":"L’export contient réglages, suivi et compteurs sous forme de texte. Collez-le sur le nouveau téléphone.","qContinue":"Reprendre la lecture","qMarks":"Signets","qVerses":"{n} versets","qMissing":"Cette version ne contient pas le texte du Coran.","hNote":"Dates hégiriennes selon le calendrier Umm al-Qura ; celui du Diyanet peut différer d’un jour.","fNone":"Aucune date enregistrée pour le prochain Ramadan.","fHead":"Ramadan à partir du {d}","fSum":"Jeûnés : {a} · Manqués : {b}","fLegend":"Toucher : jeûné → manqué → vide","fKaza":"Jours de jeûne à rattraper","iftarT":"Invocation de la rupture du jeûne","iftarM":"Ô Allah, c’est pour Toi que j’ai jeûné, en Toi que je crois, sur Toi que je compte, et c’est avec Ta subsistance que je romps mon jeûne.","zCash":"Espèces et avoirs","zGold":"Or (grammes)","zPrice":"Prix de l’or au gramme","zRecv":"Créances","zGoods":"Marchandises","zDebt":"Dettes","zNisab":"Nisab (80,18 g d’or)","zNet":"Biens soumis à la zakat","zDue":"Zakat (2,5 %)","zBelow":"En dessous du nisab : pas de zakat due.","zHint":"Nisab selon le Diyanet : 80,18 g d’or. La zakat est due lorsque les biens restent au-dessus du nisab pendant une année lunaire. Saisissez le prix actuel de l’or.","gA":"Ablutions (wudu)","gN":"Prière (exemple : deux rak‘a)","gNote":"Résumé selon la pratique hanafite, sans les textes à réciter. Pour les détails, adressez-vous à votre imam.","m_imsak":"Calendrier du Ramadan","m_imsak_s":"Personnaliser, imprimer ou enregistrer en PDF","imA":"Personnaliser","imT":"Tableau","imTitle":"Titre","imExtra":"Ligne supplémentaire (mosquée, famille, vœux)","imExtraPh":"p. ex. Ramadan Moubarak","imLang":"Langue de la feuille","imCols":"Colonnes","imAll":"Les six horaires","imShort":"Imsak et iftar seulement","imColor":"Couleur","imColors":["Or","Vert","Bleu","N/B"],"imDua":"Invocation de l’iftar sous le tableau","imMark":"Marquer les vendredis et la Nuit du Destin","imPrint":"Imprimer ou enregistrer en PDF","imPrintS":"Ouvre la boîte d’impression Android : choisissez une imprimante ou enregistrez en PDF.","imPrev":"Aperçu","imDay":"Jour","fajrEndT":"Fajr se termine bientôt","fajrEndS":"Rappel avant le lever du soleil pour ne pas manquer la prière de Fajr. Avec le signal court, jamais l’adhan.","sinceT":"depuis {t}","fore":"Matinée","foreS":"pas d’heure de prière","npNow":"maintenant","alPrayers":"Pour quelles prières ?","alSound":"Avec quel son ?","soundSubs":["Appel à la prière à l’heure","Un signal court","Vibration seule","Affichage seul, sans son"],"alExtra":"Rappels supplémentaires","beforeOn":"{n} minutes avant chaque prière","beforeOff":"Pas de rappel anticipé","fajrEndOn":"{n} minutes avant le lever du soleil","fajrEndOff":"Pas de rappel avant le lever du soleil","alRely":"Pour ne rien manquer","testShort":"Tester","imTheme":"Modèle","imThemes":["Classique","Tulipe","Rose","Étoiles","Nuit","Sobre"],"imLogo":"Logo ou image","imLogoS":"Pour une mosquée, une association ou un commerce, par exemple comme petite publicité sur la feuille.","imLogoPick":"Choisir une image","imLogoNone":"Aucune image choisie","imLogoSet":"Image choisie","imPos":["En haut, dans l’en-tête","En bas, en bandeau"],"imFoot":"Texte du bandeau en bas","imFootPh":"p. ex. Nom · Adresse · Téléphone"});
-Object.assign(T.bs, {"m_hijri":"Hidžretski kalendar","m_hijri_s":"Oba kalendara na jednom mjestu","m_quran":"Kur’an","m_quran_s":"Sve sure s prijevodom, bez interneta","m_dua":"Dove","m_dua_s":"Dove i zikr iz predaja","m_guide":"Abdest i namaz","m_guide_s":"Kratak vodič korak po korak","m_fast":"Praćenje posta","m_fast_s":"Ramazanski dani i napaštanje","m_zekat":"Računanje zekata","m_zekat_s":"Nisab i iznos","m_mosque":"Džamije u blizini","m_mosque_s":"Otvara aplikaciju s kartama","mosqueQuery":"džamija","seq":"Tespih nakon namaza (33 · 33 · 33)","stat":"Zadnjih 30 dana: {p} % · Niz: {n} dana","ongoing":"Stalni prikaz","ongoingSub":"Sljedeći namaz s odbrojavanjem kao stalno obavještenje","ezanFile":"Snimak ezana","ezanFajrFile":"Poseban ezan za sabah","builtIn":"Ugrađeni","ownFile":"Moja datoteka","sameAs":"Kao gore","choose":"Odaberi datoteku","resetBtn":"Poništi","stopEzan":"Zaustavi ezan","locBtn":"Koristi moju lokaciju","locWait":"Određivanje lokacije…","locFail":"Lokacija nije dostupna. Unesite grad.","favs":"Moji gradovi","lookTitle":"Izgled","thDark":"Tamno","thLight":"Svijetlo","accentT":"Boja isticanja","accents":["Zlatna","Tirkizna","Bakarna"],"sizeT":"Veličina teksta","sizes":["Mala","Normalna","Velika"],"backupT":"Sigurnosna kopija","exportB":"Izvezi","importB":"Uvezi","importPh":"Ovdje zalijepite tekst kopije","importDo":"Učitaj","importOk":"Kopija je učitana.","importBad":"Ovaj tekst nije ispravna kopija.","backupHint":"Izvoz sadrži postavke, praćenje i brojače kao tekst. Zalijepite ga na novom telefonu.","qContinue":"Nastavi čitanje","qMarks":"Oznake","qVerses":"{n} ajeta","qMissing":"Ova verzija ne sadrži tekst Kur’ana.","hNote":"Hidžretski datumi prema kalendaru Ummu-l-Kura; kalendar Diyaneta može odstupati jedan dan.","fNone":"Za sljedeći ramazan još nema datuma.","fHead":"Ramazan od {d}","fSum":"Ispošteno: {a} · Propušteno: {b}","fLegend":"Dodir: ispošteno → propušteno → prazno","fKaza":"Dani posta za napaštanje","iftarT":"Dova pri iftaru","iftarM":"Allahu, radi Tebe sam postio, u Tebe vjerujem, na Tebe se oslanjam i Tvojom opskrbom se iftarim.","zCash":"Gotovina i računi","zGold":"Zlato (grami)","zPrice":"Cijena zlata po gramu","zRecv":"Potraživanja","zGoods":"Trgovačka roba","zDebt":"Dugovi","zNisab":"Nisab (80,18 g zlata)","zNet":"Imetak na koji se daje zekat","zDue":"Zekat (2,5 %)","zBelow":"Ispod nisaba: zekat nije obavezan.","zHint":"Nisab prema Diyanetu: 80,18 g zlata. Zekat je obavezan kada imetak godinu dana ostane iznad nisaba. Unesite trenutnu cijenu zlata.","gA":"Abdest","gN":"Namaz (primjer: dva rekata)","gNote":"Kratak pregled prema hanefijskoj praksi, bez tekstova koji se uče. Za pojedinosti pitajte imama.","m_imsak":"Ramazanska vaktija","m_imsak_s":"Prilagodi, odštampaj ili sačuvaj kao PDF","imA":"Prilagodi","imT":"Tabela","imTitle":"Naslov","imExtra":"Dodatni red (džamija, porodica, čestitka)","imExtraPh":"npr. Ramazan šerif mubarek olsun","imLang":"Jezik lista","imCols":"Kolone","imAll":"Svih šest vremena","imShort":"Samo zora i iftar","imColor":"Boja","imColors":["Zlatna","Zelena","Plava","C/B"],"imDua":"Dova pri iftaru ispod tabele","imMark":"Označi petke i Lejletul-kadr","imPrint":"Štampaj ili sačuvaj kao PDF","imPrintS":"Otvara Android dijalog za štampu: odaberite štampač ili sačuvajte kao PDF.","imPrev":"Pregled","imDay":"Dan","fajrEndT":"Sabah uskoro ističe","fajrEndS":"Podsjetnik prije izlaska sunca da se sabah-namaz ne propusti. Stiže s kratkim tonom, nikad s ezanom.","sinceT":"od {t}","fore":"Prijepodne","foreS":"nije namasko vrijeme","npNow":"sada","alPrayers":"Za koje namaze?","alSound":"Kako da zvuči?","soundSubs":["Ezan u vrijeme namaza","Kratak ton","Samo vibracija","Samo prikaz, bez zvuka"],"alExtra":"Dodatni podsjetnici","beforeOn":"{n} minuta prije svakog namaza","beforeOff":"Bez ranijeg podsjetnika","fajrEndOn":"{n} minuta prije izlaska sunca","fajrEndOff":"Bez podsjetnika prije izlaska sunca","alRely":"Da ništa ne promakne","testShort":"Isprobaj","imTheme":"Tema","imThemes":["Klasično","Lala","Ruža","Zvijezde","Noć","Jednostavno"],"imLogo":"Logo ili slika","imLogoS":"Za džamiju, udruženje ili firmu, na primjer kao mala reklama na listu.","imLogoPick":"Odaberi sliku","imLogoNone":"Slika nije odabrana","imLogoSet":"Slika je odabrana","imPos":["Gore, u zaglavlju","Dolje, kao traka"],"imFoot":"Tekst u traci dolje","imFootPh":"npr. Naziv · Adresa · Telefon"});
+Object.assign(T.tr, {"m_hijri":"Hicrî takvim","m_hijri_s":"İki takvim bir arada","m_quran":"Kur’an","m_quran_s":"Bütün sureler ve meali, çevrimdışı","m_dua":"Dualar","m_dua_s":"Hadislerden dua ve zikirler","m_guide":"Abdest ve namaz","m_guide_s":"Adım adım kısa rehber","m_fast":"Oruç takibi","m_fast_s":"Ramazan günleri ve kaza oruçları","m_zekat":"Zekât hesaplama","m_zekat_s":"Nisap ve tutar","m_mosque":"Yakındaki camiler","m_mosque_s":"Harita uygulamasını açar","mosqueQuery":"cami","seq":"Namaz sonrası tesbihat (33 · 33 · 33)","stat":"Son 30 gün: %{p} · Seri: {n} gün","ongoing":"Sürekli bildirim","ongoingSub":"Sıradaki vakit ve geri sayım sabit bildirimde","ezanFile":"Ezan kaydı","ezanFajrFile":"Sabah için ayrı ezan","builtIn":"Hazır kayıt","ownFile":"Kendi dosyam","sameAs":"Üstteki gibi","choose":"Dosya seç","resetBtn":"Sıfırla","stopEzan":"Ezanı durdur","locBtn":"Konumumu kullan","locWait":"Konum alınıyor…","locFail":"Konum alınamadı. Lütfen şehri yazın.","favs":"Şehirlerim","lookTitle":"Görünüm","thDark":"Koyu","thLight":"Açık","accentT":"Vurgu rengi","accents":["Altın","Turkuaz","Bakır"],"sizeT":"Yazı boyutu","sizes":["Küçük","Normal","Büyük"],"backupT":"Yedekleme","exportB":"Dışa aktar","importB":"İçe aktar","importPh":"Yedek metnini buraya yapıştırın","importDo":"Yükle","importOk":"Yedek yüklendi.","importBad":"Bu metin geçerli bir yedek değil.","backupHint":"Dışa aktarma; ayarları, takibi ve sayaçları metin olarak verir. Yeni telefonda yapıştırıp yükleyin.","qContinue":"Kaldığım yer","qMarks":"Yer imleri","qVerses":"{n} ayet","qMissing":"Bu sürümde Kur’an metni yok.","hNote":"Hicrî tarihler Ümmü’l-Kurâ takvimine göredir; Diyanet takvimi bir gün farklı olabilir.","fNone":"Gelecek Ramazan için tarih henüz yok.","fHead":"Ramazan başlangıcı: {d}","fSum":"Tutulan: {a} · Tutulamayan: {b}","fLegend":"Dokun: tutuldu → tutulamadı → boş","fKaza":"Kaza oruçları","iftarT":"İftar duası","iftarM":"Allah’ım! Senin rızan için oruç tuttum, sana inandım, sana güvendim ve senin rızkınla orucumu açtım.","zCash":"Nakit ve hesaplar","zGold":"Altın (gram)","zPrice":"Altının gram fiyatı","zRecv":"Alacaklar","zGoods":"Ticaret malları","zDebt":"Borçlar","zNisab":"Nisap (80,18 g altın)","zNet":"Zekâta tabi mal","zDue":"Zekât (%2,5)","zBelow":"Nisabın altında: zekât gerekmez.","zHint":"Diyanet’e göre nisap 80,18 g altındır. Mal bir kamerî yıl boyunca nisabın üzerinde kalırsa zekât gerekir. Güncel altın fiyatını girin.","gA":"Abdest","gN":"Namaz (örnek: iki rekât)","gNote":"Hanefî uygulamasına göre kısa özet; okunacak metinler yer almaz. Ayrıntılar için imamınıza veya Diyanet İlmihali’ne başvurun.","m_imsak":"Ramazan imsakiyesi","m_imsak_s":"Düzenle, yazdır veya PDF olarak kaydet","imA":"Düzenle","imT":"Tablo","imTitle":"Başlık","imExtra":"Ek satır (cami, aile, tebrik)","imExtraPh":"ör. Hayırlı Ramazanlar","imLang":"Sayfanın dili","imCols":"Sütunlar","imAll":"Altı vaktin hepsi","imShort":"Yalnız imsak ve iftar","imColor":"Renk","imColors":["Altın","Yeşil","Mavi","S/B"],"imDua":"Tablonun altında iftar duası","imMark":"Cumaları ve Kadir Gecesi’ni işaretle","imPrint":"Yazdır veya PDF olarak kaydet","imPrintS":"Android yazdırma penceresini açar: yazıcı seçin veya PDF olarak kaydedin.","imPrev":"Önizleme","imDay":"Gün","fajrEndT":"Sabah namazı vakti çıkıyor","fajrEndS":"Sabah namazını kaçırmamak için güneş doğmadan önce hatırlatır. Ezanla değil, kısa sesle gelir.","sinceT":"giriş {t}","fore":"Kuşluk","foreS":"farz vakti değil","npNow":"şimdi","alPrayers":"Hangi vakitler?","alSound":"Nasıl haber versin?","soundSubs":["Vakit girince ezan okunur","Kısa bir ses","Yalnız titreşim","Yalnız bildirim, ses yok"],"alExtra":"Ek hatırlatmalar","beforeOn":"Her vakitten {n} dakika önce","beforeOff":"Önceden hatırlatma yok","fajrEndOn":"Güneş doğmadan {n} dakika önce","fajrEndOff":"Güneşten önce hatırlatma yok","alRely":"Hatırlatmalar kaçmasın","testShort":"Dene","imTheme":"Tema","imThemes":["Klasik","Lale","Gül","Yıldız","Gece","Sade"],"imLogo":"Logo veya resim","imLogoS":"Cami, dernek veya işletme için; sayfada küçük bir tanıtım olarak.","imLogoPick":"Resim seç","imLogoNone":"Resim seçilmedi","imLogoSet":"Resim seçildi","imPos":["Üstte, başlıkta","Altta, şerit olarak"],"imFoot":"Alt şerit yazısı","imFootPh":"ör. Ad · Adres · Telefon","hg1":"Vakitler ve takvim","hg2":"Kur’an ve bilgi","hg3":"Günlük yardımcılar","hg4":"Uygulama","stLoc":"Konum ve hesaplama","stNotif":"Bildirimler","adjNone":"Düzeltme yok","adjSome":"Ayarlandı","themeT":"Görünüm","sndStd":"Varsayılan ses","sndSame":"Varsayılan gibi","sndSys":"Sistem sesi","sndG1":"Ezan","sndG2":"Nidalar ve tilavet","sndG3":"Kısa sesler","sndG4":"Sessiz","sndPick":"{n} için ses","sndNote":"Her vaktin kendi sesi olabilir: vakte dokunmanız yeterli. Nidalar ve tilavet yalnız vakit girince çalar, önceden hatırlatmada kısa ses kullanılır.","sndCredits":"Sesler ve nidalar","sndOwn":"kendi dosyam","zRes":"Verilecek zekât","zNoPrice":"Nisabı kontrol edebilmek için altın fiyatını girin.","zOver":"Mal nisabın üzerinde.","zHave":"Sahip olduklarınız","zOwe":"Düşülecekler","zGoldT":"Altın","gTabA":"Abdest","gTabN":"Namaz","play":"Dinle","stop":"Durdur","zAll":"Bütün alanları temizle"});
+Object.assign(T.de, {"m_hijri":"Hijri-Kalender","m_hijri_s":"Beide Kalender im Monatsblick","m_quran":"Koran","m_quran_s":"Alle Suren mit Übersetzung, offline","m_dua":"Bittgebete","m_dua_s":"Dua und Gedenken aus Überlieferungen","m_guide":"Abdest und Gebet","m_guide_s":"Kurzanleitung Schritt für Schritt","m_fast":"Fasten-Tracker","m_fast_s":"Ramadan-Tage und nachzuholende Tage","m_zekat":"Zekat-Rechner","m_zekat_s":"Nisab und Betrag berechnen","m_mosque":"Moscheen in der Nähe","m_mosque_s":"Öffnet die Karten-App","mosqueQuery":"Moschee","seq":"Tesbihat nach dem Gebet (33 · 33 · 33)","stat":"Letzte 30 Tage: {p} % · Serie: {n} Tage","ongoing":"Dauer-Anzeige","ongoingSub":"Nächstes Gebet mit Countdown als feste Benachrichtigung","ezanFile":"Ezan-Aufnahme","ezanFajrFile":"Eigener Ezan für Fajr","builtIn":"Eingebaut","ownFile":"Eigene Datei","sameAs":"Wie oben","choose":"Datei wählen","resetBtn":"Zurücksetzen","stopEzan":"Ezan stoppen","locBtn":"Meinen Standort verwenden","locWait":"Standort wird bestimmt …","locFail":"Standort nicht verfügbar. Bitte die Stadt eintippen.","favs":"Meine Städte","lookTitle":"Darstellung","thDark":"Dunkel","thLight":"Hell","accentT":"Akzentfarbe","accents":["Gold","Türkis","Kupfer"],"sizeT":"Schriftgröße","sizes":["Klein","Normal","Groß"],"backupT":"Sicherung","exportB":"Exportieren","importB":"Importieren","importPh":"Gesicherten Text hier einfügen","importDo":"Einlesen","importOk":"Sicherung eingelesen.","importBad":"Der Text ist keine gültige Sicherung.","backupHint":"Der Export enthält Einstellungen, Tracker und Zähler als Text. Auf dem neuen Handy einfügen und einlesen.","qContinue":"Weiterlesen","qMarks":"Lesezeichen","qVerses":"{n} Verse","qMissing":"Die Korantexte sind in dieser Version nicht enthalten.","hNote":"Hijri-Daten nach dem Umm-al-Qura-Kalender; der Diyanet-Kalender kann um einen Tag abweichen.","fNone":"Für den nächsten Ramadan sind noch keine Termine hinterlegt.","fHead":"Ramadan ab {d}","fSum":"Gefastet: {a} · Versäumt: {b}","fLegend":"Tippen: gefastet → versäumt → leer","fKaza":"Nachzuholende Fastentage","iftarT":"Dua zum Fastenbrechen","iftarM":"O Allah, für Dich habe ich gefastet, an Dich glaube ich, auf Dich vertraue ich und mit Deiner Versorgung breche ich mein Fasten.","zCash":"Bargeld und Guthaben","zGold":"Gold (Gramm)","zPrice":"Goldpreis pro Gramm","zRecv":"Forderungen","zGoods":"Handelswaren","zDebt":"Schulden","zNisab":"Nisab (80,18 g Gold)","zNet":"Zekat-pflichtiges Vermögen","zDue":"Zekat (2,5 %)","zBelow":"Unter dem Nisab: kein Zekat fällig.","zHint":"Nisab nach Diyanet: 80,18 g Gold. Zekat wird fällig, wenn das Vermögen ein Mondjahr lang über dem Nisab liegt. Bitte den aktuellen Goldpreis eintragen.","gA":"Abdest (Gebetswaschung)","gN":"Gebet (Beispiel: zwei Rekat)","gNote":"Kurzfassung nach hanafitischer Praxis ohne Rezitationstexte. Für Einzelheiten bitte beim Imam oder im İlmihal des Diyanet nachsehen.","m_imsak":"Ramadan-İmsakiye","m_imsak_s":"Anpassen, drucken oder als PDF speichern","imA":"Anpassen","imT":"Tabelle","imTitle":"Überschrift","imExtra":"Zusatzzeile (Moschee, Familie, Gruß)","imExtraPh":"z. B. Hayırlı Ramazanlar","imLang":"Sprache des Blattes","imCols":"Spalten","imAll":"Alle sechs Zeiten","imShort":"Nur İmsak und İftar","imColor":"Farbe","imColors":["Gold","Grün","Blau","S/W"],"imDua":"İftar-Dua unter der Tabelle","imMark":"Freitage und Kadir-Nacht markieren","imPrint":"Drucken oder als PDF speichern","imPrintS":"Öffnet den Android-Druckdialog: Drucker wählen oder als PDF speichern.","imPrev":"Vorschau","imDay":"Tag","fajrEndT":"Fajr endet bald","fajrEndS":"Erinnerung vor dem Sonnenaufgang, damit das Fajr-Gebet nicht verpasst wird. Kommt mit dem kurzen Ton, nie mit Ezan.","sinceT":"seit {t} Uhr","fore":"Vormittag","foreS":"keine Gebetszeit","npNow":"jetzt","alPrayers":"Für welche Gebete?","alSound":"Wie soll es klingen?","soundSubs":["Gebetsruf zur Gebetszeit","Kurzer Ton","Nur Vibration","Nur Anzeige, kein Ton"],"alExtra":"Zusätzlich erinnern","beforeOn":"{n} Minuten vor jedem Gebet","beforeOff":"Keine Vorab-Erinnerung","fajrEndOn":"{n} Minuten vor Sonnenaufgang","fajrEndOff":"Keine Erinnerung vor Sonnenaufgang","alRely":"Damit nichts verloren geht","testShort":"Testen","imTheme":"Vorlage","imThemes":["Klassisch","Tulpe","Rose","Sterne","Nacht","Schlicht"],"imLogo":"Logo oder Bild","imLogoS":"Für Moschee, Verein oder Geschäft, zum Beispiel als kleine Werbung auf dem Blatt.","imLogoPick":"Bild wählen","imLogoNone":"Kein Bild gewählt","imLogoSet":"Bild gewählt","imPos":["Oben im Kopf","Unten als Banner"],"imFoot":"Text im Banner unten","imFootPh":"z. B. Name · Adresse · Telefon","hg1":"Zeiten und Kalender","hg2":"Koran und Wissen","hg3":"Begleiter im Alltag","hg4":"App","stLoc":"Ort und Berechnung","stNotif":"Mitteilungen","adjNone":"Keine Korrektur","adjSome":"Angepasst","themeT":"Design","sndStd":"Standard-Ton","sndSame":"Wie Standard","sndSys":"Systemton","sndG1":"Gebetsruf","sndG2":"Rufe und Rezitation","sndG3":"Kurze Töne","sndG4":"Ohne Ton","sndPick":"Ton für {n}","sndNote":"Jedes Gebet kann einen eigenen Ton haben: einfach auf das Gebet tippen. Rufe und Rezitationen erklingen nur zur Gebetszeit, vorab kommt ein kurzer Ton.","sndCredits":"Töne und Rufe","sndOwn":"eigene Datei","zRes":"Zu zahlender Zekat","zNoPrice":"Goldpreis eintragen, damit der Nisab geprüft werden kann.","zOver":"Vermögen liegt über dem Nisab.","zHave":"Was du besitzt","zOwe":"Was abgeht","zGoldT":"Gold","gTabA":"Abdest","gTabN":"Gebet","play":"Anhören","stop":"Stoppen","zAll":"Alle Felder leeren"});
+Object.assign(T.en, {"m_hijri":"Hijri calendar","m_hijri_s":"Both calendars at a glance","m_quran":"Qur’an","m_quran_s":"All surahs with translation, offline","m_dua":"Supplications","m_dua_s":"Dua and remembrance from narrations","m_guide":"Wudu and prayer","m_guide_s":"Short step-by-step guide","m_fast":"Fasting tracker","m_fast_s":"Ramadan days and days to make up","m_zekat":"Zakat calculator","m_zekat_s":"Nisab and amount","m_mosque":"Mosques nearby","m_mosque_s":"Opens your maps app","mosqueQuery":"mosque","seq":"Tasbih after prayer (33 · 33 · 33)","stat":"Last 30 days: {p}% · Streak: {n} days","ongoing":"Permanent display","ongoingSub":"Next prayer with countdown as a fixed notification","ezanFile":"Adhan recording","ezanFajrFile":"Separate adhan for Fajr","builtIn":"Built-in","ownFile":"My file","sameAs":"Same as above","choose":"Choose file","resetBtn":"Reset","stopEzan":"Stop adhan","locBtn":"Use my location","locWait":"Finding your location…","locFail":"Location not available. Please type the city.","favs":"My cities","lookTitle":"Appearance","thDark":"Dark","thLight":"Light","accentT":"Accent colour","accents":["Gold","Teal","Copper"],"sizeT":"Text size","sizes":["Small","Normal","Large"],"backupT":"Backup","exportB":"Export","importB":"Import","importPh":"Paste the backup text here","importDo":"Restore","importOk":"Backup restored.","importBad":"This text is not a valid backup.","backupHint":"The export contains settings, tracker and counters as text. Paste and restore it on the new phone.","qContinue":"Continue reading","qMarks":"Bookmarks","qVerses":"{n} verses","qMissing":"This version does not include the Qur’an text.","hNote":"Hijri dates follow the Umm al-Qura calendar; the Diyanet calendar can differ by one day.","fNone":"No dates are stored yet for the next Ramadan.","fHead":"Ramadan from {d}","fSum":"Fasted: {a} · Missed: {b}","fLegend":"Tap: fasted → missed → empty","fKaza":"Fasts to make up","iftarT":"Dua for breaking the fast","iftarM":"O Allah, for You I have fasted, in You I believe, on You I rely, and with Your provision I break my fast.","zCash":"Cash and balances","zGold":"Gold (grams)","zPrice":"Gold price per gram","zRecv":"Receivables","zGoods":"Trade goods","zDebt":"Debts","zNisab":"Nisab (80.18 g gold)","zNet":"Wealth subject to zakat","zDue":"Zakat (2.5%)","zBelow":"Below the nisab: no zakat due.","zHint":"Nisab according to Diyanet: 80.18 g of gold. Zakat is due when wealth stays above the nisab for one lunar year. Please enter the current gold price.","gA":"Wudu (ablution)","gN":"Prayer (example: two rak‘ahs)","gNote":"Short summary following Hanafi practice, without recitation texts. For details please ask your imam or consult the Diyanet catechism.","m_imsak":"Ramadan timetable","m_imsak_s":"Customise, print or save as PDF","imA":"Customise","imT":"Table","imTitle":"Heading","imExtra":"Extra line (mosque, family, greeting)","imExtraPh":"e.g. Ramadan Mubarak","imLang":"Language of the sheet","imCols":"Columns","imAll":"All six times","imShort":"Imsak and iftar only","imColor":"Colour","imColors":["Gold","Green","Blue","B/W"],"imDua":"Iftar dua below the table","imMark":"Mark Fridays and Laylat al-Qadr","imPrint":"Print or save as PDF","imPrintS":"Opens the Android print dialog: choose a printer or save as PDF.","imPrev":"Preview","imDay":"Day","fajrEndT":"Fajr is ending soon","fajrEndS":"A reminder before sunrise so the Fajr prayer is not missed. Uses the short tone, never the adhan.","sinceT":"since {t}","fore":"Forenoon","foreS":"no prayer time","npNow":"now","alPrayers":"Which prayers?","alSound":"How should it sound?","soundSubs":["Call to prayer at prayer time","A short tone","Vibration only","Display only, no sound"],"alExtra":"Extra reminders","beforeOn":"{n} minutes before each prayer","beforeOff":"No advance reminder","fajrEndOn":"{n} minutes before sunrise","fajrEndOff":"No reminder before sunrise","alRely":"So nothing gets lost","testShort":"Test","imTheme":"Theme","imThemes":["Classic","Tulip","Rose","Stars","Night","Plain"],"imLogo":"Logo or picture","imLogoS":"For a mosque, association or business, for example as a small advert on the sheet.","imLogoPick":"Choose picture","imLogoNone":"No picture chosen","imLogoSet":"Picture chosen","imPos":["Top, in the header","Bottom, as a banner"],"imFoot":"Banner text at the bottom","imFootPh":"e.g. Name · Address · Phone","hg1":"Times and calendar","hg2":"Qur’an and knowledge","hg3":"Everyday companions","hg4":"App","stLoc":"Location and calculation","stNotif":"Notifications","adjNone":"No adjustment","adjSome":"Adjusted","themeT":"Design","sndStd":"Default sound","sndSame":"Same as default","sndSys":"System tone","sndG1":"Call to prayer","sndG2":"Calls and recitation","sndG3":"Short tones","sndG4":"No sound","sndPick":"Sound for {n}","sndNote":"Each prayer can have its own sound: just tap the prayer. Calls and recitations play only at prayer time; the advance reminder uses a short tone.","sndCredits":"Sounds and calls","sndOwn":"my file","zRes":"Zakat to pay","zNoPrice":"Enter the gold price so the nisab can be checked.","zOver":"Wealth is above the nisab.","zHave":"What you own","zOwe":"What is deducted","zGoldT":"Gold","gTabA":"Wudu","gTabN":"Prayer","play":"Listen","stop":"Stop","zAll":"Clear all fields"});
+Object.assign(T.fr, {"m_hijri":"Calendrier hégirien","m_hijri_s":"Les deux calendriers en un coup d’œil","m_quran":"Coran","m_quran_s":"Toutes les sourates avec traduction, hors ligne","m_dua":"Invocations","m_dua_s":"Dou‘a et rappels tirés des hadiths","m_guide":"Ablutions et prière","m_guide_s":"Petit guide pas à pas","m_fast":"Suivi du jeûne","m_fast_s":"Jours de Ramadan et jours à rattraper","m_zekat":"Calcul de la zakat","m_zekat_s":"Nisab et montant","m_mosque":"Mosquées à proximité","m_mosque_s":"Ouvre l’application de cartes","mosqueQuery":"mosquée","seq":"Tasbih après la prière (33 · 33 · 33)","stat":"30 derniers jours : {p} % · Série : {n} jours","ongoing":"Affichage permanent","ongoingSub":"Prochaine prière avec compte à rebours en notification fixe","ezanFile":"Enregistrement de l’adhan","ezanFajrFile":"Adhan distinct pour Fajr","builtIn":"Intégré","ownFile":"Mon fichier","sameAs":"Comme ci-dessus","choose":"Choisir un fichier","resetBtn":"Réinitialiser","stopEzan":"Arrêter l’adhan","locBtn":"Utiliser ma position","locWait":"Localisation en cours…","locFail":"Position indisponible. Veuillez saisir la ville.","favs":"Mes villes","lookTitle":"Apparence","thDark":"Sombre","thLight":"Clair","accentT":"Couleur d’accent","accents":["Or","Turquoise","Cuivre"],"sizeT":"Taille du texte","sizes":["Petit","Normal","Grand"],"backupT":"Sauvegarde","exportB":"Exporter","importB":"Importer","importPh":"Collez ici le texte de sauvegarde","importDo":"Restaurer","importOk":"Sauvegarde restaurée.","importBad":"Ce texte n’est pas une sauvegarde valide.","backupHint":"L’export contient réglages, suivi et compteurs sous forme de texte. Collez-le sur le nouveau téléphone.","qContinue":"Reprendre la lecture","qMarks":"Signets","qVerses":"{n} versets","qMissing":"Cette version ne contient pas le texte du Coran.","hNote":"Dates hégiriennes selon le calendrier Umm al-Qura ; celui du Diyanet peut différer d’un jour.","fNone":"Aucune date enregistrée pour le prochain Ramadan.","fHead":"Ramadan à partir du {d}","fSum":"Jeûnés : {a} · Manqués : {b}","fLegend":"Toucher : jeûné → manqué → vide","fKaza":"Jours de jeûne à rattraper","iftarT":"Invocation de la rupture du jeûne","iftarM":"Ô Allah, c’est pour Toi que j’ai jeûné, en Toi que je crois, sur Toi que je compte, et c’est avec Ta subsistance que je romps mon jeûne.","zCash":"Espèces et avoirs","zGold":"Or (grammes)","zPrice":"Prix de l’or au gramme","zRecv":"Créances","zGoods":"Marchandises","zDebt":"Dettes","zNisab":"Nisab (80,18 g d’or)","zNet":"Biens soumis à la zakat","zDue":"Zakat (2,5 %)","zBelow":"En dessous du nisab : pas de zakat due.","zHint":"Nisab selon le Diyanet : 80,18 g d’or. La zakat est due lorsque les biens restent au-dessus du nisab pendant une année lunaire. Saisissez le prix actuel de l’or.","gA":"Ablutions (wudu)","gN":"Prière (exemple : deux rak‘a)","gNote":"Résumé selon la pratique hanafite, sans les textes à réciter. Pour les détails, adressez-vous à votre imam.","m_imsak":"Calendrier du Ramadan","m_imsak_s":"Personnaliser, imprimer ou enregistrer en PDF","imA":"Personnaliser","imT":"Tableau","imTitle":"Titre","imExtra":"Ligne supplémentaire (mosquée, famille, vœux)","imExtraPh":"p. ex. Ramadan Moubarak","imLang":"Langue de la feuille","imCols":"Colonnes","imAll":"Les six horaires","imShort":"Imsak et iftar seulement","imColor":"Couleur","imColors":["Or","Vert","Bleu","N/B"],"imDua":"Invocation de l’iftar sous le tableau","imMark":"Marquer les vendredis et la Nuit du Destin","imPrint":"Imprimer ou enregistrer en PDF","imPrintS":"Ouvre la boîte d’impression Android : choisissez une imprimante ou enregistrez en PDF.","imPrev":"Aperçu","imDay":"Jour","fajrEndT":"Fajr se termine bientôt","fajrEndS":"Rappel avant le lever du soleil pour ne pas manquer la prière de Fajr. Avec le signal court, jamais l’adhan.","sinceT":"depuis {t}","fore":"Matinée","foreS":"pas d’heure de prière","npNow":"maintenant","alPrayers":"Pour quelles prières ?","alSound":"Avec quel son ?","soundSubs":["Appel à la prière à l’heure","Un signal court","Vibration seule","Affichage seul, sans son"],"alExtra":"Rappels supplémentaires","beforeOn":"{n} minutes avant chaque prière","beforeOff":"Pas de rappel anticipé","fajrEndOn":"{n} minutes avant le lever du soleil","fajrEndOff":"Pas de rappel avant le lever du soleil","alRely":"Pour ne rien manquer","testShort":"Tester","imTheme":"Modèle","imThemes":["Classique","Tulipe","Rose","Étoiles","Nuit","Sobre"],"imLogo":"Logo ou image","imLogoS":"Pour une mosquée, une association ou un commerce, par exemple comme petite publicité sur la feuille.","imLogoPick":"Choisir une image","imLogoNone":"Aucune image choisie","imLogoSet":"Image choisie","imPos":["En haut, dans l’en-tête","En bas, en bandeau"],"imFoot":"Texte du bandeau en bas","imFootPh":"p. ex. Nom · Adresse · Téléphone","hg1":"Horaires et calendrier","hg2":"Coran et savoir","hg3":"Compagnons du quotidien","hg4":"Application","stLoc":"Lieu et calcul","stNotif":"Notifications","adjNone":"Aucune correction","adjSome":"Ajusté","themeT":"Thème","sndStd":"Son par défaut","sndSame":"Comme par défaut","sndSys":"Son du système","sndG1":"Appel à la prière","sndG2":"Appels et récitation","sndG3":"Sons courts","sndG4":"Sans son","sndPick":"Son pour {n}","sndNote":"Chaque prière peut avoir son propre son : touchez simplement la prière. Les appels et récitations ne retentissent qu’à l’heure de la prière ; le rappel anticipé utilise un son court.","sndCredits":"Sons et appels","sndOwn":"mon fichier","zRes":"Zakat à verser","zNoPrice":"Saisissez le prix de l’or pour vérifier le nisab.","zOver":"Les biens dépassent le nisab.","zHave":"Ce que vous possédez","zOwe":"Ce qui est déduit","zGoldT":"Or","gTabA":"Ablutions","gTabN":"Prière","play":"Écouter","stop":"Arrêter","zAll":"Vider tous les champs"});
+Object.assign(T.bs, {"m_hijri":"Hidžretski kalendar","m_hijri_s":"Oba kalendara na jednom mjestu","m_quran":"Kur’an","m_quran_s":"Sve sure s prijevodom, bez interneta","m_dua":"Dove","m_dua_s":"Dove i zikr iz predaja","m_guide":"Abdest i namaz","m_guide_s":"Kratak vodič korak po korak","m_fast":"Praćenje posta","m_fast_s":"Ramazanski dani i napaštanje","m_zekat":"Računanje zekata","m_zekat_s":"Nisab i iznos","m_mosque":"Džamije u blizini","m_mosque_s":"Otvara aplikaciju s kartama","mosqueQuery":"džamija","seq":"Tespih nakon namaza (33 · 33 · 33)","stat":"Zadnjih 30 dana: {p} % · Niz: {n} dana","ongoing":"Stalni prikaz","ongoingSub":"Sljedeći namaz s odbrojavanjem kao stalno obavještenje","ezanFile":"Snimak ezana","ezanFajrFile":"Poseban ezan za sabah","builtIn":"Ugrađeni","ownFile":"Moja datoteka","sameAs":"Kao gore","choose":"Odaberi datoteku","resetBtn":"Poništi","stopEzan":"Zaustavi ezan","locBtn":"Koristi moju lokaciju","locWait":"Određivanje lokacije…","locFail":"Lokacija nije dostupna. Unesite grad.","favs":"Moji gradovi","lookTitle":"Izgled","thDark":"Tamno","thLight":"Svijetlo","accentT":"Boja isticanja","accents":["Zlatna","Tirkizna","Bakarna"],"sizeT":"Veličina teksta","sizes":["Mala","Normalna","Velika"],"backupT":"Sigurnosna kopija","exportB":"Izvezi","importB":"Uvezi","importPh":"Ovdje zalijepite tekst kopije","importDo":"Učitaj","importOk":"Kopija je učitana.","importBad":"Ovaj tekst nije ispravna kopija.","backupHint":"Izvoz sadrži postavke, praćenje i brojače kao tekst. Zalijepite ga na novom telefonu.","qContinue":"Nastavi čitanje","qMarks":"Oznake","qVerses":"{n} ajeta","qMissing":"Ova verzija ne sadrži tekst Kur’ana.","hNote":"Hidžretski datumi prema kalendaru Ummu-l-Kura; kalendar Diyaneta može odstupati jedan dan.","fNone":"Za sljedeći ramazan još nema datuma.","fHead":"Ramazan od {d}","fSum":"Ispošteno: {a} · Propušteno: {b}","fLegend":"Dodir: ispošteno → propušteno → prazno","fKaza":"Dani posta za napaštanje","iftarT":"Dova pri iftaru","iftarM":"Allahu, radi Tebe sam postio, u Tebe vjerujem, na Tebe se oslanjam i Tvojom opskrbom se iftarim.","zCash":"Gotovina i računi","zGold":"Zlato (grami)","zPrice":"Cijena zlata po gramu","zRecv":"Potraživanja","zGoods":"Trgovačka roba","zDebt":"Dugovi","zNisab":"Nisab (80,18 g zlata)","zNet":"Imetak na koji se daje zekat","zDue":"Zekat (2,5 %)","zBelow":"Ispod nisaba: zekat nije obavezan.","zHint":"Nisab prema Diyanetu: 80,18 g zlata. Zekat je obavezan kada imetak godinu dana ostane iznad nisaba. Unesite trenutnu cijenu zlata.","gA":"Abdest","gN":"Namaz (primjer: dva rekata)","gNote":"Kratak pregled prema hanefijskoj praksi, bez tekstova koji se uče. Za pojedinosti pitajte imama.","m_imsak":"Ramazanska vaktija","m_imsak_s":"Prilagodi, odštampaj ili sačuvaj kao PDF","imA":"Prilagodi","imT":"Tabela","imTitle":"Naslov","imExtra":"Dodatni red (džamija, porodica, čestitka)","imExtraPh":"npr. Ramazan šerif mubarek olsun","imLang":"Jezik lista","imCols":"Kolone","imAll":"Svih šest vremena","imShort":"Samo zora i iftar","imColor":"Boja","imColors":["Zlatna","Zelena","Plava","C/B"],"imDua":"Dova pri iftaru ispod tabele","imMark":"Označi petke i Lejletul-kadr","imPrint":"Štampaj ili sačuvaj kao PDF","imPrintS":"Otvara Android dijalog za štampu: odaberite štampač ili sačuvajte kao PDF.","imPrev":"Pregled","imDay":"Dan","fajrEndT":"Sabah uskoro ističe","fajrEndS":"Podsjetnik prije izlaska sunca da se sabah-namaz ne propusti. Stiže s kratkim tonom, nikad s ezanom.","sinceT":"od {t}","fore":"Prijepodne","foreS":"nije namasko vrijeme","npNow":"sada","alPrayers":"Za koje namaze?","alSound":"Kako da zvuči?","soundSubs":["Ezan u vrijeme namaza","Kratak ton","Samo vibracija","Samo prikaz, bez zvuka"],"alExtra":"Dodatni podsjetnici","beforeOn":"{n} minuta prije svakog namaza","beforeOff":"Bez ranijeg podsjetnika","fajrEndOn":"{n} minuta prije izlaska sunca","fajrEndOff":"Bez podsjetnika prije izlaska sunca","alRely":"Da ništa ne promakne","testShort":"Isprobaj","imTheme":"Tema","imThemes":["Klasično","Lala","Ruža","Zvijezde","Noć","Jednostavno"],"imLogo":"Logo ili slika","imLogoS":"Za džamiju, udruženje ili firmu, na primjer kao mala reklama na listu.","imLogoPick":"Odaberi sliku","imLogoNone":"Slika nije odabrana","imLogoSet":"Slika je odabrana","imPos":["Gore, u zaglavlju","Dolje, kao traka"],"imFoot":"Tekst u traci dolje","imFootPh":"npr. Naziv · Adresa · Telefon","hg1":"Vremena i kalendar","hg2":"Kur’an i znanje","hg3":"Svakodnevni pratioci","hg4":"Aplikacija","stLoc":"Mjesto i računanje","stNotif":"Obavještenja","adjNone":"Bez korekcije","adjSome":"Prilagođeno","themeT":"Izgled","sndStd":"Zadani zvuk","sndSame":"Kao zadani","sndSys":"Sistemski ton","sndG1":"Ezan","sndG2":"Pozivi i učenje","sndG3":"Kratki tonovi","sndG4":"Bez zvuka","sndPick":"Zvuk za {n}","sndNote":"Svaki namaz može imati svoj zvuk: samo dodirnite namaz. Pozivi i učenje čuju se samo u vrijeme namaza; raniji podsjetnik koristi kratki ton.","sndCredits":"Zvukovi i pozivi","sndOwn":"moja datoteka","zRes":"Zekat za platiti","zNoPrice":"Unesite cijenu zlata da bi se mogao provjeriti nisab.","zOver":"Imetak je iznad nisaba.","zHave":"Šta posjedujete","zOwe":"Šta se odbija","zGoldT":"Zlato","gTabA":"Abdest","gTabN":"Namaz","play":"Poslušaj","stop":"Zaustavi","zAll":"Isprazni sva polja"});
 (function () { var c = ['bs-BA', 'bs', 'sr-Latn-BA', 'hr-HR', 'en-GB']; for (var i = 0; i < c.length; i++) { try { if (!/^M?\d+$/.test(new Intl.DateTimeFormat(c[i], {month: 'long', timeZone: 'UTC'}).format(new Date(Date.UTC(2024, 11, 15))))) { T.bs.loc = c[i]; return; } } catch (e) {} } })();
 var SH = {"de":{"title":"Ramadan-İmsakiye","tag":"Tag","datum":"Datum","h":["İmsak","Sonne","Dhuhr","Asr","İftar","Isha"],"fr":"Freitagsgebet","kadir":"Kadir-Nacht","arefe":"Arefe","hijri":"Ramadan","bayram":"Ramadanfest (Ramazan Bayramı)","duaT":"Dua zum Fastenbrechen","src":"Zeiten für {c}, in der App „Gebetszeiten“ berechnet ({m}). Bitte mit dem Kalender der eigenen Moschee abgleichen."},"tr":{"title":"Ramazan İmsakiyesi","tag":"Gün","datum":"Tarih","h":["İmsak","Güneş","Öğle","İkindi","İftar","Yatsı"],"fr":"Cuma namazı","kadir":"Kadir Gecesi","arefe":"Arefe","hijri":"Ramazan","bayram":"Ramazan Bayramı","duaT":"İftar duası","src":"Vakitler {c} için “Namaz Vakitleri” uygulamasında hesaplanmıştır ({m}). Lütfen caminizin takvimiyle karşılaştırın."},"en":{"title":"Ramadan Timetable","tag":"Day","datum":"Date","h":["Imsak","Sunrise","Dhuhr","Asr","Iftar","Isha"],"fr":"Friday prayer","kadir":"Laylat al-Qadr","arefe":"Eve of Eid","hijri":"Ramadan","bayram":"Eid al-Fitr","duaT":"Dua for breaking the fast","src":"Times for {c}, calculated in the “Prayer Times” app ({m}). Please compare with your mosque’s calendar."},"fr":{"title":"Calendrier du Ramadan","tag":"Jour","datum":"Date","h":["Imsak","Lever","Dhuhr","Asr","Iftar","Isha"],"fr":"Prière du vendredi","kadir":"Nuit du Destin","arefe":"Veille de l’Aïd","hijri":"Ramadan","bayram":"Aïd el-Fitr","duaT":"Invocation de la rupture du jeûne","src":"Horaires pour {c}, calculés dans l’application « Heures de prière » ({m}). À comparer avec le calendrier de votre mosquée."},"bs":{"title":"Ramazanska vaktija","tag":"Dan","datum":"Datum","h":["Zora","Izlazak","Podne","Ikindija","Iftar","Jacija"],"fr":"Džuma-namaz","kadir":"Lejletul-kadr","arefe":"Uoči Bajrama","hijri":"Ramazan","bayram":"Ramazanski bajram","duaT":"Dova pri iftaru","src":"Vremena za {c}, izračunata u aplikaciji „Namaska vremena“ ({m}). Uporedite s vaktijom svoje džamije."}};
 var IMCSS = ".ims{position:relative;box-sizing:border-box;width:794px;padding:36px 44px;background:#fff;color:#1a1a1a;font-family:Rubik,system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:13px;line-height:1.3;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ims *{box-sizing:border-box}.ims svg{stroke:none;fill:none;stroke-width:0}.ims .band{display:block;width:100%;height:22px}.ims .band svg{display:block;width:100%;height:22px}.ims .band.t{margin-bottom:10px}.ims .band.b{margin-top:10px}.ims .hd{position:relative;display:flex;align-items:center;gap:16px;padding-bottom:12px;border-bottom:2px solid var(--ac);overflow:hidden}.ims .hd .em{position:relative;width:56px;height:56px;flex:none}.ims .hd img.lg{position:relative;height:60px;max-width:150px;flex:none;object-fit:contain}.ims .hd .tx{position:relative;flex:1;min-width:0}.ims h1{margin:0;padding:0;font-size:30px;line-height:36px;font-weight:700;color:#1a1a1a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ims .sub{font-size:15px;line-height:22px;color:#333}.ims .ex{font-size:14px;line-height:20px;font-weight:500;color:var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ims .bd{position:relative;flex:none;padding:8px 14px;border-radius:10px;background:var(--ti);text-align:center;font-size:12px;color:#444}.ims .bd b{display:block;font-size:22px;line-height:26px;font-weight:700;color:var(--ac)}.ims.t-gece .hd{padding:16px 18px;border:0;border-radius:14px;background:#1D2A5C}.ims.t-gece .hd .sky{position:absolute;left:0;top:0;width:100%;height:100%}.ims.t-gece h1{color:#fff}.ims.t-gece .sub{color:#DCE1F5}.ims.t-gece .ex{color:#E9C46A}.ims.t-gece .bd{background:rgba(255,255,255,.14);color:#DCE1F5}.ims.t-gece .bd b{color:#E9C46A}.ims .tb{margin-top:12px}.ims .r{display:flex;align-items:center;height:21px;border-bottom:1px solid #cfcfcf}.ims .r:nth-child(odd){background:#f7f7f7}.ims .r.fr{background:var(--ti)}.ims .r.th{height:28px;background:var(--ac);color:#fff;font-size:12px;font-weight:600;border:0}.ims .r>span{flex:none;width:70px;text-align:center}.ims .r .n{width:38px;font-weight:600}.ims .r .d{width:62px;text-align:left}.ims .r .w{width:40px;text-align:left;color:#555}.ims .r.th .d{width:102px}.ims .r .k{font-weight:700;color:var(--ac)}.ims .r.th .k{color:#fff;font-weight:600}.ims .r .o{flex:1;min-width:0;width:auto;text-align:left;padding-left:10px;font-size:12px;color:#444;white-space:nowrap;overflow:hidden}.ims.kz .r{font-size:14px}.ims.kz .r .n{width:60px}.ims.kz .r .d{width:160px}.ims.kz .r .w{width:130px}.ims.kz .r.th .d{width:290px}.ims.kz .r>span.k{width:110px}.ims .ft{margin-top:12px;display:flex;flex-direction:column;gap:8px}.ims .by{font-size:14px;line-height:20px;font-weight:600}.ims .du{display:flex;gap:20px;padding:10px 14px;border-radius:10px;background:var(--ti)}.ims .du>div{flex:1;min-width:0}.ims .du b{display:block;font-size:12px;font-weight:600;color:var(--ac)}.ims .du .ar{font-family:\"Noto Naskh Arabic\",serif;font-size:19px;line-height:30px;direction:rtl;text-align:right}.ims .du i{display:block;font-size:12px;line-height:17px}.ims .du p{margin:4px 0 0;font-size:12px;line-height:17px;color:#333}.ims .sp{display:flex;align-items:center;gap:16px;padding:10px 14px;border-radius:10px;border:1.5px solid var(--ac)}.ims .sp img{height:56px;max-width:220px;flex:none;object-fit:contain}.ims .sp div{flex:1;min-width:0;font-size:14px;line-height:19px;font-weight:500;white-space:pre-line}.ims .sr{font-size:12px;line-height:17px;color:#555}";
@@ -697,7 +814,7 @@ var ZIKR = [
 ];
 var PAGES = ['month', 'imsak', 'hijri', 'quran', 'dua', 'guide', 'zikr', 'track', 'fast', 'zekat', 'days', 'names', 'settings', 'info'];
 var S = null, TM = null, L = T.de;
-var DATA = {hadith: null, ayah: null, names: null, dua: null, qmeta: null, motto: null};
+var DATA = {hadith: null, ayah: null, names: null, dua: null, qmeta: null, motto: null, sounds: null};
 var ui = {tab: 0, page: null, preview: null, sheet: false, heading: null, rot: 0, aligned: false, reqId: 0, results: null, searching: false, lastMinute: -1,
   month: null, trackDay: null, upd: {state: 'idle'}, zikr: null, track: null, langMenu: false, look: null, hm: null, hsel: null, q: {sura: null, data: null}, locating: false, locFail: false, zk: null, importOpen: false, importMsg: ''};
 var $ = function (id) { return document.getElementById(id); };
@@ -735,7 +852,9 @@ function look() { if (!ui.look) ui.look = kv('look', {theme: 'dark', accent: 0, 
 function applyLook() {
   var k = look(), light = k.theme === 'light';
   document.documentElement.className = light ? 'light' : '';
-  document.documentElement.style.setProperty('--accent', ACC[light ? 'light' : 'dark'][k.accent] || ACC.dark[0]);
+  var acc = ACC[light ? 'light' : 'dark'][k.accent] || ACC.dark[0];
+  document.documentElement.style.setProperty('--accent', acc);
+  document.documentElement.style.setProperty('--tone', 'rgba(' + parseInt(acc.slice(1, 3), 16) + ',' + parseInt(acc.slice(3, 5), 16) + ',' + parseInt(acc.slice(5, 7), 16) + ',' + (light ? .13 : .16) + ')');
   if (N.setLook) N.setLook(light, [90, 100, 115][k.size] || 100);
 }
 function favs() { var f = kv('favs', null); if (!f) { f = []; if (S && S.hasCity) f.push({label: S.city.name, name: S.city.name, country: S.city.country, countryName: S.city.countryName, region: S.city.region, lat: S.city.lat, lon: S.city.lon, tz: S.city.tz}); } return f; }
@@ -937,28 +1056,21 @@ function renderAlerts() {
   $('npText').textContent = mo ? mo.text : S.city.name;
   $('npAr').textContent = mo && mo.call ? mo.ar : '';
   $('npAr').style.display = mo && mo.call ? '' : 'none';
-  var html = '', i, idx = [0, 2, 3, 4, 5];
+  var html = '', i, idx = [0, 2, 3, 4, 5], can = S.hasEzan || S.ezanCustom, anyEzan = false;
   for (i = 0; i < idx.length; i++) {
-    var p = idx[i], on = !!S.bells[p];
-    html += '<div class="lrow"><span class="pd" style="background:' + SKY[p].sw + '"></span><span class="n">' + esc(L.names[p]) + '</span><span class="t">' + esc(TM ? TM.today[p].hm : '') + '</span><button class="sw2' + (on ? ' on' : '') + '" role="switch" aria-checked="' + on + '" aria-label="' + esc(L.bell(L.names[p])) + '" data-bell="' + p + '"><span><i></i></span></button></div>';
+    var p = idx[i], on = !!S.bells[p], own = S.sndP[p], eff = own || S.snd;
+    if (eff === 'ezan') anyEzan = true;
+    html += '<div class="arow"><button class="am" data-open="snd' + p + '"><span class="pd" style="background:' + SKY[p].sw + '"></span><span class="tx"><b>' + esc(L.names[p]) + '<i>' + esc(TM ? TM.today[p].hm : '') + '</i></b><span class="' + (own ? 'own' : '') + '">' + esc(sndLabel(eff)) + '</span></span></button>'
+      + '<button class="sw2' + (on ? ' on' : '') + '" role="switch" aria-checked="' + on + '" aria-label="' + esc(L.bell(L.names[p])) + '" data-bell="' + p + '"><span><i></i></span></button></div>';
   }
   $('alertRows').innerHTML = html;
-  var can = S.hasEzan || S.ezanCustom, order = [3, 0, 1, 2], si = {3: 0, 0: 1, 1: 2, 2: 3}, icons = {3: ICONS.mosque, 0: BELL, 1: VIBICON, 2: BELL_OFF};
-  var rows = [['main', L.ezanFile, S.ezanCustom ? L.ownFile : (S.hasEzan ? L.builtIn : '–'), S.ezanCustom], ['fajr', L.ezanFajrFile, S.ezanFajr ? L.ownFile : L.sameAs, S.ezanFajr]];
-  html = '';
-  for (i = 0; i < order.length; i++) {
-    var v = order[i], sel = S.sound === v;
-    html += '<button class="rrow' + (sel ? ' on' : '') + '" role="radio" aria-checked="' + sel + '" data-sound="' + v + '"><span class="ric">' + icons[v] + '</span><span class="tx"><b>' + esc(L.sounds[si[v]]) + '</b><span>' + esc(v === 3 && !can ? L.ezanOff : L.soundSubs[si[v]]) + '</span></span><span class="rm"></span></button>';
-    if (v === 3 && sel) {
-      html += '<div class="rsub">';
-      for (var j = 0; j < 2; j++) html += '<div class="frow"><span class="tx"><b>' + esc(rows[j][1]) + '</b><span>' + esc(rows[j][2]) + '</span></span><button class="btn2" data-pick="' + rows[j][0] + '">' + esc(L.choose) + '</button>' + (rows[j][3] ? '<button class="xbtn" data-clear="' + rows[j][0] + '" aria-label="' + esc(L.resetBtn) + '">' + XICON + '</button>' : '') + '</div>';
-      html += '</div>';
-    }
+  html = li(BELL, L.sndStd, sndLabel(S.snd), CHEV, 'data-open="snd"');
+  if (anyEzan) {
+    var rows = [['main', L.ezanFile, S.ezanCustom ? L.ownFile : (S.hasEzan ? L.builtIn : '–'), S.ezanCustom], ['fajr', L.ezanFajrFile, S.ezanFajr ? L.ownFile : L.sameAs, S.ezanFajr]];
+    for (i = 0; i < 2; i++) html += '<div class="litem"><span class="lic">' + ICONS.mosque + '</span><span class="tx"><b>' + esc(rows[i][1]) + '</b><span>' + esc(rows[i][2]) + '</span></span><button class="btn2" data-pick="' + rows[i][0] + '">' + esc(L.choose) + '</button>' + (rows[i][3] ? '<button class="xbtn" data-clear="' + rows[i][0] + '" aria-label="' + esc(L.resetBtn) + '">' + XICON + '</button>' : '') + '</div>';
   }
   $('sounds').innerHTML = html;
-  $('ezanNote').textContent = S.sound === 3 && can ? L.ezanOn : '';
-  $('ezanNote').style.display = S.sound === 3 && can ? '' : 'none';
-  $('stopEzanBtn').style.display = S.sound === 3 && can ? '' : 'none';
+  $('stopEzanBtn').style.display = anyEzan && can ? '' : 'none';
   $('befores').innerHTML = opts([0, 10, 15, 30], S.before, 'before', function (v) { return v ? v + ' ' + L.min : L.off; });
   $('beforeSub').textContent = S.before ? fmt(L.beforeOn, {n: S.before}) : L.beforeOff;
   $('fajrEnds').innerHTML = opts([0, 15, 30, 45], S.fajrEnd, 'fajrend', function (v) { return v ? v + ' ' + L.min : L.off; });
@@ -968,14 +1080,20 @@ function renderAlerts() {
 }
 
 function renderHub() {
-  var html = '', upd = ui.upd && ui.upd.available;
-  for (var i = 0; i < PAGES.length; i++) {
-    var k = PAGES[i], title = k === 'settings' ? L.settingsTitle : L['m_' + k];
-    if ((k === 'quran' && !DATA.qmeta) || (k === 'dua' && !(DATA.dua && DATA.dua.items && DATA.dua.items.length))) continue;
-    if (k === 'settings') html += '<button class="hrow" data-act="mosque"><span class="ic">' + ICONS.mosque + '</span><span class="tx"><b>' + esc(L.m_mosque) + '</b><span>' + esc(L.m_mosque_s) + '</span></span>' + CHEV + '</button>';
-    html += '<button class="hrow" data-page="' + k + '"><span class="ic">' + ICONS[k] + '</span><span class="tx"><b>' + esc(title) + '</b><span>' + esc(L['m_' + k + '_s']) + '</span></span>'
-      + (k === 'info' && upd ? '<span class="badge">' + esc(L.updBadge) + '</span>' : '') + CHEV + '</button>';
+  var groups = [[L.hg1, ['month', 'imsak', 'hijri', 'days']], [L.hg2, ['quran', 'dua', 'names', 'guide']], [L.hg3, ['zikr', 'track', 'fast', 'zekat', 'mosque']]];
+  var html = '', upd = ui.upd && ui.upd.available, g, i;
+  for (g = 0; g < groups.length; g++) {
+    var tiles = '';
+    for (i = 0; i < groups[g][1].length; i++) {
+      var k = groups[g][1][i];
+      if ((k === 'quran' && !DATA.qmeta) || (k === 'dua' && !(DATA.dua && DATA.dua.items && DATA.dua.items.length))) continue;
+      tiles += '<button class="tile" ' + (k === 'mosque' ? 'data-act="mosque"' : 'data-page="' + k + '"') + '><span class="ic">' + ICONS[k] + '</span><span class="tx"><b>' + esc(L['m_' + k]) + '</b><span>' + esc(L['m_' + k + '_s']) + '</span></span></button>';
+    }
+    if (tiles) html += '<h2 class="hsec">' + esc(groups[g][0]) + '</h2><div class="tiles">' + tiles + '</div>';
   }
+  html += '<h2 class="hsec">' + esc(L.hg4) + '</h2><div class="lgroup">'
+    + li(ICONS.settings, L.settingsTitle, L.m_settings_s, CHEV, 'data-page="settings"')
+    + li(ICONS.info, L.m_info, L.m_info_s, (upd ? '<span class="badge">' + esc(L.updBadge) + '</span>' : '') + CHEV, 'data-page="info"') + '</div>';
   $('hub').innerHTML = html;
 }
 
@@ -999,7 +1117,7 @@ function renderMonth() {
 function zikrState() { if (!ui.zikr) ui.zikr = kv('zikr', {sel: 0, target: 33, n: 0, rounds: 0}); return ui.zikr; }
 function renderZikr() {
   var z = zikrState(), html = '', i;
-  for (i = 0; i < ZIKR.length; i++) html += '<button class="opt' + (z.sel === i ? ' on' : '') + '" aria-pressed="' + (z.sel === i) + '" data-zsel="' + i + '" style="font-size:13px">' + esc(ZIKR[i].name) + '</button>';
+  for (i = 0; i < ZIKR.length; i++) html += '<button class="opt' + (z.sel === i ? ' on' : '') + '" aria-pressed="' + (z.sel === i) + '" data-zsel="' + i + '">' + esc(ZIKR[i].name) + '</button>';
   $('zikrSel').innerHTML = html;
   $('zikrAr').textContent = ZIKR[z.sel].ar;
   $('zikrMean').textContent = ZIKR[z.sel][S.lang] || ZIKR[z.sel].en;
@@ -1063,31 +1181,119 @@ function renderNames() {
   $('nameRows').innerHTML = html;
 }
 
+var SIC = {
+  pin: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  calc: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
+  sun: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>',
+  clock: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  globe: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',
+  theme: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 7 7 0 0 0 20 14.5z"/></svg>',
+  color: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg>',
+  text: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18l5-12 5 12M5 14h6M15 18l3-7 3 7M16 16h4"/></svg>',
+  up: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 14v5h14v-5"/></svg>',
+  down: '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 14v5h14v-5"/></svg>'
+};
+var CHEVD = '<svg class="i s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+var PLAYI = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
+var STOPI = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5"/></svg>';
+// Listenzeile: mit attr wird sie ein Knopf, sonst ein Behaelter fuer eigene Bedienelemente.
+function li(ic, title, sub, right, attr) {
+  var tag = attr ? 'button' : 'div';
+  return '<' + tag + ' class="litem"' + (attr ? ' ' + attr : '') + '><span class="lic">' + ic + '</span><span class="tx"><b>' + esc(title) + '</b>' + (sub ? '<span>' + esc(sub) + '</span>' : '') + '</span>' + (right || '') + '</' + tag + '>';
+}
+function sndLabel(c) {
+  if (c === 'ezan') return L.sounds[0];
+  if (c === 'vib') return L.sounds[2];
+  if (c === 'silent') return L.sounds[3];
+  if (c && c.indexOf('s:') === 0) { var lib = (DATA.sounds && DATA.sounds.items) || []; for (var i = 0; i < lib.length; i++) if (lib[i].id === c.slice(2)) return lib[i].name; return c.slice(2); }
+  return L.sndSys;
+}
+function secs(n) { try { return n.toLocaleString(L.loc, {maximumFractionDigits: 1}) + ' s'; } catch (e) { return n + ' s'; } }
+function sndItems(perPrayer) {
+  var it = [], lib = (DATA.sounds && DATA.sounds.items) || [], i, k;
+  if (perPrayer) it.push({v: '', label: L.sndSame, sub: sndLabel(S.snd)});
+  it.push({head: L.sndG1});
+  it.push({v: 'ezan', label: L.sounds[0], sub: S.ezanCustom ? L.sndOwn : (S.hasEzan ? L.soundSubs[0] : L.ezanOff), play: S.hasEzan || S.ezanCustom});
+  for (k = 0; k < 2; k++) {
+    var kind = k ? 'tone' : 'voice', first = true;
+    for (i = 0; i < lib.length; i++) {
+      if (lib[i].kind !== kind) continue;
+      if (first) { it.push({head: k ? L.sndG3 : L.sndG2}); if (k) it.push({v: 'sys', label: L.sndSys, sub: L.soundSubs[1], play: true}); first = false; }
+      it.push({v: 's:' + lib[i].id, label: lib[i].name, sub: secs(lib[i].sec), play: true});
+    }
+    if (first && k) { it.push({head: L.sndG3}); it.push({v: 'sys', label: L.sndSys, sub: L.soundSubs[1], play: true}); }
+  }
+  it.push({head: L.sndG4});
+  it.push({v: 'vib', label: L.sounds[2], sub: L.soundSubs[2]});
+  it.push({v: 'silent', label: L.sounds[3], sub: L.soundSubs[3]});
+  return it;
+}
+function pickDef(key) {
+  var items = [], i;
+  if (key === 'lang') { for (i = 0; i < LANGS.length; i++) items.push({v: LANGS[i], label: FULL[LANGS[i]]}); return {title: L.language, cur: S.lang, items: items, done: function (v) { N.set('lang', v); }}; }
+  if (key === 'method') { for (i = 0; i < METHODS.length; i++) items.push({v: i, label: METHODS[i], sub: i === 0 ? L.def : ''}); return {title: L.method, cur: S.method, items: items, done: function (v) { N.set('method', v); }}; }
+  if (key === 'asr') { for (i = 0; i < 2; i++) items.push({v: i, label: L.asrOpts[i]}); return {title: L.asr, cur: S.asr, items: items, done: function (v) { N.set('asr', v); }}; }
+  if (key === 'mute') { var ms = [0, 15, 30, 45]; for (i = 0; i < ms.length; i++) items.push({v: ms[i], label: ms[i] ? ms[i] + ' ' + L.min : L.off}); return {title: L.muteTitle, note: L.muteHint, cur: S.mute, items: items, done: function (v) { N.set('mute', v); }}; }
+  if (key === 'snd') return {title: L.sndStd, cur: S.snd, items: sndItems(false), done: function (v) { N.set('snd', v); }};
+  if (/^snd[0-5]$/.test(key)) { var p = +key.slice(3); return {title: fmt(L.sndPick, {n: L.names[p]}), cur: S.sndP[p] || '', items: sndItems(true), done: function (v) { N.set(key, v); }}; }
+  return null;
+}
+function openPick(key) { var p = pickDef(key); if (!p) return; ui.pick = p; renderPick(); $('bsList').scrollTop = 0; }
+function closePick() { if (ui.playing != null) { if (N.stopPreview) N.stopPreview(); ui.playing = null; } ui.pick = null; renderPick(); }
+function togglePlay(v) {
+  if (ui.playing === v) { if (N.stopPreview) N.stopPreview(); ui.playing = null; }
+  else { ui.playing = v; if (N.previewSound) N.previewSound(v === '' ? S.snd : v); else ui.playing = null; }
+  renderPick();
+}
+window.onPreviewEnd = function () { ui.playing = null; if (ui.pick) renderPick(); };
+function renderPick() {
+  var p = ui.pick, html = '', i, it;
+  $('scrim').className = 'scrim' + (p ? ' on' : '');
+  $('bsheet').className = 'bsheet' + (p ? ' on' : '');
+  if (!p) return;
+  $('bsTitle').textContent = p.title;
+  $('bsNote').textContent = p.note || '';
+  $('bsNote').style.display = p.note ? '' : 'none';
+  $('pickClose').setAttribute('aria-label', L.close);
+  for (i = 0; i < p.items.length; i++) {
+    it = p.items[i];
+    if (it.head) { html += '<h3>' + esc(it.head) + '</h3>'; continue; }
+    var on = String(it.v) === String(p.cur), pl = ui.playing === String(it.v);
+    html += '<div class="prow' + (on ? ' on' : '') + '"><button class="pmain" role="radio" aria-checked="' + on + '" data-pickv="' + esc(it.v) + '"><span class="rm"></span><span class="tx"><b>' + esc(it.label) + '</b>' + (it.sub ? '<span>' + esc(it.sub) + '</span>' : '') + '</span></button>'
+      + (it.play ? '<button class="pplay" data-play="' + esc(it.v) + '" aria-label="' + esc(pl ? L.stop : L.play) + '">' + (pl ? STOPI : PLAYI) + '</button>' : '') + '</div>';
+  }
+  $('bsList').innerHTML = html;
+}
 function renderSettings() {
-  $('cityName2').textContent = S.city.name + (cityLine(S.city) ? ' · ' + cityLine(S.city) : '');
-  var html = '', i, ks = LANGS, lk = look();
-  for (i = 0; i < ks.length; i++) html += '<button class="opt' + (S.lang === ks[i] ? ' on' : '') + '" aria-pressed="' + (S.lang === ks[i]) + '" data-lang="' + ks[i] + '">' + FULL[ks[i]] + '</button>';
-  $('langs').innerHTML = html;
-  $('themes').innerHTML = opts(['dark', 'light'], lk.theme, 'theme', function (v) { return v === 'dark' ? L.thDark : L.thLight; });
-  html = '';
-  for (i = 0; i < 3; i++) html += '<button class="opt' + (lk.accent === i ? ' on' : '') + '" aria-pressed="' + (lk.accent === i) + '" data-accent="' + i + '"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:' + ACC[lk.theme === 'light' ? 'light' : 'dark'][i] + ';box-shadow:0 0 0 1.5px currentColor"></span>' + esc(L.accents[i]) + '</button>';
-  $('accents').innerHTML = html;
-  $('sizes').innerHTML = opts([0, 1, 2], lk.size, 'size', function (v) { return L.sizes[v]; });
+  var lk = look(), i, html, any = false, cols = ACC[lk.theme === 'light' ? 'light' : 'dark'];
+  for (i = 0; i < 6; i++) if (S.adj[i]) any = true;
+  html = li(SIC.pin, L.city, S.city.name + (cityLine(S.city) ? ' · ' + cityLine(S.city) : ''), CHEV, 'id="cityBtn2"')
+    + li(SIC.calc, L.method, METHODS[S.method], CHEV, 'data-open="method"')
+    + li(SIC.sun, L.asr, L.asrOpts[S.asr], CHEV, 'data-open="asr"')
+    + li(SIC.clock, L.adjTitle, any ? L.adjSome : L.adjNone, '<span class="chev2' + (ui.adjOpen ? ' up' : '') + '">' + CHEVD + '</span>', 'id="adjToggle" aria-expanded="' + !!ui.adjOpen + '"');
+  if (ui.adjOpen) {
+    html += '<div class="lsub">';
+    for (i = 0; i < 6; i++) {
+      var a = S.adj[i] || 0;
+      html += '<div class="lrow"><span class="n">' + esc(L.names[i]) + '</span><span class="t">' + esc(TM ? TM.today[i].hm : '') + '</span><span class="step"><button data-adj="' + i + '" data-dir="-1" aria-label="−1">−</button><b>' + (a > 0 ? '+' : '') + a + ' ' + L.min + '</b><button data-adj="' + i + '" data-dir="1" aria-label="+1">+</button></span></div>';
+    }
+    html += '<p class="foot">' + esc(L.adjHint) + '</p></div>';
+  }
+  $('setLoc').innerHTML = html;
+  html = li(SIC.globe, L.language, FULL[S.lang], CHEV, 'data-open="lang"');
+  html += '<div class="litem wide"><span class="lic">' + SIC.theme + '</span><span class="tx"><b>' + esc(L.themeT) + '</b><div class="seg2">' + opts(['dark', 'light'], lk.theme, 'theme', function (v) { return v === 'dark' ? L.thDark : L.thLight; }) + '</div></span></div>';
+  html += '<div class="litem wide"><span class="lic">' + SIC.color + '</span><span class="tx"><b>' + esc(L.accentT) + '</b><div class="dots">';
+  for (i = 0; i < 3; i++) html += '<button class="dot' + (lk.accent === i ? ' on' : '') + '" aria-pressed="' + (lk.accent === i) + '" aria-label="' + esc(L.accents[i]) + '" data-accent="' + i + '" style="--d:' + cols[i] + '"></button>';
+  html += '</div></span></div>';
+  html += '<div class="litem wide"><span class="lic">' + SIC.text + '</span><span class="tx"><b>' + esc(L.sizeT) + '</b><div class="seg2">' + opts([0, 1, 2], lk.size, 'size', function (v) { return L.sizes[v]; }) + '</div></span></div>';
+  $('setLook').innerHTML = html;
+  html = li(BELL_OFF, L.muteTitle, S.mute ? S.mute + ' ' + L.min : L.off, CHEV, 'data-open="mute"');
+  html += '<div class="litem"><span class="lic">' + ICONS.quran + '</span><span class="tx"><b>' + esc(L.hadithRemind) + '</b><span>' + esc(L.hadithRemindSub) + '</span></span><button class="sw2' + (S.hadithRemind ? ' on' : '') + '" id="hadithRemindSw" role="switch" aria-checked="' + !!S.hadithRemind + '" aria-label="' + esc(L.hadithRemind) + '"><span><i></i></span></button></div>';
+  $('setNotif').innerHTML = html;
+  $('setBackup').innerHTML = li(SIC.up, L.exportB, '', '', 'id="exportBtn"') + li(SIC.down, L.importB, '', '<span class="chev2' + (ui.importOpen ? ' up' : '') + '">' + CHEVD + '</span>', 'id="importBtn" aria-expanded="' + !!ui.importOpen + '"');
   $('importBox').style.display = ui.importOpen ? 'flex' : 'none';
   $('importText').placeholder = L.importPh;
   $('importMsg').textContent = ui.importMsg || '';
-  html = '';
-  for (i = 0; i < METHODS.length; i++) html += '<button class="mrow' + (S.method === i ? ' on' : '') + '" aria-pressed="' + (S.method === i) + '" data-method="' + i + '"><span>' + esc(METHODS[i]) + '</span>' + (i === 0 ? '<span class="tag">' + esc(L.def) + '</span>' : '') + CHECK + '</button>';
-  $('methods').innerHTML = html;
-  $('asrs').innerHTML = opts([0, 1], S.asr, 'asr', function (v) { return L.asrOpts[v]; });
-  html = '';
-  for (i = 0; i < 6; i++) {
-    var a = S.adj[i] || 0;
-    html += '<div class="lrow"><span class="n">' + esc(L.names[i]) + '</span><span class="t">' + esc(TM ? TM.today[i].hm : '') + '</span><span class="step"><button data-adj="' + i + '" data-dir="-1" aria-label="−1">−</button><b>' + (a > 0 ? '+' : '') + a + ' ' + L.min + '</b><button data-adj="' + i + '" data-dir="1" aria-label="+1">+</button></span></div>';
-  }
-  $('adjRows').innerHTML = html;
-  $('mutes').innerHTML = opts([0, 15, 30, 45], S.mute, 'mute', function (v) { return v ? v + ' ' + L.min : L.off; });
-  sw($('hadithRemindSw'), S.hadithRemind, L.hadithRemind);
 }
 
 function renderInfo() {
@@ -1111,6 +1317,15 @@ function renderInfo() {
   var html = '';
   for (var i = 0; i < src.length; i++) html += '<span>' + esc(src[i]) + '</span>';
   $('sources').innerHTML = html;
+  var lib = (DATA.sounds && DATA.sounds.items) || [], seen = {}, sh = '';
+  for (i = 0; i < lib.length; i++) {
+    var key = lib[i].kind === 'tone' ? lib[i].credit : lib[i].name;
+    if (lib[i].kind === 'tone') { if (!seen[key]) seen[key] = []; seen[key].push(lib[i].name); }
+    else sh += '<span><b>' + esc(lib[i].name) + '</b> · ' + esc(lib[i].credit) + '</span>';
+  }
+  for (var c in seen) sh += '<span><b>' + esc(seen[c].join(', ')) + '</b> · ' + esc(c) + '</span>';
+  $('sndSrc').innerHTML = sh;
+  $('sndSrcH').style.display = $('sndSrc').style.display = sh ? '' : 'none';
 }
 
 function cityLine(c) { return [c.region, c.countryName].filter(function (x) { return x; }).join(', '); }
@@ -1396,6 +1611,11 @@ function renderDua() {
   $('duaRows').innerHTML = html;
 }
 function renderGuide() {
+  var gt = ui.gTab === 'n' ? 'n' : 'a';
+  $('guideTabs').innerHTML = opts(['a', 'n'], gt, 'gtab', function (v) { return v === 'a' ? L.gTabA : L.gTabN; });
+  $('guideH').textContent = gt === 'a' ? L.gA : L.gN;
+  $('guideA').style.display = gt === 'a' ? '' : 'none';
+  $('guideN').style.display = gt === 'n' ? '' : 'none';
   var g = GUIDE[S.lang] || GUIDE.en, ks = ['a', 'n'], ids = ['guideA', 'guideN'];
   for (var k = 0; k < 2; k++) {
     var html = '';
@@ -1432,15 +1652,26 @@ function renderFast() {
 
 // ---------------------------------------------------------------- Zekat
 var ZKEYS = ['cash', 'gold', 'price', 'recv', 'goods', 'debt'];
-function num(v) { var n = parseFloat(String(v == null ? '' : v).replace(/\s/g, '').replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; }
+// Zahl aus der Eingabe lesen: "12.000", "12 000", "118,5" und "1.234,56" werden verstanden (Englisch umgekehrt).
+function num(v) {
+  var str = String(v == null ? '' : v).replace(/[^0-9.,]/g, ''), en = S.lang === 'en', dec = en ? '.' : ',', grp = en ? ',' : '.';
+  if (str.indexOf(dec) >= 0) str = str.split(grp).join('').replace(dec, '.');
+  else {
+    var parts = str.split(grp);
+    if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3 && parts[0].length >= 1 && parts[0].length <= 3 && parts[0] !== '0')) str = parts.join('');
+    else str = parts.join('.');
+  }
+  var n = parseFloat(str);
+  return isFinite(n) && n > 0 ? n : 0;
+}
 function money(n) { try { return n.toLocaleString(L.loc, {maximumFractionDigits: 2}); } catch (e) { return String(Math.round(n * 100) / 100); } }
 function zekatCalc() {
-  var z = ui.zk, price = num(z.price), net = num(z.cash) + num(z.gold) * price + num(z.recv) + num(z.goods) - num(z.debt), nisab = 80.18 * price;
+  var z = ui.zk || {}, price = num(z.price), net = Math.max(0, num(z.cash) + num(z.gold) * price + num(z.recv) + num(z.goods) - num(z.debt)), nisab = 80.18 * price;
+  var due = price && net < nisab ? 0 : net * .025;
+  $('zkDue').textContent = money(due);
+  $('zkNet').textContent = money(net);
   $('zkNisab').textContent = price ? money(nisab) : '–';
-  $('zkNet').textContent = money(Math.max(0, net));
-  var due = price && net >= nisab ? net * .025 : 0;
-  $('zkDue').textContent = price ? money(due) : '–';
-  $('zkMsg').textContent = price && net < nisab ? L.zBelow : '';
+  $('zkMsg').textContent = !price ? (net > 0 || num(z.gold) > 0 ? L.zNoPrice : '') : net < nisab ? L.zBelow : L.zOver;
 }
 function renderZekat() {
   if (!ui.zk) { ui.zk = kv('zekat', {}); for (var i = 0; i < ZKEYS.length; i++) $('zk_' + ZKEYS[i]).value = ui.zk[ZKEYS[i]] || ''; }
@@ -1475,7 +1706,7 @@ function setTab(n) {
   if (n === 1 && S.hasCompass) N.compass(true);
   render();
 }
-function openPage(k) { ui.page = k; if (k === 'imsak') { ui.im = null; ui.imInit = false; ui.imTab = 'a'; ui.imData = null; ui.imLogo = null; } if (k === 'quran') ui.q = {sura: null, data: null}; if (k === 'zekat') ui.zk = null; if (k === 'settings') { ui.importOpen = false; ui.importMsg = ''; } render(); $('p_' + k).scrollTop = 0; if (k === 'info' && S.canUpdate && ui.upd.state === 'idle') checkUpdate(); }
+function openPage(k) { ui.page = k; if (k === 'imsak') { ui.im = null; ui.imInit = false; ui.imTab = 'a'; ui.imData = null; ui.imLogo = null; } if (k === 'quran') ui.q = {sura: null, data: null}; if (k === 'zekat') ui.zk = null; if (k === 'settings') { ui.importOpen = false; ui.importMsg = ''; ui.adjOpen = false; } if (k === 'guide') ui.gTab = 'a'; render(); $('p_' + k).scrollTop = 0; if (k === 'info' && S.canUpdate && ui.upd.state === 'idle') checkUpdate(); }
 function openSheet() { ui.sheet = true; ui.results = null; ui.locating = false; ui.locFail = false; $('cq').value = ''; render(); if (!favs().length) setTimeout(function () { $('cq').focus(); }, 80); }
 function closeSheet() { if (!S.hasCity) return; ui.sheet = false; $('cq').blur(); render(); }
 function checkUpdate() { if (!S.canUpdate) return; ui.upd = {state: 'checking'}; kvSave('updCheck', Date.now()); N.checkUpdate(); if (ui.page === 'info') renderInfo(); }
@@ -1512,6 +1743,7 @@ window.onLocated = function (c) {
   chooseCity(c);
 };
 window.onBack = function () {
+  if (ui.pick) { closePick(); return true; }
   if (ui.langMenu) { ui.langMenu = false; render(); return true; }
   if (ui.sheet && S.hasCity) { closeSheet(); return true; }
   if (ui.tab === 3 && ui.page === 'quran' && ui.q.sura != null) { ui.q = {sura: null, data: null}; renderQuran(); $('p_quran').scrollTop = 0; return true; }
@@ -1521,11 +1753,16 @@ window.onBack = function () {
 };
 
 document.addEventListener('click', function (e) {
+  if (e.target.id === 'scrim') return closePick();
   var el = e.target.closest('button');
   if (ui.langMenu && !(el && el.id === 'langBtn')) { ui.langMenu = false; $('langMenu').className = 'menu'; $('langBtn').setAttribute('aria-expanded', false); }
   if (!el) return;
   var d = el.dataset, i, v;
   if (d.act === 'mosque') return N.openMap(L.mosqueQuery);
+  if (d.open) return openPick(d.open);
+  if (d.pickv != null) { v = ui.pick; if (v && v.done) v.done(d.pickv); closePick(); return refresh(); }
+  if (d.play != null) return togglePlay(d.play);
+  if (d.gtab) { ui.gTab = d.gtab; return renderGuide(); }
   if (d.theme) { v = look(); v.theme = d.theme; kvSave('look', v); applyLook(); return render(); }
   if (d.accent != null) { v = look(); v.accent = +d.accent; kvSave('look', v); applyLook(); return render(); }
   if (d.size != null) { v = look(); v.size = +d.size; kvSave('look', v); applyLook(); return render(); }
@@ -1594,6 +1831,9 @@ document.addEventListener('click', function (e) {
     case 'imLogoPick': return N.pickLogo();
     case 'imLogoClear': N.clearLogo(); ui.imLogo = null; return renderImsak();
     case 'imPrint': v = imData(); if (v) { imPreview(); N.printHtml(imPrintDoc(imCfg(), v, imFit()), imTitle(imCfg(), v)); } return;
+    case 'pickClose': return closePick();
+    case 'adjToggle': ui.adjOpen = !ui.adjOpen; return renderSettings();
+    case 'zkClear': ui.zk = {}; kvSave('zekat', ui.zk); for (i = 0; i < ZKEYS.length; i++) $('zk_' + ZKEYS[i]).value = ''; return zekatCalc();
     case 'locBtn': ui.locating = true; ui.locFail = false; renderSheet(); return N.locate();
     case 'ongoingSw': N.set('ongoing', S.ongoing ? '0' : '1'); load(); if (S.ongoing && !S.notifAllowed) N.requestNotifications(); return render();
     case 'stopEzanBtn': return N.stopEzan();
@@ -1638,7 +1878,7 @@ document.addEventListener('input', function (e) {
 document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
 
 function loadData() {
-  var files = {hadith: 'hadith', ayah: 'ayah', names: 'names', dua: 'dua', qmeta: 'quran/meta', motto: 'motto'};
+  var files = {hadith: 'hadith', ayah: 'ayah', names: 'names', dua: 'dua', qmeta: 'quran/meta', motto: 'motto', sounds: 'sounds'};
   Object.keys(files).forEach(function (k) {
     fetch('data/' + files[k] + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (k === 'dua' && j && j.items) {
