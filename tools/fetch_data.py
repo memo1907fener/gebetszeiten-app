@@ -448,6 +448,85 @@ def add_quran_lang(data_dir, lang):
     return True
 
 
+def fix_quran_meta(data_dir, lang):
+    """Traegt Titel und Version der Uebersetzung nach, wenn sie beim Laden nicht ermittelt werden konnten."""
+    mpath = os.path.join(data_dir, "quran", "meta.json")
+    meta = json.load(open(mpath, encoding="utf-8"))
+    cur = meta["meta"].get(lang)
+    if not cur or (cur.get("title") and cur.get("version")):
+        log("Koran-Meta", lang, "unveraendert:", cur)
+        return
+    found = None
+    for url in ("https://quranenc.com/api/v1/translations/list", "https://quranenc.com/api/v1/translations/list/" + lang,
+                "https://quranenc.com/api/v1/translations/list/?language=" + lang):
+        lst = get(url)
+        if isinstance(lst, dict):
+            log("Liste", url, "Schluessel:", list(lst)[:8])
+            lst = lst.get("translations") or lst.get("result") or lst.get("data") or []
+        lst = lst or []
+        log("Liste", url, len(lst), "| Beispiel:", json.dumps(lst[:1], ensure_ascii=False)[:500])
+        log("  Schluessel:", [t.get("key") for t in lst if isinstance(t, dict)])
+        found = next((t for t in lst if isinstance(t, dict) and t.get("key") == cur["key"]), None)
+        if found:
+            break
+    if not found:
+        log("Koran-Meta", lang, "nicht gefunden")
+        return
+    info = {"key": cur["key"], "title": found.get("title"), "version": found.get("version")}
+    log("Koran-Meta", lang, "->", info, "|", json.dumps(found, ensure_ascii=False)[:600])
+    meta["meta"][lang] = info
+    json.dump(meta, open(mpath, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    apath = os.path.join(data_dir, "ayah.json")
+    ay = json.load(open(apath, encoding="utf-8"))
+    ay["meta"][lang] = info
+    json.dump(ay, open(apath, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
+def fetch_place_names(tdir, lang="ru"):
+    """Ortsnamen in einer Sprache aus den GeoNames-Daten (CC BY 4.0): geonameid -> Namen, bevorzugter Name zuerst."""
+    import io
+    import zipfile
+    raw = get("https://download.geonames.org/export/dump/cities1000.zip", raw=True)
+    if not raw:
+        return
+    ids = set()
+    with zipfile.ZipFile(io.BytesIO(raw)) as zf:
+        with zf.open("cities1000.txt") as f:
+            for line in io.TextIOWrapper(f, encoding="utf-8"):
+                ids.add(line.split("\t", 1)[0])
+    log("GeoNames Orte ab 1000 Einwohnern:", len(ids))
+    raw = get("https://download.geonames.org/export/dump/alternateNamesV2.zip", raw=True, tries=3)
+    if not raw:
+        return
+    log("alternateNamesV2.zip:", len(raw) // 1000000, "MB")
+    names = {}
+    with zipfile.ZipFile(io.BytesIO(raw)) as zf:
+        with zf.open("alternateNamesV2.txt") as f:
+            for line in io.TextIOWrapper(f, encoding="utf-8"):
+                p = line.rstrip("\n").split("\t")
+                if len(p) < 4 or p[2] != lang or p[1] not in ids:
+                    continue
+                flags = (p + [""] * 6)[4:8]   # bevorzugt, Kurzname, umgangssprachlich, historisch
+                if flags[2] == "1" or flags[3] == "1":
+                    continue
+                name = p[3].strip()
+                if not name or len(name) > 40 or "\t" in name or "|" in name:
+                    continue
+                names.setdefault(p[1], []).append((0 if flags[0] == "1" else 1, 1 if flags[1] == "1" else 0, name))
+    out = os.path.join(tdir, "places_%s.tsv" % lang)
+    n = 0
+    with open(out, "w", encoding="utf-8") as f:
+        for gid in sorted(names, key=int):
+            seen, lst = set(), []
+            for _, _, name in sorted(names[gid], key=lambda t: (t[0], t[1])):
+                if name.lower() not in seen:
+                    seen.add(name.lower())
+                    lst.append(name)
+            f.write(gid + "\t" + "|".join(lst[:3]) + "\n")
+            n += 1
+    log("Ortsnamen", lang, ":", n, "Orte ->", out, os.path.getsize(out) // 1000, "KB")
+
+
 def extend_dua(data_dir, langs):
     """Ergaenzt die vorhandenen Bittgebete um weitere Sprachen, wo HadeethEnc sie anbietet."""
     path = os.path.join(data_dir, "dua.json")
@@ -539,7 +618,7 @@ def main():
     os.makedirs(data_dir, exist_ok=True)
     tdir = os.path.join(root, "tools", "data")
     os.makedirs(tdir, exist_ok=True)
-    what = sys.argv[1:] or ["ru"]
+    what = sys.argv[1:] or ["ru2"]
     stamp = time.strftime("%Y-%m-%d", time.gmtime())
     try:
         if "audio" in what:
@@ -548,6 +627,9 @@ def main():
         if "sounds" in what:
             res = search_sounds(os.path.join(tdir, "sounds"))
             json.dump(res, open(os.path.join(tdir, "sound_candidates.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        if "ru2" in what:
+            fix_quran_meta(data_dir, "ru")
+            fetch_place_names(tdir, "ru")
         if "ru" in what:
             add_quran_lang(data_dir, "ru")
             extend_hadith(data_dir, ("ru",))
