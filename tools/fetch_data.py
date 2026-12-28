@@ -278,9 +278,10 @@ def search_sounds(outdir, max_files=45, max_seconds=75.0):
     return {"kept": kept, "skipped": [m for m in cands if "skipped" in m]}
 
 
-LANGS5 = ("en", "de", "tr", "fr", "bs")
+LANGS5 = ("en", "de", "tr", "fr", "bs", "ru")
 KNOWN = {"tr": {"key": "turkish_rwwad", "title": "Turkish Translation - Rowwad Translation Center", "version": "1.0.4"}}
-PREFER.update({"fr": ["french_montada", "french_rashid", "french_hameedullah"], "bs": ["bosnian_rwwad", "bosnian_korkut", "bosnian_mihanovich"]})
+PREFER.update({"fr": ["french_montada", "french_rashid", "french_hameedullah"], "bs": ["bosnian_rwwad", "bosnian_korkut", "bosnian_mihanovich"],
+               "ru": ["russian_kuliev", "russian_rwwad", "russian_aboadel"]})
 
 
 def fetch_quran(data_dir):
@@ -359,13 +360,101 @@ def one(hid, lang, maxlen):
     return {"t": t, "a": (d.get("attribution") or "").strip(), "g": (d.get("grade") or "").strip()}, d
 
 
-def extend_hadith(data_dir):
-    """Ergaenzt die vorhandene Auswahl um Franzoesisch und Bosnisch, wo vorhanden."""
+def add_quran_lang(data_dir, lang):
+    """Ergaenzt die vorhandenen Suren-Dateien, meta.json und die Verse des Tages um eine weitere Uebersetzung."""
+    base = "https://quranenc.com/api/v1"
+    qdir = os.path.join(data_dir, "quran")
+    avail = {}
+    for attempt in range(6):
+        lst = get(f"{base}/translations/list/{lang}") or []
+        if isinstance(lst, dict):
+            lst = lst.get("translations") or lst.get("result") or []
+        avail = {t.get("key"): t for t in lst if isinstance(t, dict)}
+        if avail:
+            break
+        time.sleep(6)
+    log("QuranEnc", lang, "verfuegbar:", [(k, v.get("title"), v.get("version")) for k, v in avail.items()])
+    pick = next((k for k in PREFER[lang] if k in avail), None) or (next(iter(avail)) if avail else None)
+    if not pick:
+        log("QuranEnc", lang, "-> keine Uebersetzung gefunden, Abbruch")
+        return False
+    log("QuranEnc", lang, "->", pick)
+    loaded = {}
+    for s in range(1, 115):
+        rows = []
+        for attempt in range(4):
+            d = get(f"{base}/translation/sura/{pick}/{s}")
+            rows = (d or {}).get("result") or []
+            if rows:
+                break
+            time.sleep(4)
+        time.sleep(0.05)
+        path = os.path.join(qdir, f"{s}.json")
+        out = json.load(open(path, encoding="utf-8"))
+        if len(rows) != len(out.get("ar") or []):
+            log("FEHLT oder passt nicht: Sure", s, lang, len(rows), len(out.get("ar") or []))
+            return False
+        loaded[s] = (out, rows)
+    # erst schreiben, wenn alle 114 Suren vollstaendig da sind
+    total = 0
+    for s, (out, rows) in loaded.items():
+        out[lang] = [(r.get("translation") or "").strip() for r in rows]
+        notes = {str(i + 1): (r.get("footnotes") or "").strip() for i, r in enumerate(rows) if (r.get("footnotes") or "").strip()}
+        fn = out.get("fn") or {}
+        fn.pop(lang, None)
+        if notes:
+            fn[lang] = notes
+        if fn:
+            out["fn"] = fn
+        total += len(rows)
+        json.dump(out, open(os.path.join(qdir, f"{s}.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    info = {"key": pick, "title": avail[pick].get("title"), "version": avail[pick].get("version")}
+    mpath = os.path.join(qdir, "meta.json")
+    meta = json.load(open(mpath, encoding="utf-8"))
+    meta["meta"][lang] = info
+    json.dump(meta, open(mpath, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    apath = os.path.join(data_dir, "ayah.json")
+    ay = json.load(open(apath, encoding="utf-8"))
+    n = 0
+    for item in ay["items"]:
+        out = loaded[item["s"]][0]
+        text = out[lang][item["a"] - 1]
+        if text and len(text) <= 560:
+            item[lang] = text
+            note = (out.get("fn") or {}).get(lang, {}).get(str(item["a"]))
+            if note:
+                item.setdefault("fn", {})[lang] = note
+            n += 1
+    ay["meta"][lang] = info
+    json.dump(ay, open(apath, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    log("Koran", lang, ": Verse", total, "| Verse des Tages mit", lang, ":", n, "von", len(ay["items"]))
+    return True
+
+
+def extend_dua(data_dir, langs):
+    """Ergaenzt die vorhandenen Bittgebete um weitere Sprachen, wo HadeethEnc sie anbietet."""
+    path = os.path.join(data_dir, "dua.json")
+    data = json.load(open(path, encoding="utf-8"))
+    n = {l: 0 for l in langs}
+    for item in data["items"]:
+        for lang in langs:
+            if lang not in item:
+                r = one(item["id"], lang, 900)
+                if r:
+                    item[lang] = r[0]
+            if lang in item:
+                n[lang] += 1
+    json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    log("Bittgebete mit", n, "von", len(data["items"]))
+
+
+def extend_hadith(data_dir, langs=("fr", "bs")):
+    """Ergaenzt die vorhandene Auswahl um weitere Sprachen, wo vorhanden."""
     path = os.path.join(data_dir, "hadith.json")
     data = json.load(open(path, encoding="utf-8"))
-    n = {"fr": 0, "bs": 0}
+    n = {l: 0 for l in langs}
     for item in data["items"]:
-        for lang in ("fr", "bs"):
+        for lang in langs:
             if lang not in item:
                 r = one(item["id"], lang, 700)
                 if r:
@@ -373,7 +462,7 @@ def extend_hadith(data_dir):
             if lang in item:
                 n[lang] += 1
     json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    log("Hadithe mit fr/bs:", n, "von", len(data["items"]))
+    log("Hadithe mit", n, "von", len(data["items"]))
 
 
 def fetch_dua(data_dir, target=70):
@@ -417,7 +506,7 @@ def fetch_dua(data_dir, target=70):
             item[lang] = x[0]
         if not ok:
             continue
-        for lang in ("fr", "bs"):
+        for lang in ("fr", "bs", "ru"):
             x = one(hid, lang, 900)
             if x:
                 item[lang] = x[0]
@@ -433,7 +522,7 @@ def main():
     os.makedirs(data_dir, exist_ok=True)
     tdir = os.path.join(root, "tools", "data")
     os.makedirs(tdir, exist_ok=True)
-    what = sys.argv[1:] or ["sounds"]
+    what = sys.argv[1:] or ["ru"]
     stamp = time.strftime("%Y-%m-%d", time.gmtime())
     try:
         if "audio" in what:
@@ -442,6 +531,10 @@ def main():
         if "sounds" in what:
             res = search_sounds(os.path.join(tdir, "sounds"))
             json.dump(res, open(os.path.join(tdir, "sound_candidates.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        if "ru" in what:
+            add_quran_lang(data_dir, "ru")
+            extend_hadith(data_dir, ("ru",))
+            extend_dua(data_dir, ("ru",))
         if "quran" in what:
             fetch_quran(data_dir)
         if "dua" in what:
