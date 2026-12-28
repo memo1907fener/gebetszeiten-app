@@ -1,6 +1,6 @@
 package de.gebetszeiten.app;
 
-/** Texte fuer Benachrichtigungen und das Widget in Tuerkisch, Deutsch, Englisch, Franzoesisch und Bosnisch. */
+/** Texte fuer Benachrichtigungen und das Widget in Tuerkisch, Deutsch, Englisch, Franzoesisch, Bosnisch und Russisch. */
 final class Texts {
 
     private static final String[] TR = {"İmsak", "Güneş", "Öğle", "İkindi", "Akşam", "Yatsı"};
@@ -8,12 +8,13 @@ final class Texts {
     private static final String[] EN = {"Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"};
     private static final String[] FR = {"Fajr", "Lever du soleil", "Dhuhr", "Asr", "Maghrib", "Isha"};
     private static final String[] BS = {"Sabah", "Izlazak sunca", "Podne", "Ikindija", "Ak\u0161am", "Jacija"};
+    private static final String[] RU = {"Фаджр", "Восход", "Зухр", "Аср", "Магриб", "Иша"};
 
     private Texts() {
     }
 
     static String name(String lang, int prayer) {
-        String[] a = "tr".equals(lang) ? TR : ("de".equals(lang) ? DE : ("fr".equals(lang) ? FR : ("bs".equals(lang) ? BS : EN)));
+        String[] a = "tr".equals(lang) ? TR : ("de".equals(lang) ? DE : ("fr".equals(lang) ? FR : ("bs".equals(lang) ? BS : ("ru".equals(lang) ? RU : EN))));
         return a[Math.max(0, Math.min(5, prayer))];
     }
 
@@ -31,6 +32,9 @@ final class Texts {
         }
         if ("bs".equals(lang)) {
             return new String[]{"Sabah isti\u010de za " + min + " min", "Izlazak sunca u " + sunriseHm + " · " + city};
+        }
+        if ("ru".equals(lang)) {
+            return new String[]{"Фаджр закончится через " + min + " мин", "Восход в " + sunriseHm + " · " + city};
         }
         return new String[]{"Fajr ends in " + min + " min", "Sunrise at " + sunriseHm + " · " + city};
     }
@@ -50,6 +54,9 @@ final class Texts {
             if ("bs".equals(lang)) {
                 return new String[]{"D\u017euma-namaz", n + " u " + hm + " · " + city};
             }
+            if ("ru".equals(lang)) {
+                return new String[]{"Пятничный намаз", n + " в " + hm + " · " + city};
+            }
             return new String[]{"Friday prayer", n + " at " + hm + " · " + city};
         }
         if (type == Engine.TYPE_BEFORE) {
@@ -65,6 +72,9 @@ final class Texts {
             if ("bs".equals(lang)) {
                 return new String[]{n + " za " + beforeMin + " min", "U " + hm + " · " + city};
             }
+            if ("ru".equals(lang)) {
+                return new String[]{n + " через " + beforeMin + " мин", "В " + hm + " · " + city};
+            }
             return new String[]{n + " in " + beforeMin + " min", "At " + hm + " · " + city};
         }
         String title = n + " · " + hm;
@@ -79,6 +89,9 @@ final class Texts {
         }
         if ("bs".equals(lang)) {
             return new String[]{title, "Vrijeme namaza \u2013 " + city};
+        }
+        if ("ru".equals(lang)) {
+            return new String[]{title, "Время намаза · " + city};
         }
         return new String[]{title, "Prayer time in " + city};
     }
@@ -99,6 +112,9 @@ final class Texts {
         if ("bs".equals(lang)) {
             return new String[]{(night ? "Ve\u010deras: " : "Danas: ") + n, "Prema kalendaru Diyaneta"};
         }
+        if ("ru".equals(lang)) {
+            return new String[]{(night ? "Сегодня вечером: " : "Сегодня: ") + n, "По календарю Диянета"};
+        }
         return new String[]{(night ? "Tonight: " : "Today: ") + n, "According to the Diyanet calendar"};
     }
 
@@ -111,6 +127,9 @@ final class Texts {
         }
         if ("bs".equals(lang)) {
             return "Hadis dana";
+        }
+        if ("ru".equals(lang)) {
+            return "Хадис дня";
         }
         return "de".equals(lang) ? "Hadis des Tages" : "Hadith of the day";
     }
@@ -125,6 +144,9 @@ final class Texts {
         if ("bs".equals(lang)) {
             return "Sljede\u0107i namaz";
         }
+        if ("ru".equals(lang)) {
+            return "Следующий намаз";
+        }
         return "de".equals(lang) ? "Nächstes Gebet" : "Next prayer";
     }
 
@@ -138,6 +160,9 @@ final class Texts {
         }
         if ("bs".equals(lang)) {
             return "Zaustavi";
+        }
+        if ("ru".equals(lang)) {
+            return "Остановить";
         }
         return "de".equals(lang) ? "Stoppen" : "Stop";
     }

@@ -785,7 +785,7 @@ public class MainActivity extends Activity implements SensorEventListener {
             SharedPreferences.Editor ed = prefs.sp.edit();
             try {
                 if ("lang".equals(key)) {
-                    if ("tr".equals(value) || "de".equals(value) || "en".equals(value) || "fr".equals(value) || "bs".equals(value)) {
+                    if ("tr".equals(value) || "de".equals(value) || "en".equals(value) || "fr".equals(value) || "bs".equals(value) || "ru".equals(value)) {
                         ed.putString("lang", value);
                     }
                 } else if ("method".equals(key)) {

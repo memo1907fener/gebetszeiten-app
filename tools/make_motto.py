@@ -9,19 +9,19 @@ import os
 import re
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "app", "src", "main", "assets", "www", "data")
-LANGS = ("tr", "de", "en", "fr", "bs")
+LANGS = ("tr", "de", "en", "fr", "bs", "ru")
 
 CALLS = [
     # p = nur fuer dieses Gebet (0 = Fajr)
     {"k": "call", "p": 0, "tl": "Es-salâtü hayrun mine’n-nevm", "ar": "الصَّلَاةُ خَيْرٌ مِنَ النَّوْمِ",
      "t": {"tr": "Namaz uykudan hayırlıdır", "de": "Das Gebet ist besser als der Schlaf", "en": "Prayer is better than sleep",
-           "fr": "La prière est meilleure que le sommeil", "bs": "Namaz je bolji od spavanja"}},
+           "fr": "La prière est meilleure que le sommeil", "bs": "Namaz je bolji od spavanja", "ru": "Намаз лучше сна"}},
     {"k": "call", "tl": "Hayye ale’s-salâh", "ar": "حَيَّ عَلَى الصَّلَاةِ",
-     "t": {"tr": "Haydi namaza", "de": "Kommt zum Gebet", "en": "Come to prayer", "fr": "Venez à la prière", "bs": "Dođite na namaz"}},
+     "t": {"tr": "Haydi namaza", "de": "Kommt zum Gebet", "en": "Come to prayer", "fr": "Venez à la prière", "bs": "Dođite na namaz", "ru": "Спешите на намаз"}},
     {"k": "call", "tl": "Hayye ale’l-felâh", "ar": "حَيَّ عَلَى الْفَلَاحِ",
-     "t": {"tr": "Haydi kurtuluşa", "de": "Kommt zum Heil", "en": "Come to success", "fr": "Venez à la félicité", "bs": "Dođite na spas"}},
+     "t": {"tr": "Haydi kurtuluşa", "de": "Kommt zum Heil", "en": "Come to success", "fr": "Venez à la félicité", "bs": "Dođite na spas", "ru": "Спешите к спасению"}},
     {"k": "call", "tl": "Kad kâmeti’s-salâh", "ar": "قَدْ قَامَتِ الصَّلَاةُ",
-     "t": {"tr": "Namaz başlamıştır", "de": "Das Gebet hat begonnen", "en": "The prayer has begun", "fr": "La prière est établie", "bs": "Namaz je nastupio"}},
+     "t": {"tr": "Namaz başlamıştır", "de": "Das Gebet hat begonnen", "en": "The prayer has begun", "fr": "La prière est établie", "bs": "Namaz je nastupio", "ru": "Намаз начался"}},
 ]
 # (Sure, Vers, nur freitags zum Mittagsgebet)
 VERSES = [(2, 238, False), (2, 153, False), (20, 14, False), (13, 28, False), (108, 2, False), (11, 114, False), (73, 8, False), (14, 40, False), (62, 9, True)]
@@ -50,7 +50,7 @@ def main():
             if plain:
                 mixed.append(plain.pop(0))
     items = [CALLS[0]] + mixed + [v for v in verses if v.get("fri")]
-    out = {"note": "Rufe aus Ezan und Kamet; Koranverse unveraendert von QuranEnc.com", "ref": {"tr": "Kur’an", "de": "Koran", "en": "Qur’an", "fr": "Coran", "bs": "Kur’an"}, "items": items}
+    out = {"note": "Rufe aus Ezan und Kamet; Koranverse unveraendert von QuranEnc.com", "ref": {"tr": "Kur’an", "de": "Koran", "en": "Qur’an", "fr": "Coran", "bs": "Kur’an", "ru": "Коран"}, "items": items}
     json.dump(out, open(os.path.join(ROOT, "motto.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(len(items), "Eintraege")
     for it in items:

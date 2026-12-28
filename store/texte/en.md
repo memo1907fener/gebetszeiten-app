@@ -46,7 +46,7 @@ EVERYDAY COMPANIONS
 • Mosques nearby (opens your maps app)
 
 MAKE IT YOURS
-• Turkish, German, English, French and Bosnian
+• Turkish, German, English, French, Bosnian and Russian
 • Dark and light design, three accent colours, three text sizes
 • Back up your settings with export and import
 

@@ -46,7 +46,7 @@ GÜNLÜK YARDIMCILAR
 • Yakındaki camiler (harita uygulamanızı açar)
 
 KİŞİSEL
-• Türkçe, Almanca, İngilizce, Fransızca ve Boşnakça
+• Türkçe, Almanca, İngilizce, Fransızca, Boşnakça ve Rusça
 • Koyu ve açık görünüm, üç vurgu rengi, üç yazı boyutu
 • Ayarları dışa ve içe aktararak yedekleme
 

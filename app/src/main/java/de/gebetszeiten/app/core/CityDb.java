@@ -158,7 +158,7 @@ public final class CityDb {
         return best;
     }
 
-    /** Kleinbuchstaben ohne Akzente und Sonderzeichen, damit "Koln", "köln" und "KÖLN" gleich sind. */
+    /** Kleinbuchstaben ohne Akzente und Sonderzeichen, damit "Koln", "köln" und "KÖLN" gleich sind; kyrillische Buchstaben bleiben erhalten. */
     public static String normalize(String s) {
         if (s == null) {
             return "";
@@ -191,7 +191,7 @@ public final class CityDb {
                 }
                 space = false;
                 sb.append(rep);
-            } else if ((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9')) {
+            } else if ((ch >= 'a' && ch <= 'z') || (ch >= '0' && ch <= '9') || (ch >= '\u0430' && ch <= '\u044f')) {
                 if (space && sb.length() > 0) {
                     sb.append(' ');
                 }

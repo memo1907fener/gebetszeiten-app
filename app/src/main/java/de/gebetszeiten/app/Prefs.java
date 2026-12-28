@@ -17,7 +17,7 @@ final class Prefs {
         String l = sp.getString("lang", null);
         if (l == null) {
             String d = Locale.getDefault().getLanguage();
-            l = "tr".equals(d) || "de".equals(d) || "fr".equals(d) || "bs".equals(d) ? d : "en";
+            l = "tr".equals(d) || "de".equals(d) || "fr".equals(d) || "bs".equals(d) || "ru".equals(d) ? d : "en";
         }
         return l;
     }

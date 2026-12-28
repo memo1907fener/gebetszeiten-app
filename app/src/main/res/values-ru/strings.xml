@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Время намаза</string>
+    <string name="channel_tone">Напоминания со звуком</string>
+    <string name="channel_vibrate">Напоминания с вибрацией</string>
+    <string name="channel_silent">Беззвучные напоминания</string>
+    <string name="channel_ezan">Азан</string>
+    <string name="channel_info">Сведения (религиозные дни, хадис)</string>
+    <string name="channel_ezan_play">Воспроизведение азана</string>
+    <string name="channel_ongoing">Следующий намаз (постоянно)</string>
+</resources>

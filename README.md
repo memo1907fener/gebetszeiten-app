@@ -1,8 +1,9 @@
 # Gebetszeiten · Namaz Vakitleri · Prayer Times
 
-Android-App für islamische Gebetszeiten in Türkisch, Deutsch, Englisch, Französisch und Bosnisch.
+Android-App für islamische Gebetszeiten in Türkisch, Deutsch, Englisch, Französisch, Bosnisch und Russisch.
 
-- Stadt per Suche eingeben (offline, über 100.000 Orte) oder Standort verwenden, mehrere Lieblingsstädte
+- Stadt per Suche eingeben (offline, über 100.000 Orte, auch in kyrillischer Schrift) oder Standort verwenden,
+  mehrere Lieblingsstädte
 - Erinnerungen zur Gebetszeit, wahlweise vorab und fürs Freitagsgebet; Ton pro Gebet wählbar: Ezan (auch eigene
   Aufnahme, eigener Ezan für Fajr, Stopp-Knopf), Rufe und Rezitationen, zehn kurze Töne, Systemton, Vibration oder
   stumm – alles offline, mit Probehören; Dauer-Anzeige mit Countdown
@@ -63,11 +64,11 @@ Alles zur Veröffentlichung bei Google Play steht in [`store/ANLEITUNG.md`](stor
 
 ## Inhalte und Lizenzen
 
-- Städtedaten: [GeoNames](https://www.geonames.org/), CC BY 4.0
+- Städtedaten und russische Ortsnamen: [GeoNames](https://www.geonames.org/), CC BY 4.0
 - Hadithe und Bittgebete: [HadeethEnc.com](https://hadeethenc.com/), Texte unverändert übernommen, Quelle in der App genannt
 - Korantext und Übersetzungen: [QuranEnc.com](https://quranenc.com/) (Englisch: Saheeh International / Noor International
-  Center, Deutsch: Frank Bubenheim, Türkisch und Bosnisch: Rowwad Translation Center, Französisch: Noor International
-  Center), Texte samt Fußnoten unverändert, mit Versionsangabe in der App
+  Center, Deutsch: Frank Bubenheim, Türkisch, Bosnisch und Russisch: Rowwad Translation Center, Französisch: Noor
+  International Center), Texte samt Fußnoten unverändert, mit Versionsangabe in der App
 - Ezan-Aufnahme: „The Adhan - Muslim Call to Prayer“ von Aaqib Azeez, Wikimedia Commons, CC0
 - Töne und Rufe: Benachrichtigungstöne aus dem Android Open Source Project (Apache 2.0), Rezitationen von
   Wikimedia Commons (gemeinfrei bzw. CC BY-SA, Urheber in der App unter „Info“), Einzelheiten in `licenses/TOENE.md`

@@ -82,7 +82,7 @@ Dann unter **Actions → APK bauen → Run workflow** einen Build starten. Das A
    Bei „Play App Signing“ die Voreinstellung übernehmen (Google verwaltet den eigentlichen
    Signaturschlüssel, deiner ist der Upload-Schlüssel).
 3. **Store-Eintrag**: Texte aus `store/texte/`, Bilder aus `store/grafik/` und `store/screenshots/`.
-   Für Türkisch, Englisch, Französisch und Bosnisch jeweils „Übersetzung hinzufügen“.
+   Für Türkisch, Englisch, Französisch, Bosnisch und Russisch jeweils „Übersetzung hinzufügen“.
 4. Tester-Liste mit mindestens 12 E-Mail-Adressen anlegen und den Einladungslink verschicken.
 5. Nach 14 Tagen in der Play Console **Produktionszugriff beantragen**.
 

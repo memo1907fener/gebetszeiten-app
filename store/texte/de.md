@@ -46,7 +46,7 @@ BEGLEITER IM ALLTAG
 • Moscheen in der Nähe (öffnet deine Karten-App)
 
 PERSÖNLICH
-• Türkisch, Deutsch, Englisch, Französisch und Bosnisch
+• Türkisch, Deutsch, Englisch, Französisch, Bosnisch und Russisch
 • Dunkles und helles Design, drei Akzentfarben, drei Schriftgrößen
 • Sicherung der Einstellungen per Export und Import
 

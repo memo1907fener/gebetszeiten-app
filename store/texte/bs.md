@@ -23,7 +23,7 @@ Aplikacija računa pet dnevnih namaza direktno na telefonu. Zadana je metoda Diy
 • Hadis i ajet dana, dove, 99 Allahovih imena
 • Zikr-brojač, praćenje namaza i posta, hidžretski kalendar, računanje zekata
 • Kratak vodič za abdest i namaz, džamije u blizini
-• Turski, njemački, engleski, francuski i bosanski; tamni i svijetli izgled
+• Turski, njemački, engleski, francuski, bosanski i ruski; tamni i svijetli izgled
 
 Privatnost: bez računa, bez reklama, bez praćenja. Vaši podaci ostaju na uređaju.
 

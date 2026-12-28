@@ -23,7 +23,7 @@ L’application calcule les cinq prières directement sur votre téléphone. La 
 • Hadith et verset du jour, invocations, les 99 noms d’Allah
 • Compteur de dhikr, suivi des prières et du jeûne, calendrier hégirien, calcul de la zakat
 • Petit guide des ablutions et de la prière, mosquées à proximité
-• Turc, allemand, anglais, français et bosnien ; thème sombre ou clair
+• Turc, allemand, anglais, français, bosnien et russe ; thème sombre ou clair
 
 Confidentialité : pas de compte, pas de publicité, pas de suivi. Vos données restent sur votre appareil.
 
