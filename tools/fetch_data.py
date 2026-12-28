@@ -470,6 +470,23 @@ def fix_quran_meta(data_dir, lang):
         if found:
             break
     if not found:
+        # Nicht in der Listen-API: Titel und Version von der Seite der Uebersetzung lesen
+        want = {"ru": "Russian Translation - Rowwad Translation Center"}.get(lang)
+        for url in ("https://quranenc.com/en/browse/" + cur["key"], "https://quranenc.com/en/browse/" + cur["key"] + "/1",
+                    "https://old.quranenc.com/en/browse/" + cur["key"]):
+            raw = get(url, raw=True, tries=2)
+            if not raw:
+                continue
+            html = raw.decode("utf-8", "replace")
+            title = re.search(r"<title>(.*?)</title>", html, re.S)
+            log("Seite", url, len(html), "| title:", (title.group(1).strip()[:200] if title else None))
+            for m in list(re.finditer(r"[Vv](?:ersion)?\s*:?\s*(\d+\.\d+\.\d+)", html))[:6]:
+                log("  Version-Stelle:", re.sub(r"\s+", " ", html[max(0, m.start() - 160):m.end() + 40]))
+            vm = re.search(r"\bV(\d+\.\d+\.\d+)\b", html)
+            if want and want in html and vm:
+                found = {"title": want, "version": vm.group(1)}
+                break
+    if not found:
         log("Koran-Meta", lang, "nicht gefunden")
         return
     info = {"key": cur["key"], "title": found.get("title"), "version": found.get("version")}
@@ -618,7 +635,7 @@ def main():
     os.makedirs(data_dir, exist_ok=True)
     tdir = os.path.join(root, "tools", "data")
     os.makedirs(tdir, exist_ok=True)
-    what = sys.argv[1:] or ["ru2"]
+    what = sys.argv[1:] or ["ru3"]
     stamp = time.strftime("%Y-%m-%d", time.gmtime())
     try:
         if "audio" in what:
@@ -627,6 +644,8 @@ def main():
         if "sounds" in what:
             res = search_sounds(os.path.join(tdir, "sounds"))
             json.dump(res, open(os.path.join(tdir, "sound_candidates.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        if "ru3" in what:
+            fix_quran_meta(data_dir, "ru")
         if "ru2" in what:
             fix_quran_meta(data_dir, "ru")
             fetch_place_names(tdir, "ru")
