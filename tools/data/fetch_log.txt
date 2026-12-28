@@ -1,4 +1,8 @@
+QuranEnc Gesamtliste: 78 Eintraege
 QuranEnc ru verfuegbar: []
-QuranEnc ru -> keine Uebersetzung gefunden, Abbruch
+FEHLER https://quranenc.com/api/v1/translation/sura/russian_kuliev/1 <HTTPError 404: 'Not Found'>
+QuranEnc ru -> direkt erreichbar: russian_rwwad
+QuranEnc ru -> russian_rwwad
+Koran ru : Verse 6236 | Verse des Tages mit ru : 127 von 127
 Hadithe mit {'ru': 364} von 364
 Bittgebete mit {'ru': 51} von 51
