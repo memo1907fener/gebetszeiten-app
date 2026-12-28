@@ -373,8 +373,25 @@ def add_quran_lang(data_dir, lang):
         if avail:
             break
         time.sleep(6)
-    log("QuranEnc", lang, "verfuegbar:", [(k, v.get("title"), v.get("version")) for k, v in avail.items()])
+    if not avail:
+        # Die nach Sprache gefilterte Liste ist manchmal leer: Gesamtliste holen und selbst filtern
+        lst = get(f"{base}/translations/list") or []
+        if isinstance(lst, dict):
+            lst = lst.get("translations") or lst.get("result") or []
+        log("QuranEnc Gesamtliste:", len(lst), "Eintraege")
+        avail = {t.get("key"): t for t in lst if isinstance(t, dict)
+                 and (t.get("language_iso_code") == lang or str(t.get("key") or "").startswith(PREFER[lang][0].split("_")[0] + "_"))}
+    log("QuranEnc", lang, "verfuegbar:", [(k, v.get("title"), v.get("version"), v.get("language_iso_code")) for k, v in avail.items()])
     pick = next((k for k in PREFER[lang] if k in avail), None) or (next(iter(avail)) if avail else None)
+    if not pick:
+        # Listen nicht erreichbar: bekannte Schluessel direkt versuchen
+        for k in PREFER[lang]:
+            d = get(f"{base}/translation/sura/{k}/1")
+            if (d or {}).get("result"):
+                pick = k
+                avail[k] = {"title": None, "version": None}
+                log("QuranEnc", lang, "-> direkt erreichbar:", k)
+                break
     if not pick:
         log("QuranEnc", lang, "-> keine Uebersetzung gefunden, Abbruch")
         return False
